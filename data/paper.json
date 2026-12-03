@@ -297,6 +297,21 @@
    "buying_power": 1000000.0,
    "settled_cash": 1000000.0,
    "unsettled_proceeds": 0.0
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 1000000.0,
+   "nav": 1.0,
+   "hs300": 4059.93,
+   "cyb": 2464.51,
+   "hs300_nav": 1.001394,
+   "cyb_nav": 0.999708,
+   "price_gap": false,
+   "locked_shares": 0,
+   "cash": 1000000.0,
+   "buying_power": 1000000.0,
+   "settled_cash": 1000000.0,
+   "unsettled_proceeds": 0.0
   }
  ],
  "metrics": {
@@ -306,8 +321,8 @@
   "payoff": null,
   "max_loss": null,
   "closed": 0,
-  "hs300_return": 0.00538,
-  "cyb_return": 0.007736
+  "hs300_return": 0.001394,
+  "cyb_return": -0.000292
  },
  "benchmarks": {
   "hs300": "000300",
@@ -317,8 +332,8 @@
   "market": "SSE",
   "status": "ok",
   "count": 30,
-  "first": "2026-10-22",
-  "last": "2026-12-02",
+  "first": "2026-10-23",
+  "last": "2026-12-03",
   "source": "与行情同一份上交所交易日：东财上证指数日K，失败则腾讯。不另做港股日历。"
  },
  "rules": {
@@ -335,8 +350,8 @@
  },
  "gaps": [],
  "note": "虚拟资金。只按正式四王调仓记录建仓，策略标签不触发买卖。没有平仓时胜率、盈亏比、最大单笔亏损保持空值，不编造。A股买入当日不可卖，下一交易日可卖；卖出款当日可再买，交收不重复入账。",
- "asof": "2026-12-02",
- "updated_at": "2026-12-02 16:09",
+ "asof": "2026-12-03",
+ "updated_at": "2026-12-03 17:24",
  "sources": [
   "tencent-kline"
  ]
