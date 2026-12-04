@@ -1,16 +1,16 @@
 {
- "rebalance_date": "2026-12-03",
- "next_rebalance": "2026-12-04",
+ "rebalance_date": "2026-12-04",
+ "next_rebalance": "2026-12-07",
  "freq": "daily",
  "codes": [],
  "prev_codes": [],
  "prev_items": [],
- "prev_rebalance_date": "2026-12-02",
+ "prev_rebalance_date": "2026-12-03",
  "changes": [
   "没有题材同时通过催化、梯队、容量、天数",
   "情绪退潮，新开仓压到半仓以下（最多1只、7.5%）",
   "四王留空，不凑数"
  ],
  "items": [],
- "computed_at": "2026-12-03 20:46"
+ "computed_at": "2026-12-05 00:22"
 }
