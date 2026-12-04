@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05 00:22",
+ "updated_at": "2026-12-05 03:18",
  "data_date": "2026-12-04",
  "stale": false,
  "stale_reason": "",
@@ -16,10 +16,11 @@
   "tdx-chip-open",
   "tdx-chip-end",
   "eastmoney-concept-flow",
-  "tencent-kline"
+  "eastmoney-kline"
  ],
  "failed": [
-  "概念资金流向未取全 100/567"
+  "涨停详因数据缺失 2 只，短原因仍保留",
+  "概念资金流向未取全 300/567"
  ],
  "ths_total": 37,
  "zt_count": 37,
@@ -161,14 +162,14 @@
    ],
    "concept_flow": {
     "status": "ok",
-    "text": "-0.41亿（-0.07%）AI芯片",
-    "concept": "AI芯片",
-    "concept_code": "BK1127",
-    "main_net": -40967168.0,
-    "main_pct": -0.07,
-    "pct": -2.85,
-    "top_name": "瑞芯微",
-    "top_code": "603893"
+    "text": "-1.42亿（-3.78%）第四代半导体",
+    "concept": "第四代半导体",
+    "concept_code": "BK1121",
+    "main_net": -141685472.0,
+    "main_pct": -3.78,
+    "pct": -3.77,
+    "top_name": "东微半导",
+    "top_code": "688261"
    }
   },
   {
@@ -346,8 +347,15 @@
     }
    ],
    "concept_flow": {
-    "status": "未匹配",
-    "text": "未匹配到概念板块"
+    "status": "ok",
+    "text": "-9.44亿（-3.81%）机器人执行器",
+    "concept": "机器人执行器",
+    "concept_code": "BK1145",
+    "main_net": -944134320.0,
+    "main_pct": -3.81,
+    "pct": -4.77,
+    "top_name": "宁波东力",
+    "top_code": "002164"
    }
   }
  ],
@@ -397,7 +405,7 @@
    ],
    "limitup_reason": "曾筹划收购华鲲振宇+功率半导体+虚拟电厂+成都国资",
    "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、公司控股股东为成都高新投资集团有限公司，实际控制人为成都高新技术产业开发区财政国资局。2023年9月，高新发展曾筹划收购四川华鲲振宇智能科技公司70%股权，2024年4月终止。2、据2026年12月3日人民财讯，下属成都森未科技与厦门科华数能签署战略合作协议，双方将发挥功率半导体、电力电子及综合能源服务领域技术优势，以“技术共研—场景验证—供应链协同”闭环模式推动场景落地。3、据2026年9月11日业绩说明会，公司以成都倍特数字能源为主体迭代升级虚拟电厂平台，打造虚拟电厂",
+   "limitup_detail": "数据缺失",
    "lhb_text": "净买 +2.09亿 日涨幅偏离值达到7%的前5只证券",
    "lhb_net": 209257446.3,
    "chip_open_text": "幅度+0.26% 占比72.5%",
@@ -684,7 +692,7 @@
    ],
    "limitup_reason": "算力租赁+并购重组+湖南国资",
    "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月1日公告，公司收到上交所恢复审核发行股份及支付现金购买资产并募集配套资金暨关联交易通知，拟购买易信科技97.40%股份，标的主营绿色智算中心建设运营及算力租赁服务。2、据2026年12月1日公告，本次交易为兴湘集团和上市公司布局算力产业从无到有的突破，公司将依托控股股东优势推动算力产业发展，从传统产业平台向人工智能基础设施服务提供商战略转型。3、据2026年12月1日公告，易信科技2024年度、2025年度营业收入分别为25464.46万元、26649.",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
    "chip_open_text": "未上榜",
@@ -737,7 +745,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-05 00:22"
+  "computed_at": "2026-12-05 03:18"
  },
  "monitor": [
   {
@@ -949,7 +957,7 @@
   "status": "ok",
   "date": "2026-12-04",
   "count": 39,
-  "detail_missing": 0
+  "detail_missing": 2
  },
  "lhb": {
   "status": "ok",
@@ -2658,13 +2666,24 @@
    {
     "id": "semi",
     "name": "半导体",
-    "concept": "AI芯片",
-    "concept_code": "BK1127",
-    "main_net": -40967168.0,
-    "main_pct": -0.07,
-    "pct": -2.85,
-    "top_name": "瑞芯微",
-    "top_code": "603893"
+    "concept": "第四代半导体",
+    "concept_code": "BK1121",
+    "main_net": -141685472.0,
+    "main_pct": -3.78,
+    "pct": -3.77,
+    "top_name": "东微半导",
+    "top_code": "688261"
+   },
+   {
+    "id": "robot",
+    "name": "机器人",
+    "concept": "机器人执行器",
+    "concept_code": "BK1145",
+    "main_net": -944134320.0,
+    "main_pct": -3.81,
+    "pct": -4.77,
+    "top_name": "宁波东力",
+    "top_code": "002164"
    }
   ],
   "top": [
@@ -2741,7 +2760,7 @@
     "top_code": "600410"
    }
   ],
-  "count": 100,
+  "count": 300,
   "date": "2026-12-04"
  },
  "strategy_rules": [
