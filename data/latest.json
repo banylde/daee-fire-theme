@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08 04:59",
+ "updated_at": "2026-12-08 07:55",
  "data_date": "2026-12-07",
  "stale": false,
  "stale_reason": "",
@@ -15,11 +15,10 @@
   "eastmoney-lhb",
   "tdx-chip-open",
   "tdx-chip-end",
-  "eastmoney-concept-flow",
   "eastmoney-kline"
  ],
  "failed": [
-  "概念资金流向未取全 300/567"
+  "概念资金流向：HTTP Error 502: Bad Gateway"
  ],
  "ths_total": 51,
  "zt_count": 51,
@@ -183,15 +182,8 @@
     }
    ],
    "concept_flow": {
-    "status": "ok",
-    "text": "-3.44亿（-3.01%）虚拟机器人",
-    "concept": "虚拟机器人",
-    "concept_code": "BK1190",
-    "main_net": -344474896.0,
-    "main_pct": -3.01,
-    "pct": -3.23,
-    "top_name": "同花顺",
-    "top_code": "300033"
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   },
   {
@@ -286,8 +278,8 @@
     }
    ],
    "concept_flow": {
-    "status": "未匹配",
-    "text": "未匹配到概念板块"
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   }
  ],
@@ -587,7 +579,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-08 04:59"
+  "computed_at": "2026-12-08 07:55"
  },
  "monitor": [
   {
@@ -2490,96 +2482,11 @@
   "error": ""
  },
  "concept_flow": {
-  "status": "ok",
-  "error": "",
-  "matched": [
-   {
-    "id": "robot",
-    "name": "机器人",
-    "concept": "虚拟机器人",
-    "concept_code": "BK1190",
-    "main_net": -344474896.0,
-    "main_pct": -3.01,
-    "pct": -3.23,
-    "top_name": "同花顺",
-    "top_code": "300033"
-   }
-  ],
-  "top": [
-   {
-    "code": "BK0811",
-    "name": "超级品牌",
-    "pct": 1.9,
-    "main_net": 2617053696.0,
-    "main_pct": 7.17,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK0999",
-    "name": "茅指数",
-    "pct": 1.18,
-    "main_net": 2522329856.0,
-    "main_pct": 2.79,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK0665",
-    "name": "电商概念",
-    "pct": 0.52,
-    "main_net": 1948843776.0,
-    "main_pct": 2.05,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK1653",
-    "name": "味蕾经济",
-    "pct": 1.86,
-    "main_net": 1777496832.0,
-    "main_pct": 4.29,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK0477",
-    "name": "酿酒概念",
-    "pct": 3.6,
-    "main_net": 1734597888.0,
-    "main_pct": 6.19,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK1112",
-    "name": "破净股",
-    "pct": 0.24,
-    "main_net": 1642864896.0,
-    "main_pct": 1.54,
-    "top_name": "国泰海通",
-    "top_code": "601211"
-   },
-   {
-    "code": "BK0896",
-    "name": "白酒",
-    "pct": 2.48,
-    "main_net": 1627803440.0,
-    "main_pct": 5.9,
-    "top_name": "五 粮 液",
-    "top_code": "000858"
-   },
-   {
-    "code": "BK0664",
-    "name": "婴童概念",
-    "pct": 0.48,
-    "main_net": 1440155632.0,
-    "main_pct": 5.6,
-    "top_name": "创新医疗",
-    "top_code": "002173"
-   }
-  ],
-  "count": 300,
+  "status": "数据缺失",
+  "error": "概念资金流向：HTTP Error 502: Bad Gateway",
+  "matched": [],
+  "top": [],
+  "count": 0,
   "date": "2026-12-07"
  },
  "strategy_rules": [
