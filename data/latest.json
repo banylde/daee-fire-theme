@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 03:44",
+ "updated_at": "2026-12-09 05:59",
  "data_date": "2026-12-08",
  "stale": false,
  "stale_reason": "",
@@ -8,7 +8,6 @@
  "next_date": "2026-12-09",
  "sources": [
   "eastmoney-zt",
-  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -17,10 +16,10 @@
   "tdx-chip-open",
   "tdx-chip-end",
   "eastmoney-concept-flow",
-  "tencent-kline"
+  "eastmoney-kline"
  ],
  "failed": [
-  "东财交易日历：Remote end closed connection without response"
+  "概念资金流向未取全 400/567"
  ],
  "ths_total": 108,
  "zt_count": 108,
@@ -883,7 +882,7 @@
    },
    "capacity": {
     "state": "missing",
-    "text": "缺数据：板块成交额未取到"
+    "text": "成交额为前5日中位数的 0.77 倍（门槛 1.20，未放大）；中军：缺数据（本轮未核市值与均线）"
    },
    "day": {
     "state": "missing",
@@ -2253,7 +2252,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-09 03:44"
+  "computed_at": "2026-12-09 05:59"
  },
  "monitor": [
   {
@@ -4190,7 +4189,7 @@
     "top_code": "002261"
    }
   ],
-  "count": 567,
+  "count": 400,
   "date": "2026-12-08"
  },
  "strategy_rules": [
