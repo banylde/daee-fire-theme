@@ -1,5 +1,5 @@
 {
-  "_note": "默认参数。天数通过区间与中军市值上下限按既有文档写入；缺数据或缺人工催化不算通过，四王不凑数。",
+  "_note": "默认参数。2026-12-10起买入看盈盈催化+近30日涨停+中军50–300亿+MA60；旧四条可算未过写入审计，缺板块/缺日归档/空manual不阻断。四王不凑数。",
   "kings": 4,
   "weight_each": 7.5,
   "weight_cap": 30,
@@ -24,35 +24,153 @@
   "attack_zb_max": 0.25,
   "attack_yzt": 1,
   "manual_catalyst": {},
-  "_catalyst_note": "脚本不能认定催化。确认后写成 \"题材名\": \"催化要点\"，该条才算通过。",
-  "generic_skip": ["三季报", "回购", "国资", "国企", "扭亏", "摘帽", "复牌", "剥离", "应收账款", "重组"],
+  "_catalyst_note": "催化优先读 data/catalyst_increments.json（盈盈早报硬信号）。空文件或无题材映射不等于通过。manual_catalyst 仍可人工覆盖。不得编造，不得写入盈盈明确不单列的消息。",
+  "generic_skip": [
+    "三季报",
+    "回购",
+    "国资",
+    "国企",
+    "扭亏",
+    "摘帽",
+    "复牌",
+    "剥离",
+    "应收账款",
+    "重组"
+  ],
   "themes": [
-    {"id": "pv", "name": "光伏", "board": "BK0588", "keywords": ["光伏", "风光储", "风光"]},
-    {"id": "storage", "name": "储能", "board": "BK0989", "keywords": ["储能"]},
-    {"id": "robot", "name": "机器人", "board": "", "keywords": ["具身", "灵巧手", "机器人"]},
-    {"id": "solid", "name": "固态电池", "board": "", "keywords": ["固态电池"]},
-    {"id": "space", "name": "商业航天", "board": "", "keywords": ["商业航天"]},
-    {"id": "compute", "name": "算力", "board": "", "keywords": ["算力", "液冷", "光模块"]},
-    {"id": "film", "name": "影视传媒", "board": "BK0847", "keywords": ["AI影视", "AI漫剧", "微短剧", "短剧", "漫剧", "影视"]},
-    {"id": "semi", "name": "半导体", "board": "", "keywords": ["光刻", "芯片", "半导体", "封装基板", "印制电路"]},
-    {"id": "battery", "name": "锂电材料", "board": "", "keywords": ["电解液", "锂电"]},
-    {"id": "auto", "name": "汽车", "board": "", "keywords": ["汽车"]},
-    {"id": "agri", "name": "农业种业", "board": "", "keywords": ["种业", "转基因", "棉花"]},
-    {"id": "ice", "name": "冰雪旅游", "board": "", "keywords": ["冰雪", "旅游"]}
+    {
+      "id": "pv",
+      "name": "光伏",
+      "board": "BK0588",
+      "keywords": [
+        "光伏",
+        "风光储",
+        "风光"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "储能",
+      "board": "BK0989",
+      "keywords": [
+        "储能"
+      ]
+    },
+    {
+      "id": "robot",
+      "name": "机器人",
+      "board": "",
+      "keywords": [
+        "具身",
+        "灵巧手",
+        "机器人"
+      ]
+    },
+    {
+      "id": "solid",
+      "name": "固态电池",
+      "board": "",
+      "keywords": [
+        "固态电池"
+      ]
+    },
+    {
+      "id": "space",
+      "name": "商业航天",
+      "board": "",
+      "keywords": [
+        "商业航天"
+      ]
+    },
+    {
+      "id": "compute",
+      "name": "算力",
+      "board": "",
+      "keywords": [
+        "算力",
+        "液冷",
+        "光模块"
+      ]
+    },
+    {
+      "id": "film",
+      "name": "影视传媒",
+      "board": "BK0847",
+      "keywords": [
+        "AI影视",
+        "AI漫剧",
+        "微短剧",
+        "短剧",
+        "漫剧",
+        "影视"
+      ]
+    },
+    {
+      "id": "semi",
+      "name": "半导体",
+      "board": "",
+      "keywords": [
+        "光刻",
+        "芯片",
+        "半导体",
+        "封装基板",
+        "印制电路"
+      ]
+    },
+    {
+      "id": "battery",
+      "name": "锂电材料",
+      "board": "",
+      "keywords": [
+        "电解液",
+        "锂电"
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "汽车",
+      "board": "",
+      "keywords": [
+        "汽车"
+      ]
+    },
+    {
+      "id": "agri",
+      "name": "农业种业",
+      "board": "",
+      "keywords": [
+        "种业",
+        "转基因",
+        "棉花"
+      ]
+    },
+    {
+      "id": "ice",
+      "name": "冰雪旅游",
+      "board": "",
+      "keywords": [
+        "冰雪",
+        "旅游"
+      ]
+    }
   ],
   "buy_filter": {
     "enabled": true,
-    "ma20_window": 20,
+    "ma20_window": 60,
     "ma20_compare": "close > MA20",
     "adj": "前复权",
     "hot_definition": "existing_official_qualified_only",
-    "hot_note": "热点等于催化/梯队/容量/天数四条全过。不以全市场涨幅前二定义热点。",
-    "leader_note": "龙一至少2板；龙二为同排序第二；同一题材最多一只；退潮最多1只。",
+    "hot_note": "题材命中盈盈硬信号催化即可进入筛选。旧四条可算未过写入审计。",
+    "leader_note": "2026-12-10起不以龙一/龙二为买入必要条件；中军口径流通市值50–300亿。",
     "buy_only": true,
     "no_auto_buy_on_ma20": true,
     "no_sell_on_ma20_break": true,
     "max_names": 4,
-    "one_per_theme": true
+    "one_per_theme": true,
+    "ma_compare": "close > MA60"
   },
-  "_board_note": "机器人/半导体/算力等未绑定东财板块代码，容量成交额侧保持缺数据，待鹅哥确认 BK 后再写入。"
+  "_board_note": "机器人/半导体/算力等未绑定东财板块代码，容量成交额侧保持缺数据，待鹅哥确认 BK 后再写入。",
+  "ma_buy_window": 60,
+  "limit_up_lookback_days": 30,
+  "_buy_note": "2026-12-10起：不限预设题材词典（语嫣涨停分析细分节）；买入=催化+近30日涨停+中军50–300亿+收盘>MA60；不以龙一/龙二为必要条件。"
 }

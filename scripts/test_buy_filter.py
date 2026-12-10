@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""火部买入过滤单测。不访问网络。"""
+"""火部买入过滤单测（2026-12-10 新口径）。不访问网络。"""
 from __future__ import annotations
 
 import os
@@ -9,12 +9,10 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from buy_filter import evaluate_new_buy, pick_one_per_theme, select_official_buys
-from ma20 import freshness_check, ma20_check
-from theme_leaders import rank_theme_members, theme_is_official_hot
+from ma20 import freshness_check, ma20_check, ma60_check
 
 
-def bars(asof, n=20, last_close=11.0, step=0.0, start=10.0):
-    """构造以 asof 为最后一根的 n 根日K。"""
+def bars(asof, n=70, last_close=11.0, step=0.0, start=10.0):
     import datetime as dt
     day = dt.date.fromisoformat(asof)
     dates = []
@@ -29,134 +27,101 @@ def bars(asof, n=20, last_close=11.0, step=0.0, start=10.0):
     for i, d in enumerate(dates):
         if i == len(dates) - 1:
             px = last_close
-        out.append({"date": d, "open": px, "close": px, "high": px, "low": px})
-        px += step
-    return out, dates
-
-
-def qual_theme(members, name="机器人"):
-    return {
-        "name": name, "qualified": True,
-        "catalyst": {"state": "pass"}, "echelon": {"state": "pass"},
-        "capacity": {"state": "pass"}, "day": {"state": "pass"},
-        "members": members,
-    }
-
-
-MEM = [
-    {"code": "002148", "name": "北纬科技", "lbc": 3, "fbt": "09:30:00", "limit_type": "换手板", "tail": False, "close": 8.0},
-    {"code": "002548", "name": "金新农", "lbc": 2, "fbt": "10:17:54", "limit_type": "换手板", "tail": False, "close": 4.0},
-    {"code": "600000", "name": "补涨股", "lbc": 1, "fbt": "10:20:00", "limit_type": "换手板", "tail": False, "close": 10.0},
-]
-
-
-class TestLeaders(unittest.TestCase):
-    def test_long1_long2(self):
-        r = rank_theme_members(MEM)
-        self.assertEqual([x["code"] for x in r["leaders"]], ["002148", "002548"])
-        self.assertEqual(r["rank"]["002148"]["role"], "龙一")
-        self.assertEqual(r["rank"]["002548"]["role"], "龙二")
-        self.assertEqual(r["rank"]["600000"]["role"], "非龙一龙二")
-
-    def test_yizi_excluded(self):
-        mem = [{"code": "1", "name": "A", "lbc": 5, "fbt": "09:25:00", "limit_type": "一字板"}] + MEM
-        r = rank_theme_members(mem)
-        self.assertEqual(r["leaders"][0]["code"], "002148")
-        self.assertEqual(r["rank"]["1"]["role"], "回避")
-
-    def test_height1_not_leader(self):
-        mem = [{"code": "1", "name": "A", "lbc": 1, "fbt": "09:30:00", "limit_type": "换手板", "tail": False}]
-        r = rank_theme_members(mem)
-        self.assertEqual(r["leaders"], [])
-        self.assertIn("未达到既有龙头门槛", r["note"])
-
-
-class TestMA20(unittest.TestCase):
-    def test_above_not_only_first_cross(self):
-        # 20 根都在均线之上，不是「首次上穿」，应通过
-        b, cal = bars("2026-11-16", 20, last_close=12.0, start=10.0, step=0.1)
-        ev = ma20_check(b, "2026-11-16", calendar=cal)
-        self.assertTrue(ev["pass"], ev)
-        self.assertGreater(ev["close"], ev["ma20"])
-
-    def test_equal_rejected(self):
-        b, cal = bars("2026-11-16", 20, last_close=10.0, start=10.0, step=0.0)
-        ev = ma20_check(b, "2026-11-16", calendar=cal)
-        self.assertFalse(ev["pass"], ev)
-        self.assertIn("等于或低于", ev["reason"])
-
-    def test_below_rejected(self):
-        b, cal = bars("2026-11-16", 20, last_close=8.0, start=10.0, step=0.0)
-        ev = ma20_check(b, "2026-11-16", calendar=cal)
-        self.assertFalse(ev["pass"])
-
-    def test_insufficient_history(self):
-        b, cal = bars("2026-11-16", 19, last_close=12.0, start=10.0, step=0.1)
-        ev = ma20_check(b, "2026-11-16", calendar=cal)
-        self.assertFalse(ev["pass"])
-        self.assertIn("不足", ev["reason"])
-
-    def test_missing_asof(self):
-        b, cal = bars("2026-11-13", 20, last_close=12.0)
-        ev = ma20_check(b, "2026-11-16", calendar=cal + ["2026-11-16"])
-        self.assertFalse(ev["pass"])
-        self.assertIn("无收盘", ev["reason"])
+        out.append({"date": d, "close": px})
+        if step:
+            px += step
+        else:
+            px = start + (i + 1) * ((last_close - start) / max(n - 1, 1))
+    out[-1]["close"] = last_close
+    return out
 
 
 class TestBuyFilter(unittest.TestCase):
-    def test_stale_data_rejected(self):
-        ok, why = freshness_check("2026-11-13", "2026-11-16")
-        self.assertFalse(ok)
-        ev = evaluate_new_buy(MEM[0], qual_theme(MEM), bars("2026-11-16", 20, 12)[0],
-                              "2026-11-16", "2026-11-16", data_date="2026-11-13")
-        self.assertFalse(ev["pass"])
-        self.assertTrue(any("不新鲜" in x or "不是最近" in x for x in ev["reasons"]))
+    def test_freshness(self):
+        ok, _ = freshness_check("2026-11-16", "2026-11-16")
+        self.assertTrue(ok)
+        bad, why = freshness_check("2026-11-15", "2026-11-16")
+        self.assertFalse(bad)
 
-    def test_not_top2_rejected(self):
-        b, cal = bars("2026-11-16", 20, last_close=12.0, start=10.0, step=0.1)
-        ev = evaluate_new_buy(MEM[2], qual_theme(MEM), b, "2026-11-16", "2026-11-16",
-                              calendar=cal, data_date="2026-11-16")
+    def test_yizi_rejected(self):
+        theme = {
+            "name": "酒类",
+            "catalyst": {"state": "pass", "text": "x"},
+            "members": [{"code": "601579", "name": "会稽山", "lbc": 4, "float_yi": 140, "limit_type": "一字板"}],
+        }
+        b = bars("2026-12-10", last_close=30, start=20)
+        ev = evaluate_new_buy(theme["members"][0], theme, b, "2026-12-10", "2026-12-10",
+                              calendar=[x["date"] for x in b], data_date="2026-12-10",
+                              cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60})
         self.assertFalse(ev["pass"])
-        self.assertTrue(any("不是前二" in x or "非龙一龙二" in x for x in ev["reasons"] + [ev.get("leader_role") or ""]))
+        self.assertTrue(any("一字" in r for r in ev["reasons"]))
 
-    def test_unqualified_theme_rejected(self):
-        theme = qual_theme(MEM)
-        theme["qualified"] = False
-        theme["capacity"]["state"] = "missing"
-        theme["day"]["state"] = "missing"
-        ok, why = theme_is_official_hot(theme)
-        self.assertFalse(ok)
-        b, cal = bars("2026-11-16", 20, last_close=12.0, start=10.0, step=0.1)
-        ev = evaluate_new_buy(MEM[0], theme, b, "2026-11-16", "2026-11-16", calendar=cal, data_date="2026-11-16")
+    def test_no_catalyst_rejected(self):
+        theme = {
+            "name": "旅游景区",
+            "catalyst": {"state": "fail", "text": "未映射"},
+            "members": [{"code": "000888", "name": "峨眉山Ａ", "lbc": 2, "float_yi": 69, "limit_type": "换手板", "reason": "景区"}],
+        }
+        b = bars("2026-12-10", last_close=13, start=9)
+        ev = evaluate_new_buy(theme["members"][0], theme, b, "2026-12-10", "2026-12-10",
+                              calendar=[x["date"] for x in b], data_date="2026-12-10",
+                              cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60})
         self.assertFalse(ev["pass"])
-        self.assertTrue(any("不以涨停家数" in x for x in ev["reasons"]))
 
-    def test_long2_may_pass_when_long1_fails_ma(self):
-        theme = qual_theme(MEM)
-        b_hi, cal = bars("2026-11-16", 20, last_close=12.0, start=10.0, step=0.1)
-        b_lo, _ = bars("2026-11-16", 20, last_close=8.0, start=10.0, step=0.0)
-        ev = pick_one_per_theme(
-            theme,
-            {"002148": b_lo, "002548": b_hi, "600000": b_hi},
-            "2026-11-16", "2026-11-16", calendar=cal, data_date="2026-11-16",
-        )
+    def test_small_float_rejected(self):
+        theme = {
+            "name": "半导体",
+            "catalyst": {"state": "pass", "text": "集成电路出口倍增"},
+            "members": [{"code": "603316", "name": "诚邦股份", "lbc": 3, "float_yi": 32.9, "limit_type": "换手板", "reason": "存储"}],
+        }
+        b = bars("2026-12-10", last_close=12.5, start=10)
+        ev = evaluate_new_buy(theme["members"][0], theme, b, "2026-12-10", "2026-12-10",
+                              calendar=[x["date"] for x in b], data_date="2026-12-10",
+                              cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60})
+        self.assertFalse(ev["pass"])
+        self.assertTrue(any("中军" in r or "流通市值" in r for r in ev["reasons"]))
+
+    def test_midcap_ma60_pass(self):
+        theme = {
+            "name": "半导体",
+            "catalyst": {"state": "pass", "text": "集成电路出口倍增"},
+            "echelon": {"state": "fail", "text": "旧"},
+            "capacity": {"state": "missing", "text": "缺板块"},
+            "day": {"state": "missing", "text": "缺归档"},
+            "members": [{"code": "603203", "name": "快克智能", "lbc": 2, "float_yi": 134.9, "limit_type": "换手板", "reason": "先进封装"}],
+        }
+        b = bars("2026-12-10", n=70, last_close=41.0, start=30.0)
+        ev = evaluate_new_buy(theme["members"][0], theme, b, "2026-12-10", "2026-12-10",
+                              calendar=[x["date"] for x in b], data_date="2026-12-10",
+                              cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60})
         self.assertTrue(ev["pass"], ev)
-        self.assertEqual(ev["code"], "002548")
-        self.assertEqual(ev["leader_role"], "龙二")
 
-    def test_do_not_force_four(self):
-        # 仅一个合格题材通过，不应凑满 4 只
-        theme = qual_theme(MEM)
-        b, cal = bars("2026-11-16", 20, last_close=12.0, start=10.0, step=0.1)
+    def test_ebb_caps_one(self):
+        theme = {
+            "name": "半导体", "id": "semi",
+            "catalyst": {"state": "pass", "text": "x"},
+            "members": [
+                {"code": "603203", "name": "快克智能", "lbc": 2, "float_yi": 134, "limit_type": "换手板", "reason": "封装"},
+            ],
+        }
+        theme2 = {
+            "name": "存储芯片", "id": "storage_chip",
+            "catalyst": {"state": "pass", "text": "x"},
+            "members": [
+                {"code": "002579", "name": "中京电子", "lbc": 1, "float_yi": 98, "limit_type": "换手板", "reason": "存储"},
+            ],
+        }
+        b1 = bars("2026-12-10", last_close=40, start=30)
+        b2 = bars("2026-12-10", last_close=16, start=12)
         out = select_official_buys(
-            [theme], {"status": "观望"},
-            {"002148": b, "002548": b},
-            "2026-11-16", "2026-11-16", calendar=cal, data_date="2026-11-16",
-            cfg={"kings": 4, "weight_each": 7.5, "lbc_min": 2},
+            [theme, theme2], {"status": "退潮"},
+            {"603203": b1, "002579": b2},
+            "2026-12-10", "2026-12-10",
+            calendar=[x["date"] for x in b1], data_date="2026-12-10",
+            cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60, "kings": 4, "weight_each": 7.5},
         )
         self.assertEqual(len(out["items"]), 1)
-        self.assertEqual(out["items"][0]["code"], "002148")
-        self.assertEqual(out["items"][0]["weight"], 7.5)
+        self.assertTrue(any("退潮" in r for r in out["reasons"]))
 
 
 if __name__ == "__main__":

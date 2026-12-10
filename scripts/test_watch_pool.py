@@ -261,10 +261,12 @@ def test_existing_ma20_and_sell_rules_unchanged():
         "catalyst": {"state": "pass"}, "echelon": {"state": "pass"},
         "capacity": {"state": "pass"}, "day": {"state": "pass"},
     }
-    ev = buy_filter.evaluate_new_buy(theme["members"][2], theme, b, "2026-11-16", "2026-11-16", calendar=calendar, data_date="2026-11-16")
+    # 新口径：缺流通市值则不能买入（不再以龙一/龙二否决）
+    ev = buy_filter.evaluate_new_buy(theme["members"][2], theme, b, "2026-11-16", "2026-11-16", calendar=calendar, data_date="2026-11-16",
+                                    cfg={"float_mid_min_yi": 50, "float_mid_max_yi": 300, "ma_buy_window": 60})
     assert ev["pass"] is False
-    joined=" ".join(ev.get("reasons") or [])
-    assert "龙一" in joined or "龙二" in joined or "前二" in joined or "不是" in joined
+    joined = " ".join(ev.get("reasons") or [])
+    assert ("流通市值" in joined) or ("中军" in joined) or ("催化" in joined) or ("均线" in joined)
 
 
 def test_enrich_does_not_force_qualified():

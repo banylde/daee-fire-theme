@@ -156,8 +156,31 @@ def board_capacity(board_id, asof, amp_ratio, series=None):
     }
 
 
+def midcap_fields(members, cfg=None):
+    """只整理流通市值字段，不核均线。容量侧仍记 missing，不能据此 pass。"""
+    cfg = cfg or {}
+    mid_min = cfg.get("float_mid_min_yi")
+    mid_max = cfg.get("float_mid_max_yi")
+    rows = []
+    for m in members or []:
+        fy = m.get("float_yi")
+        in_band = None
+        if fy is not None and mid_min is not None and mid_max is not None:
+            in_band = float(mid_min) <= float(fy) <= float(mid_max)
+        rows.append({
+            "code": m.get("code"), "name": m.get("name"), "float_yi": fy,
+            "close": m.get("close"), "in_mid_band": in_band,
+        })
+    return {
+        "state": "missing",
+        "ok": False,
+        "text": "中军均线未核（仅市值字段，不能让容量通过）",
+        "members": rows,
+    }
+
+
 def midcap_gate(members, bars_by_code=None, asof=None, cfg=None):
-    """合格中军：流通市值在 [float_mid_min_yi, float_mid_max_yi]，且收盘 > MA20。"""
+    """合格中军：流通市值在 [float_mid_min_yi, float_mid_max_yi]，且收盘 > MA60（2026-12-10 起）。"""
     cfg = cfg or {}
     mid_min = cfg.get("float_mid_min_yi")
     mid_max = cfg.get("float_mid_max_yi")
@@ -180,9 +203,9 @@ def midcap_gate(members, bars_by_code=None, asof=None, cfg=None):
         if bars_by_code is not None and asof and code:
             try:
                 import ma20 as ma20mod
-                ma = ma20mod.ma20_check(bars_by_code.get(code) or [], asof)
+                ma = ma20mod.ma_check(bars_by_code.get(code) or [], asof, window=int((cfg or {}).get('ma_buy_window') or 60))
             except Exception as e:
-                ma = {"pass": False, "reason": "MA20计算失败：%s" % e}
+                ma = {"pass": False, "reason": "MA60计算失败：%s" % e}
         if ma is None:
             missing_bars += 1
             rows.append({
@@ -204,7 +227,7 @@ def midcap_gate(members, bars_by_code=None, asof=None, cfg=None):
             why.append("流通市值%.2f亿，不在%.0f–%.0f亿" % (float(fy), mid_min, mid_max))
         else:
             why.append("流通市值%.2f亿，在中军区间" % float(fy))
-        why.append(ma.get("reason") or ("站上MA20" if above else "未站上MA20"))
+        why.append(ma.get("reason") or ("站上MA60" if above else "未站上MA60"))
         rows.append({
             "code": code, "name": m.get("name"), "float_yi": fy,
             "close": ma.get("close"), "ma20": ma.get("ma20"), "above_ma20": above,
@@ -215,20 +238,20 @@ def midcap_gate(members, bars_by_code=None, asof=None, cfg=None):
     if not any_checked and missing_bars:
         return {
             "state": "missing",
-            "text": "缺数据：成员均无MA20所需K线，中军未核（市值区间 %.0f–%.0f 亿）" % (mid_min, mid_max),
+            "text": "缺数据：成员均无MA60所需K线，中军未核（市值区间 %.0f–%.0f 亿）" % (mid_min, mid_max),
             "ok": False,
             "members": rows,
         }
     if any_ok:
         return {
             "state": "pass",
-            "text": "有合格中军（流通市值 %.0f–%.0f 亿且收盘>MA20）" % (mid_min, mid_max),
+            "text": "有合格中军（流通市值 %.0f–%.0f 亿且收盘>MA60）" % (mid_min, mid_max),
             "ok": True,
             "members": rows,
         }
     return {
         "state": "fail",
-        "text": "无合格中军（流通市值 %.0f–%.0f 亿且收盘>MA20）" % (mid_min, mid_max),
+        "text": "无合格中军（流通市值 %.0f–%.0f 亿且收盘>MA60）" % (mid_min, mid_max),
         "ok": False,
         "members": rows,
     }

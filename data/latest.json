@@ -1,558 +1,1185 @@
 {
- "updated_at": "2026-12-10 09:01",
- "data_date": "2026-12-09",
+ "updated_at": "2026-12-10 22:46",
+ "data_date": "2026-12-10",
  "stale": false,
  "stale_reason": "",
- "expected_date": "2026-12-09",
- "prev_date": "2026-12-08",
- "next_date": "2026-12-10",
+ "expected_date": "2026-12-10",
+ "prev_date": "2026-12-09",
+ "next_date": "2026-12-11",
  "sources": [
   "eastmoney-zt",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
-  "ths-limitup-reason",
-  "eastmoney-lhb",
-  "tdx-chip-open",
-  "tdx-chip-end",
-  "eastmoney-concept-flow",
-  "eastmoney-kline"
+  "eastmoney-kline",
+  "tencent-kline",
+  "eastmoney-lhb"
  ],
  "failed": [
-  "概念资金流向未取全 400/567"
+  "涨停原因：Remote end closed connection without response",
+  "早盘抢筹：Remote end closed connection without response",
+  "尾盘抢筹：Remote end closed connection without response",
+  "概念资金流向：HTTP Error 502: Bad Gateway"
  ],
- "ths_total": 53,
- "zt_count": 53,
- "untagged": 20,
+ "ths_total": 59,
+ "zt_count": 59,
+ "untagged": 21,
  "untagged_names": [
-  "长虹美菱 000521",
-  "西安饮食 000721",
-  "好当家 600467",
-  "鑫科材料 600255",
-  "博菲电气 001255",
-  "电科网安 002268",
-  "电科院 300215",
-  "迪贝电气 603320",
-  "积成电子 002339",
-  "神州信息 000555",
-  "平潭发展 000592",
-  "厦门港务 000905",
-  "华天酒店 000428",
-  "合富中国 603122",
-  "东信和平 002017",
-  "吉大正元 003029",
   "宏柏新材 605366",
-  "浙江东方 600120",
+  "东信和平 002017",
+  "盛邦安全 688651",
+  "声迅股份 003004",
+  "望变电气 603191",
+  "南宁百货 600712",
+  "陕西金叶 000812",
+  "荣丰控股 000668",
   "二六三 002467",
-  "会稽山 601579"
+  "绿康生化 002868",
+  "一鸣食品 605179",
+  "海正生材 688203",
+  "瑞泰科技 002066",
+  "光大嘉宝 600622",
+  "贝因美 002570",
+  "千禾味业 603027",
+  "惠而浦 600983",
+  "朗姿股份 002612",
+  "珠免集团 600185",
+  "恒宝股份 002104",
+  "电子城 600658"
  ],
  "sentiment": {
   "status": "退潮",
-  "why": "跌停数增加（4→7）",
-  "zt": 53,
-  "dt": 7,
-  "zb": 21,
-  "height": 5,
-  "zb_rate": 28.4,
-  "yzt_avg": 0.87,
-  "prev_date": "2026-12-08",
-  "dt_prev": 4,
-  "height_prev": 4,
-  "height_broken": false,
+  "why": "高度标断板",
+  "zt": 59,
+  "dt": 1,
+  "zb": 30,
+  "height": 4,
+  "zb_rate": 33.7,
+  "yzt_avg": 2.82,
+  "prev_date": "2026-12-09",
+  "dt_prev": 7,
+  "height_prev": 5,
+  "height_broken": true,
   "ebb": [
-   "跌停数增加（4→7）"
+   "高度标断板"
   ],
   "missing": []
  },
  "themes": [
   {
-   "id": "robot",
-   "name": "机器人",
-   "n": 15,
+   "id": "semi",
+   "name": "半导体",
+   "n": 11,
    "height": 3,
    "has_lbc2": true,
    "denied": false,
    "qualified": false,
    "catalyst": {
-    "state": "manual",
-    "text": "待人工确认"
+    "state": "pass",
+    "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+    "hits": [
+     {
+      "date": "2026-12-09",
+      "source": "盈盈《全球财经早报》",
+      "kind": "policy",
+      "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。",
+      "why": [
+       "theme_id=semi",
+       "theme=半导体",
+       "keyword=半导体"
+      ]
+     }
+    ]
    },
    "echelon": {
     "state": "pass",
-    "text": "涨停15只，最高3板，有2板以上"
+    "text": "涨停9只，最高3板，有2板以上"
    },
    "capacity": {
     "state": "missing",
-    "text": "缺数据：未绑定板块，成交额和中军未核"
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
    },
    "day": {
-    "state": "missing",
-    "text": "缺数据：还没有逐日题材档案，不能推定第几天"
-   },
-   "members": [
-    {
-     "code": "603040",
-     "name": "新坐标",
-     "lbc": 3,
-     "reason": "机器人丝杠+冷精密成形+汽车零部件",
-     "limit_type": "换手板",
-     "hs": 5.65,
-     "float_yi": 95.08,
-     "tail": false,
-     "fbt": "09:57:56",
-     "hy": "汽车零部",
-     "close": 48.18
-    },
-    {
-     "code": "002338",
-     "name": "奥普光电",
-     "lbc": 2,
-     "reason": "高端装备智能制造园区+长春光机所背景+光栅传感器+机器人",
-     "limit_type": "换手板",
-     "hs": 3.75,
-     "float_yi": 107.64,
-     "tail": false,
-     "fbt": "09:30:03",
-     "hy": "军工电子",
-     "close": 44.85
-    },
-    {
-     "code": "002456",
-     "name": "欧菲光",
-     "lbc": 2,
-     "reason": "机器视觉+人形机器人+3D视觉",
-     "limit_type": "换手板",
-     "hs": 10.9,
-     "float_yi": 210.96,
-     "tail": false,
-     "fbt": "09:42:15",
-     "hy": "光学光电",
-     "close": 6.36
-    },
-    {
-     "code": "002164",
-     "name": "宁波东力",
-     "lbc": 2,
-     "reason": "精密减速器+人形机器人+尼得科合作",
-     "limit_type": "换手板",
-     "hs": 17.68,
-     "float_yi": 132.37,
-     "tail": false,
-     "fbt": "09:46:15",
-     "hy": "通用设备",
-     "close": 27.59
-    },
-    {
-     "code": "003005",
-     "name": "竞业达",
-     "lbc": 1,
-     "reason": "AI教育+人形机器人实验系统+智慧招考",
-     "limit_type": "换手板",
-     "hs": 13.71,
-     "float_yi": 18.76,
-     "tail": false,
-     "fbt": "09:39:51",
-     "hy": "IT服务Ⅱ",
-     "close": 13.98
-    },
-    {
-     "code": "003033",
-     "name": "征和工业",
-     "lbc": 1,
-     "reason": "灵巧手+人形机器人+拟收购酷尔芯",
-     "limit_type": "换手板",
-     "hs": 4.78,
-     "float_yi": 67.27,
-     "tail": false,
-     "fbt": "09:41:18",
-     "hy": "摩托车及",
-     "close": 83.08
-    },
-    {
-     "code": "301252",
-     "name": "同星科技",
-     "lbc": 1,
-     "reason": "人形机器人+液冷服务器+可转债受理",
-     "limit_type": "换手板",
-     "hs": 10.94,
-     "float_yi": 71.42,
-     "tail": false,
-     "fbt": "09:49:54",
-     "hy": "家电零部",
-     "close": 52.63
-    },
-    {
-     "code": "688698",
-     "name": "伟创电气",
-     "lbc": 1,
-     "reason": "人形机器人+具身智能+工业自动化",
-     "limit_type": "换手板",
-     "hs": 11.74,
-     "float_yi": 94.44,
-     "tail": false,
-     "fbt": "10:08:02",
-     "hy": "自动化设",
-     "close": 43.92
-    },
-    {
-     "code": "603370",
-     "name": "华新精科",
-     "lbc": 1,
-     "reason": "人形机器人+关节电机铁芯+精密冲压铁芯",
-     "limit_type": "换手板",
-     "hs": 9.24,
-     "float_yi": 21.1,
-     "tail": false,
-     "fbt": "10:12:14",
-     "hy": "电机Ⅱ",
-     "close": 24.98
-    },
-    {
-     "code": "603025",
-     "name": "大豪科技",
-     "lbc": 1,
-     "reason": "网络安全+机器人+缝制电控龙头",
-     "limit_type": "换手板",
-     "hs": 2.02,
-     "float_yi": 148.74,
-     "tail": false,
-     "fbt": "10:50:01",
-     "hy": "自动化设",
-     "close": 13.41
-    },
-    {
-     "code": "600114",
-     "name": "东睦股份",
-     "lbc": 1,
-     "reason": "人形机器人+折叠屏铰链+粉末冶金",
-     "limit_type": "换手板",
-     "hs": 4.72,
-     "float_yi": 127.7,
-     "tail": false,
-     "fbt": "13:14:30",
-     "hy": "通用设备",
-     "close": 20.52
-    },
-    {
-     "code": "603955",
-     "name": "灵动股份",
-     "lbc": 1,
-     "reason": "宠物经济+机器人+文旅+证券简称变更",
-     "limit_type": "换手板",
-     "hs": 8.09,
-     "float_yi": 43.88,
-     "tail": false,
-     "fbt": "13:31:02",
-     "hy": "基础建设",
-     "close": 32.33
-    },
-    {
-     "code": "603418",
-     "name": "友升股份",
-     "lbc": 1,
-     "reason": "人形机器人+汽车轻量化+特斯拉客户",
-     "limit_type": "换手板",
-     "hs": 6.98,
-     "float_yi": 36.78,
-     "tail": false,
-     "fbt": "13:44:19",
-     "hy": "汽车零部",
-     "close": 41.77
-    },
-    {
-     "code": "603179",
-     "name": "新泉股份",
-     "lbc": 1,
-     "reason": "机器人零部件+汽车饰件+座椅业务",
-     "limit_type": "换手板",
-     "hs": 5.25,
-     "float_yi": 338.46,
-     "tail": false,
-     "fbt": "14:19:40",
-     "hy": "汽车零部",
-     "close": 47.39
-    },
-    {
-     "code": "600933",
-     "name": "爱柯迪",
-     "lbc": 1,
-     "reason": "机器人零部件+精密压铸+汽车零部件",
-     "limit_type": "换手板",
-     "hs": 3.77,
-     "float_yi": 144.94,
-     "tail": false,
-     "fbt": "14:21:32",
-     "hy": "汽车零部",
-     "close": 14.76
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
     }
-   ],
-   "concept_flow": {
-    "status": "ok",
-    "text": "虚拟机器人",
-    "concept": "虚拟机器人",
-    "concept_code": "BK1190",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
-   }
-  },
-  {
-   "id": "semi",
-   "name": "半导体",
-   "n": 8,
-   "height": 2,
-   "has_lbc2": true,
-   "denied": false,
-   "qualified": false,
-   "catalyst": {
-    "state": "manual",
-    "text": "待人工确认"
-   },
-   "echelon": {
-    "state": "pass",
-    "text": "涨停8只，最高2板，有2板以上"
-   },
-   "capacity": {
-    "state": "missing",
-    "text": "缺数据：未绑定板块，成交额和中军未核"
-   },
-   "day": {
-    "state": "missing",
-    "text": "缺数据：还没有逐日题材档案，不能推定第几天"
    },
    "members": [
     {
      "code": "002786",
      "name": "银宝山新",
-     "lbc": 2,
+     "lbc": 3,
      "reason": "半导体装备+华为+精密模具+中央汇金",
      "limit_type": "一字板",
-     "hs": 1.07,
-     "float_yi": 34.63,
+     "hs": 1.0,
+     "float_yi": 38.07,
      "tail": false,
      "fbt": "09:25:00",
      "hy": "专用设备",
-     "close": 7.04
-    },
-    {
-     "code": "603316",
-     "name": "诚邦股份",
-     "lbc": 2,
-     "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
-     "limit_type": "T字板",
-     "hs": 2.31,
-     "float_yi": 29.94,
-     "tail": false,
-     "fbt": "09:30:00",
-     "hy": "半导体",
-     "close": 11.33
+     "close": 7.74
     },
     {
      "code": "603360",
      "name": "百傲化学",
-     "lbc": 2,
-     "reason": "光刻机+半导体设备+工业杀菌剂+回购",
+     "lbc": 3,
+     "reason": "光刻机+半导体设备+混合键合+工业杀菌剂",
      "limit_type": "换手板",
-     "hs": 5.97,
-     "float_yi": 80.16,
+     "hs": 11.88,
+     "float_yi": 88.21,
      "tail": false,
-     "fbt": "10:06:21",
+     "fbt": "10:51:32",
      "hy": "农化制品",
-     "close": 11.35
+     "close": 12.49
     },
     {
-     "code": "600198",
-     "name": "大唐电信",
-     "lbc": 1,
-     "reason": "量子科技+安全芯片+特种通信+央企",
+     "code": "603203",
+     "name": "快克智能",
+     "lbc": 2,
+     "reason": "先进封装+光模块检测+精密焊接",
      "limit_type": "换手板",
-     "hs": 7.52,
-     "float_yi": 107.54,
+     "hs": 3.0,
+     "float_yi": 134.93,
      "tail": false,
-     "fbt": "09:34:16",
-     "hy": "通信设备",
-     "close": 8.26
+     "fbt": "09:30:14",
+     "hy": "自动化设",
+     "close": 41.36
     },
     {
-     "code": "002889",
-     "name": "东方嘉盛",
+     "code": "002248",
+     "name": "华东数控",
      "lbc": 1,
-     "reason": "光刻机保税维修+半导体供应链+智慧仓+跨境供应链",
-     "limit_type": "换手板",
-     "hs": 24.65,
-     "float_yi": 39.88,
+     "reason": "半导体订单+圆台磨床+工业母机",
+     "limit_type": "T字板",
+     "hs": 23.5,
+     "float_yi": 31.36,
      "tail": false,
-     "fbt": "09:55:36",
-     "hy": "物流",
-     "close": 15.87
+     "fbt": "09:25:00",
+     "hy": "通用设备",
+     "close": 10.2
     },
     {
-     "code": "001212",
-     "name": "中旗新材",
+     "code": "002685",
+     "name": "华东重机",
      "lbc": 1,
-     "reason": "半导体材料+高纯石英砂+先进封装",
-     "limit_type": "换手板",
-     "hs": 3.12,
-     "float_yi": 47.49,
+     "reason": "GPU芯片+港机订单+定增注册",
+     "limit_type": "T字板",
+     "hs": 8.84,
+     "float_yi": 94.21,
      "tail": false,
-     "fbt": "10:09:42",
-     "hy": "装修建材",
-     "close": 26.29
+     "fbt": "09:25:00",
+     "hy": "工程机械",
+     "close": 9.35
     },
     {
-     "code": "603929",
-     "name": "亚翔集成",
+     "code": "002631",
+     "name": "德尔未来",
      "lbc": 1,
-     "reason": "半导体洁净室+新加坡项目+中证A500调入",
+     "reason": "磷化铟+半导体设备+石墨烯",
      "limit_type": "换手板",
-     "hs": 4.26,
-     "float_yi": 199.21,
+     "hs": 1.45,
+     "float_yi": 67.94,
      "tail": false,
-     "fbt": "11:17:20",
-     "hy": "专业工程",
-     "close": 93.37
+     "fbt": "09:37:45",
+     "hy": "家居用品",
+     "close": 8.56
     },
     {
-     "code": "300386",
-     "name": "飞天诚信",
+     "code": "688797",
+     "name": "臻宝科技",
      "lbc": 1,
-     "reason": "密码算法升级+身份认证+安全芯片",
+     "reason": "半导体设备零部件+存储芯片+股份回购",
      "limit_type": "换手板",
-     "hs": 24.74,
-     "float_yi": 36.32,
+     "hs": 29.4,
+     "float_yi": 61.94,
      "tail": false,
-     "fbt": "13:59:36",
-     "hy": "计算机设",
-     "close": 14.12
+     "fbt": "10:29:53",
+     "hy": "半导体",
+     "close": 212.16
+    },
+    {
+     "code": "002811",
+     "name": "郑中设计",
+     "lbc": 1,
+     "reason": "AI设计+参股半导体+室内设计",
+     "limit_type": "换手板",
+     "hs": 6.98,
+     "float_yi": 38.92,
+     "tail": false,
+     "fbt": "10:30:54",
+     "hy": "装修装饰",
+     "close": 13.75
+    },
+    {
+     "code": "603324",
+     "name": "盛剑科技",
+     "lbc": 1,
+     "reason": "光刻胶配套+电子化学品+半导体附属装备",
+     "limit_type": "换手板",
+     "hs": 14.76,
+     "float_yi": 42.64,
+     "tail": false,
+     "fbt": "10:44:40",
+     "hy": "环保设备",
+     "close": 29.23
+    },
+    {
+     "code": "603316",
+     "name": "诚邦股份",
+     "lbc": 3,
+     "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
+     "limit_type": "换手板",
+     "hs": 16.14,
+     "float_yi": 32.93,
+     "tail": false,
+     "fbt": "09:30:10",
+     "hy": "半导体",
+     "close": 12.46
+    },
+    {
+     "code": "002579",
+     "name": "中京电子",
+     "lbc": 1,
+     "reason": "高阶HDI+存储芯片+光模块PCB",
+     "limit_type": "换手板",
+     "hs": 33.98,
+     "float_yi": 98.13,
+     "tail": false,
+     "fbt": "10:31:24",
+     "hy": "元件",
+     "close": 16.82
     }
    ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 9,
+      "height": 3,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": true,
+   "qualify_note": "新口径：催化已通过；旧门槛未全过或有缺数据，见审计",
    "concept_flow": {
-    "status": "ok",
-    "text": "半导体概念",
-    "concept": "半导体概念",
-    "concept_code": "BK0917",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
+    "status": "数据缺失",
+    "text": "数据缺失"
+   }
+  },
+  {
+   "id": "robot",
+   "name": "机器人",
+   "n": 7,
+   "height": 2,
+   "has_lbc2": true,
+   "denied": false,
+   "qualified": false,
+   "catalyst": {
+    "state": "fail",
+    "text": "窗口内硬信号未映射到本题材（机器人）",
+    "hits": []
+   },
+   "echelon": {
+    "state": "pass",
+    "text": "涨停7只，最高2板，有2板以上"
+   },
+   "capacity": {
+    "state": "missing",
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
+   },
+   "day": {
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
+   },
+   "members": [
+    {
+     "code": "603370",
+     "name": "华新精科",
+     "lbc": 2,
+     "reason": "董事长提议回购+人形机器人+关节电机铁芯",
+     "limit_type": "换手板",
+     "hs": 3.28,
+     "float_yi": 23.21,
+     "tail": false,
+     "fbt": "09:30:02",
+     "hy": "电机Ⅱ",
+     "close": 27.48
+    },
+    {
+     "code": "002148",
+     "name": "北纬科技",
+     "lbc": 1,
+     "reason": "四足机器人+天宇经纬+手机游戏+物联网",
+     "limit_type": "换手板",
+     "hs": 30.26,
+     "float_yi": 40.01,
+     "tail": false,
+     "fbt": "09:30:00",
+     "hy": "通信服务",
+     "close": 8.87
+    },
+    {
+     "code": "603166",
+     "name": "福达股份",
+     "lbc": 1,
+     "reason": "精密减速器+人形机器人+曲轴",
+     "limit_type": "换手板",
+     "hs": 5.22,
+     "float_yi": 77.97,
+     "tail": false,
+     "fbt": "09:30:54",
+     "hy": "汽车零部",
+     "close": 12.13
+    },
+    {
+     "code": "000910",
+     "name": "大亚圣象",
+     "lbc": 1,
+     "reason": "七腾机器人+超薄PCB纤维板+铝板带",
+     "limit_type": "换手板",
+     "hs": 1.36,
+     "float_yi": 27.74,
+     "tail": false,
+     "fbt": "09:36:03",
+     "hy": "家居用品",
+     "close": 5.07
+    },
+    {
+     "code": "002406",
+     "name": "远东传动",
+     "lbc": 1,
+     "reason": "人形机器人+华为昇腾+传动轴",
+     "limit_type": "换手板",
+     "hs": 8.29,
+     "float_yi": 38.73,
+     "tail": false,
+     "fbt": "09:39:12",
+     "hy": "汽车零部",
+     "close": 6.89
+    },
+    {
+     "code": "002354",
+     "name": "天娱数科",
+     "lbc": 1,
+     "reason": "具身智能数据集+AI影视+AI营销+算力",
+     "limit_type": "换手板",
+     "hs": 23.54,
+     "float_yi": 116.17,
+     "tail": false,
+     "fbt": "10:02:33",
+     "hy": "广告营销",
+     "close": 7.14
+    },
+    {
+     "code": "000030",
+     "name": "富奥股份",
+     "lbc": 1,
+     "reason": "机器人+电控减振器+智能底盘+控股股东变更",
+     "limit_type": "换手板",
+     "hs": 1.15,
+     "float_yi": 61.99,
+     "tail": false,
+     "fbt": "13:00:06",
+     "hy": "汽车零部",
+     "close": 3.71
+    }
+   ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 7,
+      "height": 2,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": false,
+   "concept_flow": {
+    "status": "数据缺失",
+    "text": "数据缺失"
+   }
+  },
+  {
+   "id": "tourism",
+   "name": "旅游景区",
+   "n": 6,
+   "height": 2,
+   "has_lbc2": true,
+   "denied": false,
+   "qualified": false,
+   "catalyst": {
+    "state": "fail",
+    "text": "窗口内硬信号未映射到本题材（旅游景区）",
+    "hits": []
+   },
+   "echelon": {
+    "state": "fail",
+    "text": "涨停3只，最高2板，有2板以上"
+   },
+   "capacity": {
+    "state": "missing",
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
+   },
+   "day": {
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
+   },
+   "members": [
+    {
+     "code": "000888",
+     "name": "峨眉山Ａ",
+     "lbc": 2,
+     "reason": "综艺+冰雪旅游+乐山机场通航+文旅产业",
+     "limit_type": "换手板",
+     "hs": 9.12,
+     "float_yi": 69.08,
+     "tail": false,
+     "fbt": "09:32:15",
+     "hy": "旅游及景",
+     "close": 13.11
+    },
+    {
+     "code": "600749",
+     "name": "西藏旅游",
+     "lbc": 2,
+     "reason": "冬游西藏+入境游+景区旅游",
+     "limit_type": "换手板",
+     "hs": 10.85,
+     "float_yi": 29.3,
+     "tail": false,
+     "fbt": "09:52:13",
+     "hy": "旅游及景",
+     "close": 12.91
+    },
+    {
+     "code": "002059",
+     "name": "云南旅游",
+     "lbc": 1,
+     "reason": "景区运营+文旅科技+央企",
+     "limit_type": "换手板",
+     "hs": 8.78,
+     "float_yi": 40.51,
+     "tail": false,
+     "fbt": "10:05:21",
+     "hy": "旅游及景",
+     "close": 4.09
+    },
+    {
+     "code": "000978",
+     "name": "桂林旅游",
+     "lbc": 1,
+     "reason": "旅游酒店+康养冬游+闲置资产处置",
+     "limit_type": "换手板",
+     "hs": 14.93,
+     "float_yi": 31.79,
+     "tail": false,
+     "fbt": "09:49:45",
+     "hy": "旅游及景",
+     "close": 6.79
+    },
+    {
+     "code": "000430",
+     "name": "张家界",
+     "lbc": 1,
+     "reason": "旅游及酒店+大庸古城+入境游+国企改革",
+     "limit_type": "换手板",
+     "hs": 11.51,
+     "float_yi": 23.2,
+     "tail": false,
+     "fbt": "10:08:51",
+     "hy": "旅游及景",
+     "close": 6.26
+    },
+    {
+     "code": "300859",
+     "name": "西域旅游",
+     "lbc": 1,
+     "reason": "旅游及酒店+国有股份划转+新疆文旅",
+     "limit_type": "换手板",
+     "hs": 14.89,
+     "float_yi": 38.02,
+     "tail": false,
+     "fbt": "10:18:12",
+     "hy": "旅游及景",
+     "close": 24.53
+    }
+   ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 3,
+      "height": 2,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": false,
+   "concept_flow": {
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   },
   {
    "id": "compute",
    "name": "算力",
    "n": 5,
+   "height": 2,
+   "has_lbc2": true,
+   "denied": false,
+   "qualified": false,
+   "catalyst": {
+    "state": "fail",
+    "text": "窗口内硬信号未映射到本题材（算力）",
+    "hits": []
+   },
+   "echelon": {
+    "state": "pass",
+    "text": "涨停5只，最高2板，有2板以上"
+   },
+   "capacity": {
+    "state": "missing",
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
+   },
+   "day": {
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
+   },
+   "members": [
+    {
+     "code": "603357",
+     "name": "设计总院",
+     "lbc": 2,
+     "reason": "AI算力+量子通讯数据传输研究+低空经济+工程咨询",
+     "limit_type": "换手板",
+     "hs": 7.79,
+     "float_yi": 33.07,
+     "tail": false,
+     "fbt": "11:24:29",
+     "hy": "工程咨询",
+     "close": 5.9
+    },
+    {
+     "code": "002642",
+     "name": "荣联科技",
+     "lbc": 1,
+     "reason": "华为昇腾+存储设备集采+算力服务+网络安全",
+     "limit_type": "换手板",
+     "hs": 48.18,
+     "float_yi": 92.69,
+     "tail": false,
+     "fbt": "09:31:06",
+     "hy": "IT服务Ⅱ",
+     "close": 14.01
+    },
+    {
+     "code": "002123",
+     "name": "梦网科技",
+     "lbc": 1,
+     "reason": "重载无人机+战略合作+算力租赁+云通信",
+     "limit_type": "换手板",
+     "hs": 3.53,
+     "float_yi": 58.58,
+     "tail": false,
+     "fbt": "09:31:15",
+     "hy": "通信服务",
+     "close": 8.13
+    },
+    {
+     "code": "603890",
+     "name": "春秋电子",
+     "lbc": 1,
+     "reason": "数据中心液冷+人形机器人+股份回购",
+     "limit_type": "换手板",
+     "hs": 2.76,
+     "float_yi": 59.63,
+     "tail": false,
+     "fbt": "09:34:27",
+     "hy": "消费电子",
+     "close": 11.83
+    },
+    {
+     "code": "600797",
+     "name": "浙大网新",
+     "lbc": 1,
+     "reason": "算力租赁+华为昇腾+智算转型+AI应用",
+     "limit_type": "换手板",
+     "hs": 6.03,
+     "float_yi": 75.93,
+     "tail": false,
+     "fbt": "09:58:43",
+     "hy": "IT服务Ⅱ",
+     "close": 7.39
+    }
+   ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 5,
+      "height": 2,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": false,
+   "concept_flow": {
+    "status": "数据缺失",
+    "text": "数据缺失"
+   }
+  },
+  {
+   "id": "alcohol",
+   "name": "酒类",
+   "n": 4,
+   "height": 4,
+   "has_lbc2": true,
+   "denied": false,
+   "qualified": false,
+   "catalyst": {
+    "state": "fail",
+    "text": "窗口内硬信号未映射到本题材（酒类）",
+    "hits": []
+   },
+   "echelon": {
+    "state": "fail",
+    "text": "涨停4只，最高4板，有2板以上"
+   },
+   "capacity": {
+    "state": "missing",
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
+   },
+   "day": {
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
+   },
+   "members": [
+    {
+     "code": "601579",
+     "name": "会稽山",
+     "lbc": 4,
+     "reason": "中高端黄酒+兰亭+酿酒",
+     "limit_type": "换手板",
+     "hs": 17.19,
+     "float_yi": 140.48,
+     "tail": true,
+     "fbt": "14:47:41",
+     "hy": "非白酒",
+     "close": 29.3
+    },
+    {
+     "code": "600702",
+     "name": "舍得酒业",
+     "lbc": 1,
+     "reason": "白酒+老酒战略",
+     "limit_type": "换手板",
+     "hs": 3.16,
+     "float_yi": 114.36,
+     "tail": false,
+     "fbt": "09:41:43",
+     "hy": "白酒Ⅱ",
+     "close": 34.45
+    },
+    {
+     "code": "600381",
+     "name": "青海春天",
+     "lbc": 1,
+     "reason": "白酒+听花酒+股份协议转让+摘帽",
+     "limit_type": "换手板",
+     "hs": 10.15,
+     "float_yi": 33.99,
+     "tail": false,
+     "fbt": "09:52:50",
+     "hy": "食品加工",
+     "close": 5.79
+    },
+    {
+     "code": "000799",
+     "name": "酒鬼酒",
+     "lbc": 1,
+     "reason": "白酒+胖东来合作+国企改革",
+     "limit_type": "换手板",
+     "hs": 6.52,
+     "float_yi": 113.84,
+     "tail": false,
+     "fbt": "10:18:27",
+     "hy": "白酒Ⅱ",
+     "close": 35.04
+    }
+   ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 4,
+      "height": 4,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": false,
+   "concept_flow": {
+    "status": "数据缺失",
+    "text": "数据缺失"
+   }
+  },
+  {
+   "id": "ice",
+   "name": "冰雪旅游",
+   "n": 4,
    "height": 1,
    "has_lbc2": false,
    "denied": false,
    "qualified": false,
    "catalyst": {
-    "state": "manual",
-    "text": "待人工确认"
+    "state": "fail",
+    "text": "窗口内硬信号未映射到本题材（冰雪旅游）",
+    "hits": []
    },
    "echelon": {
     "state": "fail",
-    "text": "涨停5只，最高1板，没有2板以上"
+    "text": "涨停4只，最高1板，没有2板以上"
    },
    "capacity": {
     "state": "missing",
-    "text": "缺数据：未绑定板块，成交额和中军未核"
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
    },
    "day": {
-    "state": "missing",
-    "text": "缺数据：还没有逐日题材档案，不能推定第几天"
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
    },
    "members": [
     {
-     "code": "600654",
-     "name": "中安科",
+     "code": "000978",
+     "name": "桂林旅游",
      "lbc": 1,
-     "reason": "算力+安保安防+网络安全",
+     "reason": "旅游酒店+康养冬游+闲置资产处置",
      "limit_type": "换手板",
-     "hs": 2.13,
-     "float_yi": 68.36,
+     "hs": 14.93,
+     "float_yi": 31.79,
      "tail": false,
-     "fbt": "09:31:13",
-     "hy": "软件开发",
-     "close": 2.95
+     "fbt": "09:49:45",
+     "hy": "旅游及景",
+     "close": 6.79
     },
     {
-     "code": "002657",
-     "name": "中科金财",
+     "code": "000430",
+     "name": "张家界",
      "lbc": 1,
-     "reason": "算力租赁+银行AI+AI应用",
+     "reason": "旅游及酒店+大庸古城+入境游+国企改革",
      "limit_type": "换手板",
-     "hs": 4.64,
-     "float_yi": 51.76,
+     "hs": 11.51,
+     "float_yi": 23.2,
      "tail": false,
-     "fbt": "09:35:27",
-     "hy": "IT服务Ⅱ",
-     "close": 15.4
+     "fbt": "10:08:51",
+     "hy": "旅游及景",
+     "close": 6.26
     },
     {
-     "code": "603203",
-     "name": "快克智能",
+     "code": "300859",
+     "name": "西域旅游",
      "lbc": 1,
-     "reason": "光模块检测+先进封装+精密焊接",
+     "reason": "旅游及酒店+国有股份划转+新疆文旅",
      "limit_type": "换手板",
-     "hs": 4.72,
-     "float_yi": 122.66,
+     "hs": 14.89,
+     "float_yi": 38.02,
      "tail": false,
-     "fbt": "09:42:02",
-     "hy": "自动化设",
-     "close": 37.6
+     "fbt": "10:18:12",
+     "hy": "旅游及景",
+     "close": 24.53
     },
     {
-     "code": "000066",
-     "name": "中国长城",
+     "code": "000530",
+     "name": "冰山冷热",
      "lbc": 1,
-     "reason": "国产CPU+太空算力+自主智算+服务器电源",
+     "reason": "冰雪工程+数据中心液冷+船舶制冷",
      "limit_type": "换手板",
-     "hs": 11.92,
-     "float_yi": 471.26,
+     "hs": 32.93,
+     "float_yi": 70.33,
      "tail": false,
-     "fbt": "13:37:15",
-     "hy": "计算机设",
-     "close": 14.61
-    },
-    {
-     "code": "603357",
-     "name": "设计总院",
-     "lbc": 1,
-     "reason": "量子通讯数据传输研究+AI算力+低空经济+车路云",
-     "limit_type": "换手板",
-     "hs": 3.19,
-     "float_yi": 30.05,
-     "tail": false,
-     "fbt": "14:06:58",
-     "hy": "工程咨询",
-     "close": 5.36
+     "fbt": "10:28:42",
+     "hy": "通用设备",
+     "close": 11.72
     }
    ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 4,
+      "height": 1,
+      "has_lbc2": false,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": false,
    "concept_flow": {
-    "status": "ok",
-    "text": "算力租赁",
-    "concept": "算力租赁",
-    "concept_code": "BK1792",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
+    "status": "数据缺失",
+    "text": "数据缺失"
+   }
+  },
+  {
+   "id": "storage_chip",
+   "name": "存储芯片",
+   "n": 3,
+   "height": 3,
+   "has_lbc2": true,
+   "denied": false,
+   "qualified": false,
+   "catalyst": {
+    "state": "pass",
+    "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+    "hits": [
+     {
+      "date": "2026-12-09",
+      "source": "盈盈《全球财经早报》",
+      "kind": "policy",
+      "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。",
+      "why": [
+       "theme_id=storage_chip",
+       "theme=存储芯片",
+       "keyword=存储",
+       "keyword=芯片"
+      ]
+     }
+    ]
+   },
+   "echelon": {
+    "state": "fail",
+    "text": "涨停2只，最高3板，有2板以上"
+   },
+   "capacity": {
+    "state": "missing",
+    "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+    "amount": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+     "amount_ok": false,
+     "board": null
+    },
+    "midcap_state": "pass"
+   },
+   "day": {
+    "state": "fail",
+    "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "stats": {
+     "window_active_days": 1,
+     "streak_to_asof": 1,
+     "last_active": "2026-12-10",
+     "asof_active": true,
+     "asof": "2026-12-10",
+     "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+    }
+   },
+   "members": [
+    {
+     "code": "603316",
+     "name": "诚邦股份",
+     "lbc": 3,
+     "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
+     "limit_type": "换手板",
+     "hs": 16.14,
+     "float_yi": 32.93,
+     "tail": false,
+     "fbt": "09:30:10",
+     "hy": "半导体",
+     "close": 12.46
+    },
+    {
+     "code": "002579",
+     "name": "中京电子",
+     "lbc": 1,
+     "reason": "高阶HDI+存储芯片+光模块PCB",
+     "limit_type": "换手板",
+     "hs": 33.98,
+     "float_yi": 98.13,
+     "tail": false,
+     "fbt": "10:31:24",
+     "hy": "元件",
+     "close": 16.82
+    },
+    {
+     "code": "688797",
+     "name": "臻宝科技",
+     "lbc": 1,
+     "reason": "半导体设备零部件+存储芯片+股份回购",
+     "limit_type": "换手板",
+     "hs": 29.4,
+     "float_yi": 61.94,
+     "tail": false,
+     "fbt": "10:29:53",
+     "hy": "半导体",
+     "close": 212.16
+    }
+   ],
+   "history": {
+    "window_active_days": 1,
+    "streak_to_asof": 1,
+    "last_active": "2026-12-10",
+    "echelon_days": [
+     {
+      "date": "2026-12-10",
+      "n": 2,
+      "height": 3,
+      "has_lbc2": true,
+      "height_evidence": "lbc"
+     }
+    ],
+    "day_definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+   },
+   "qualified_old": false,
+   "buy_eligible": true,
+   "qualify_note": "新口径：催化已通过；旧门槛未全过或有缺数据，见审计",
+   "concept_flow": {
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   }
  ],
  "pool": [
   {
+   "code": "000430",
+   "name": "张家界",
+   "theme": "冰雪旅游",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 11.51,
+   "float_yi": 23.2,
+   "limit_type": "换手板",
+   "reason": "旅游及酒店+大庸古城+入境游+国企改革",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "旅游及酒店+大庸古城+入境游+国企改革",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨",
+    "突破平台"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000530",
+   "name": "冰山冷热",
+   "theme": "冰雪旅游",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 32.93,
+   "float_yi": 70.33,
+   "limit_type": "换手板",
+   "reason": "冰雪工程+数据中心液冷+船舶制冷",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "冰雪工程+数据中心液冷+船舶制冷",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +3.41亿 日涨幅偏离值达到7%的前5只证券",
+   "lhb_net": 341044255.42,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "均线多头"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000978",
+   "name": "桂林旅游",
+   "theme": "冰雪旅游",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 14.93,
+   "float_yi": 31.79,
+   "limit_type": "换手板",
+   "reason": "旅游酒店+康养冬游+闲置资产处置",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "旅游酒店+康养冬游+闲置资产处置",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "300859",
+   "name": "西域旅游",
+   "theme": "冰雪旅游",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 14.89,
+   "float_yi": 38.02,
+   "limit_type": "换手板",
+   "reason": "旅游及酒店+国有股份划转+新疆文旅",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "旅游及酒店+国有股份划转+新疆文旅",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.57亿 日涨幅达到15%的前5只证券",
+   "lhb_net": 57428230.48,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
    "code": "002786",
    "name": "银宝山新",
    "theme": "半导体",
    "role": "回避·一字",
-   "lbc": 2,
-   "hs": 1.07,
-   "float_yi": 34.63,
+   "lbc": 3,
+   "hs": 1.0,
+   "float_yi": 38.07,
    "limit_type": "一字板",
    "reason": "半导体装备+华为+精密模具+中央汇金",
    "status": "未正式入池",
@@ -562,12 +1189,12 @@
     "公告排雷：缺数据"
    ],
    "limitup_reason": "半导体装备+华为+精密模具+中央汇金",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月7日互动易，公司澄清无“56亿半导体订单”情况，经营数据以定期报告为准；据2026年5月22日投资者关系活动记录表，公司聚焦半导体后道封装与测试环节，以高性能焊线机、固晶机、SMT印刷机为核心产品线，相关设备已完成交付并获得复购订单。2、据2026年半年报，公司长期服务于华为、中兴通讯等全球领先的通信设备制造商，凭借深厚的技术积累、良好交付能力及完善的质量管理体系，成为客户值得信赖的重要合作伙伴。3、据2026年12月3日互动易，公司以精密模具及结构件为",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.21亿 连续三个交易日内，涨幅偏离值累计达到20%的证券",
+   "lhb_net": 21192315.94,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [],
    "strategy_status": "ok"
   },
@@ -575,11 +1202,11 @@
    "code": "603316",
    "name": "诚邦股份",
    "theme": "半导体",
-   "role": "龙头",
-   "lbc": 2,
-   "hs": 2.31,
-   "float_yi": 29.94,
-   "limit_type": "T字板",
+   "role": "连板",
+   "lbc": 3,
+   "hs": 16.14,
+   "float_yi": 32.93,
+   "limit_type": "换手板",
    "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
    "status": "未正式入池",
    "blocks": [
@@ -587,400 +1214,93 @@
     "公告排雷：缺数据"
    ],
    "limitup_reason": "半导体存储+企业级SSD+嵌入式存储扩产",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据证券时报2026年12月7日报道，公司在2026年第三季度业绩说明会上表示，正有序推进核心技术研发及高端存储产品布局，将布局可用于大数据中心和服务器的企业级SSD和高性能嵌入式存储器等相关产品开发。2、据2026年12月8日公告，公司2026年第三季度业绩说明会于12月7日召开，公司称未来将以半导体存储业务作为核心突破业务，通过内生+外延方式实现可持续发展。3、据2026年10月31日公告，公司前三季度营收5.67亿元，同比增长85.39%，归母净利润691.22万元，",
-   "lhb_text": "净买 +0.55亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-   "lhb_net": 54504657.0,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
    "strategy_status": "ok"
   },
   {
    "code": "603360",
    "name": "百傲化学",
    "theme": "半导体",
-   "role": "补涨",
-   "lbc": 2,
-   "hs": 5.97,
-   "float_yi": 80.16,
-   "limit_type": "换手板",
-   "reason": "光刻机+半导体设备+工业杀菌剂+回购",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "光刻机+半导体设备+工业杀菌剂+回购",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：中信建投12月7日研报指出，MATCH法案等事件持续加强自主可控趋势，国内先进设备验证顺利，国产化率将进入快速提升阶段，利好包括光刻机在内的半导体设备板块。公司原因：1、据2026年半年报，自研设备方面公司紧抓国内半导体、新型显示设备国产化替代机遇，持续加大核心装备自主研发投入，多类自研设备取得阶段性关键突破。光刻机配套系统：自研激光对准模块、大吨位光刻机航空减震系统完成多轮技术迭代，零部件国产化配套套件批量应用于二手黄光制程设备再制造业务，随翻新设备交付多家晶圆厂",
-   "lhb_text": "净买 +0.34亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-   "lhb_net": 34045008.01,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "001212",
-   "name": "中旗新材",
-   "theme": "半导体",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 3.12,
-   "float_yi": 47.49,
-   "limit_type": "换手板",
-   "reason": "半导体材料+高纯石英砂+先进封装",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "半导体材料+高纯石英砂+先进封装",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年7月14日互动易，公司已建成约6000吨高纯石英砂生产线及研发实验室，罗城硅晶新材料项目一期已完成建设并逐步投入生产。2、据2026年8月21日半年报，公司已具备生产4N8级高纯石英砂能力，产品可用于石英坩埚外层、中层及内层材料，并已在部分客户中开展应用或验证。3、根据2025年6月3日投资者关系活动记录表：公司的产品主要定位于未来的先进封装技术，包括2.5D、3D封装，以及面向人工智能应用的芯片制造所需的特殊设备的设计、开发与制造。4、据2026年9月15日",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "002889",
-   "name": "东方嘉盛",
-   "theme": "半导体",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 24.65,
-   "float_yi": 39.88,
-   "limit_type": "换手板",
-   "reason": "光刻机保税维修+半导体供应链+智慧仓+跨境供应链",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "光刻机保税维修+半导体供应链+智慧仓+跨境供应链",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：中信建投12月7日研报指出，MATCH法案等事件持续加强自主可控趋势，国内先进设备验证顺利，国产化率将进入快速提升阶段，利好包括光刻机在内的半导体设备板块。公司原因：1、据2026年12月8日证券日报报道，公司携生态供应链方案亮相第20届中国物博会，围绕跨境端到端服务及战略型产业供应链生态建设，展示全球履约网络与全链路交付能力，为集成电路与高端制造企业、跨境卖家提供供应链支撑。2、据2023年9月8日互动易，公司获批设立寄售维修保税仓库，中标与国际头部芯片光刻机厂商",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "300386",
-   "name": "飞天诚信",
-   "theme": "半导体",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 24.74,
-   "float_yi": 36.32,
-   "limit_type": "换手板",
-   "reason": "密码算法升级+身份认证+安全芯片",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "密码算法升级+身份认证+安全芯片",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：当地时间12月8日，Anthropic宣布，鉴于先进AI模型的数学能力正在加速提升，公司正式更新使用政策，即日起禁止用户利用Claude开发新的或改进现有的密码破解方法，以及求解广泛使用的密码技术赖以保障安全的数学问题。公司原因：1、据2026年12月8日官微，OpenAI与Anthropic联合声明称部分加密技术底层数学原理存在弱点，公司ePasstoken已支持ECCP-384和P-521；据2026年12月8日官微，公司已支持RSA-4096。2、据2026年",
-   "lhb_text": "净买 +1.06亿 日涨幅达到15%的前5只证券",
-   "lhb_net": 106492303.66,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "600198",
-   "name": "大唐电信",
-   "theme": "半导体",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 7.52,
-   "float_yi": 107.54,
-   "limit_type": "换手板",
-   "reason": "量子科技+安全芯片+特种通信+央企",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "量子科技+安全芯片+特种通信+央企",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：当地时间12月8日，Anthropic宣布，鉴于先进AI模型的数学能力正在加速提升，公司正式更新使用政策，即日起禁止用户利用Claude开发新的或改进现有的密码破解方法，以及求解广泛使用的密码技术赖以保障安全的数学问题。公司原因：1、据2026年12月5日股票交易风险提示公告，公司股票交易在12月2日和3日连续2个交易日收盘价格涨幅偏离值累计达20%，12月4日股价以涨停价收盘，公司提示股票价格短期内涨幅较大风险；据2026年12月4日股票交易异常波动公告，公司目前",
-   "lhb_text": "净买 +1.83亿 有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
-   "lhb_net": 182718558.63,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "突破平台"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "603929",
-   "name": "亚翔集成",
-   "theme": "半导体",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 4.26,
-   "float_yi": 199.21,
-   "limit_type": "换手板",
-   "reason": "半导体洁净室+新加坡项目+中证A500调入",
-   "status": "未正式入池",
-   "blocks": [
-    "流通市值199.2亿，不在15–150亿",
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "半导体洁净室+新加坡项目+中证A500调入",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年7月14日互动易，公司主营业务为IC半导体洁净室工程建造，长期服务台积电等多个国际知名半导体头部企业，积极接洽拓展全球半导体头部企业海外业务。2、据2026年12月8日晚公告，公司全资子公司凌迈智(新加坡)股份有限公司中标联华电子股份有限公司新加坡分公司晶圆厂扩建配套工程，中标金额为5.22亿美元(含税)；同时，凌迈智与亚翔集成控股股东亚翔工程股份有限公司新加坡分公司(以下简称“新加坡分公司”)签署海外机电工程项目订单，合同总金额约为12.44亿元(含税)，本",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "放量上涨"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "603040",
-   "name": "新坐标",
-   "theme": "机器人",
    "role": "龙头",
    "lbc": 3,
-   "hs": 5.65,
-   "float_yi": 95.08,
+   "hs": 11.88,
+   "float_yi": 88.21,
    "limit_type": "换手板",
-   "reason": "机器人丝杠+冷精密成形+汽车零部件",
+   "reason": "光刻机+半导体设备+混合键合+工业杀菌剂",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "机器人丝杠+冷精密成形+汽车零部件",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年11月3日互动易，公司已开发大承载和微型滚柱丝杠、微型梯形丝杠及精密滚珠丝杠等产品，配合客户完成定制化研发、迭代与送样，已实现小批量生产并达成销售收入，相关产品应用场景包括机器人线性执行关节。2、据2026年8月28日半年度报告，公司以冷精密成形技术为支点，精密零件产品应用已延伸至电驱动传动系统、滚珠丝杠及行星滚柱丝杠等领域，并设立子公司专注丝杠产品研发生产。3、据2026年8月28日半年度报告，公司主营精密零部件，气门组及气门传动组产品适配燃油车、混合动力车",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "002164",
-   "name": "宁波东力",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 2,
-   "hs": 17.68,
-   "float_yi": 132.37,
-   "limit_type": "换手板",
-   "reason": "精密减速器+人形机器人+尼得科合作",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "精密减速器+人形机器人+尼得科合作",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年11月27日投资者关系活动记录表，公司精密减速器聚焦具身智能及工业自动化装备赛道，布局谐波减速器、精密行星减速器两大产品，目前在手订单充分，产能处于爬坡阶段；一期厂房近日完成竣工验收，12月底前完成首批进口设备安装调试投用。2、据2026年8月27日向特定对象发行A股股票募集资金使用的可行性分析报告，公司与尼得科签署战略合作协议，成为其机器人减速器零部件独家合作伙伴。3、据2026年10月28日三季报，公司前三季度营收12.20亿元，同比增长9.42%；归母净",
-   "lhb_text": "净买 +1.13亿 日涨幅偏离值达到7%的前5只证券",
-   "lhb_net": 113122770.07,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "突破平台",
-    "均线多头"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "002338",
-   "name": "奥普光电",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 2,
-   "hs": 3.75,
-   "float_yi": 107.64,
-   "limit_type": "换手板",
-   "reason": "高端装备智能制造园区+长春光机所背景+光栅传感器+机器人",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "高端装备智能制造园区+长春光机所背景+光栅传感器+机器人",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月8日公告，公司拟与长春经济技术开发区管理委员会签订《投资协议书》，投资建设高端装备智能制造园区项目，计划总投资不超过7亿元，建设集精密加工、光电装调、检测验证和质量控制于一体的高端智能制造基地，预计2028年12月完工。2、公司控股股东及最终实控人为中国科学院长春光学精密机械与物理研究所。3、据2026年11月20日互动易，截至2026年三季度公司光栅传感器类产品销售额同比实现增长，子公司禹衡光学光栅尺、编码器为工业机器人、伺服电机核心功能部件。（免责声",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "突破平台"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "002456",
-   "name": "欧菲光",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 2,
-   "hs": 10.9,
-   "float_yi": 210.96,
-   "limit_type": "换手板",
-   "reason": "机器视觉+人形机器人+3D视觉",
-   "status": "未正式入池",
-   "blocks": [
-    "流通市值211.0亿，不在15–150亿",
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "机器视觉+人形机器人+3D视觉",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据证券时报2026年12月8日报道，英飞凌与欧菲光在3D视觉领域取得新业务进展，基于英飞凌REAL3iToF技术打造的3D视觉感知方案已成功应用于人形机器人，并搭载于全新发布的启元人形机器人。2、据2026年11月4日投资者关系管理信息，公司机器视觉产品应用于具身智能与通用机器人等四大行业群，产品含RoboVisionDex400R机器人视觉系统，四季度重点保障在手订单交付验收。3、据2026年11月19日互动易，公司在机器人领域主要面向扫地机器人、服务机器人、庭院割草机",
-   "lhb_text": "净买 +1.29亿 日涨幅偏离值达到7%的前5只证券；连续三个交易日内，涨幅偏离值累计达到20%的证券",
-   "lhb_net": 129233896.94,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "limitup_reason": "光刻机+半导体设备+混合键合+工业杀菌剂",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.26亿 有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+   "lhb_net": 26341075.45,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [
     "放量上涨"
    ],
    "strategy_status": "ok"
   },
   {
-   "code": "003005",
-   "name": "竞业达",
-   "theme": "机器人",
+   "code": "603203",
+   "name": "快克智能",
+   "theme": "半导体",
    "role": "补涨",
-   "lbc": 1,
-   "hs": 13.71,
-   "float_yi": 18.76,
+   "lbc": 2,
+   "hs": 3.0,
+   "float_yi": 134.93,
    "limit_type": "换手板",
-   "reason": "AI教育+人形机器人实验系统+智慧招考",
+   "reason": "先进封装+光模块检测+精密焊接",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "AI教育+人形机器人实验系统+智慧招考",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月8日官微，12月4日四川省高等教育学会教学质量保障专业委员会年会在四川大学举行，公司协办并发表《产教融合引领，AIGC赋能高质量教学与评价闭环》主题报告，当选第二届企业委员单位，并作为核心企业参与“高校质量保障体系建设智能助手”成果发布。2、据2026年8月29日半年度报告，公司自主研发具身智能人形机器人实验系统相关软硬件并配套课程体系，构建星空教育大模型、AI智能体平台及教育智能体集群，形成智慧教育、智慧招考、智慧轨道三类业务。3、据2026年9月2日",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
+   "limitup_reason": "先进封装+光模块检测+精密焊接",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.11亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+   "lhb_net": 11242499.63,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "停机坪"
+   ],
    "strategy_status": "ok"
   },
   {
-   "code": "003033",
-   "name": "征和工业",
-   "theme": "机器人",
+   "code": "002248",
+   "name": "华东数控",
+   "theme": "半导体",
    "role": "补涨",
    "lbc": 1,
-   "hs": 4.78,
-   "float_yi": 67.27,
-   "limit_type": "换手板",
-   "reason": "灵巧手+人形机器人+拟收购酷尔芯",
+   "hs": 23.5,
+   "float_yi": 31.36,
+   "limit_type": "T字板",
+   "reason": "半导体订单+圆台磨床+工业母机",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "灵巧手+人形机器人+拟收购酷尔芯",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年11月14日公告，公司拟以现金增资1亿元并收购股权，合计取得苏州酷尔芯科技有限公司51.11%股权，标的公司将成为控股子公司并纳入合并报表范围。2、据2026年12月8日媒体报道，TrendForce发布预测，2027年全球人形机器人出货量上看15万台；据2026年9月17日募集说明书，公司“微型链系统软硬件一体化研发制造项目”主要开展具身机器人智能灵巧手整机设计、控制系统及触觉感知系统等研发，并形成灵巧手及配套产品规模化生产能力。3、据2026年5月8日互动",
+   "limitup_reason": "半导体订单+圆台磨床+工业母机",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "301252",
-   "name": "同星科技",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 10.94,
-   "float_yi": 71.42,
-   "limit_type": "换手板",
-   "reason": "人形机器人+液冷服务器+可转债受理",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "人形机器人+液冷服务器+可转债受理",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月3日公告，公司向不特定对象发行可转债申请获深交所受理，募集说明书披露具身机器人灵巧手热管理系统、数据中心氟泵冷却热管理系统解决方案均处于在研阶段。2、据2026年10月21日互动易，公司数据中心液冷业务换热核心部件已通过客户认证并批量稳定供货，液冷换热模组处于客户送样、联合整机测试阶段。3、据2026年8月21日半年报，控股子公司无锡同为聚焦人形机器人本体、关节模组、减速器精密结构件加工制造，已实现批量稳定供货。（免责声明：本内容由AI技术搜集公开信息总",
-   "lhb_text": "净买 +0.47亿 日涨幅达到15%的前5只证券；连续三个交易日内，涨幅偏离值累计达到30%的证券",
-   "lhb_net": 46569794.65,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "600114",
-   "name": "东睦股份",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 4.72,
-   "float_yi": 127.7,
-   "limit_type": "换手板",
-   "reason": "人形机器人+折叠屏铰链+粉末冶金",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "人形机器人+折叠屏铰链+粉末冶金",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年4月21日年报，公司开发了机器人用行星减速器、谐波减速器、摆线减速器等多款产品，行星减速器已与国内某知名人形机器人公司签订样品项目采购协议。2、据2026年7月1日互动易，公司是华为、小米、荣耀等智能折叠屏手机柔性铰链主力供应商，2025年MIM技术平台销售收入25.40亿元，折叠机等高端消费电子产品占比达73.28%。3、据2026年8月28日半年报，公司业务覆盖汽车、家电等领域，并加速布局粉末冶金新材料在机器人、AI算力、高端消费电子等领域的应用。（免责声",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "600933",
-   "name": "爱柯迪",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 3.77,
-   "float_yi": 144.94,
-   "limit_type": "换手板",
-   "reason": "机器人零部件+精密压铸+汽车零部件",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "机器人零部件+精密压铸+汽车零部件",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月3日互动易，公司机器人领域产品涉及各类有表面处理要求的铝合金结构件壳体及部分装配要求的组装件壳体，相关产品目前处于小批量供货阶段。2、据2026年9月12日业绩说明会公告，公司机器人零部件业务现阶段整体营收占公司总营收比重较小，后续发展具有较大不确定性。3、据2026年10月29日三季报，公司前三季度营收68.17亿元，同比增长28.38%，归母净利润7.06亿元，同比下降21.20%。（免责声明：本内容由AI技术搜集公开信息总结生成，仅供参考，不构成投",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [
     "放量上涨",
     "突破平台"
@@ -988,266 +1308,574 @@
    "strategy_status": "ok"
   },
   {
-   "code": "603025",
-   "name": "大豪科技",
-   "theme": "机器人",
+   "code": "002579",
+   "name": "中京电子",
+   "theme": "半导体",
    "role": "补涨",
    "lbc": 1,
-   "hs": 2.02,
-   "float_yi": 148.74,
+   "hs": 33.98,
+   "float_yi": 98.13,
    "limit_type": "换手板",
-   "reason": "网络安全+机器人+缝制电控龙头",
+   "reason": "高阶HDI+存储芯片+光模块PCB",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "网络安全+机器人+缝制电控龙头",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：当地时间12月8日，Anthropic宣布，鉴于先进AI模型的数学能力正在加速提升，公司正式更新使用政策，即日起禁止用户利用Claude开发新的或改进现有的密码破解方法，以及求解广泛使用的密码技术赖以保障安全的数学问题。公司原因：1、据2026年12月7日互动易，公司正积极推进控股子公司兴汉网际上市培育工作，兴汉网际目前在全国中小企业股份转让系统创新层挂牌。2、据2026年8月14日半年报，子公司兴汉网际为网络安全硬件供应商，已形成基于X86、ARM、国产飞腾、海光",
+   "limitup_reason": "高阶HDI+存储芯片+光模块PCB",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.14亿 日换手率达到20%的前5只证券；日涨幅偏离值达到7%的前5只证券",
+   "lhb_net": 13734321.64,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002631",
+   "name": "德尔未来",
+   "theme": "半导体",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 1.45,
+   "float_yi": 67.94,
+   "limit_type": "换手板",
+   "reason": "磷化铟+半导体设备+石墨烯",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "磷化铟+半导体设备+石墨烯",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002685",
+   "name": "华东重机",
+   "theme": "半导体",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 8.84,
+   "float_yi": 94.21,
+   "limit_type": "T字板",
+   "reason": "GPU芯片+港机订单+定增注册",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "GPU芯片+港机订单+定增注册",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002811",
+   "name": "郑中设计",
+   "theme": "半导体",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 6.98,
+   "float_yi": 38.92,
+   "limit_type": "换手板",
+   "reason": "AI设计+参股半导体+室内设计",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "AI设计+参股半导体+室内设计",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "603324",
+   "name": "盛剑科技",
+   "theme": "半导体",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 14.76,
+   "float_yi": 42.64,
+   "limit_type": "换手板",
+   "reason": "光刻胶配套+电子化学品+半导体附属装备",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "光刻胶配套+电子化学品+半导体附属装备",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "688797",
+   "name": "臻宝科技",
+   "theme": "半导体",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 29.4,
+   "float_yi": 61.94,
+   "limit_type": "换手板",
+   "reason": "半导体设备零部件+存储芯片+股份回购",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "半导体设备零部件+存储芯片+股份回购",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.08亿 有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+   "lhb_net": 7656801.59999999,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "603316",
+   "name": "诚邦股份",
+   "theme": "存储芯片",
+   "role": "龙头",
+   "lbc": 3,
+   "hs": 16.14,
+   "float_yi": 32.93,
+   "limit_type": "换手板",
+   "reason": "半导体存储+企业级SSD+嵌入式存储扩产",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "半导体存储+企业级SSD+嵌入式存储扩产",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002579",
+   "name": "中京电子",
+   "theme": "存储芯片",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 33.98,
+   "float_yi": 98.13,
+   "limit_type": "换手板",
+   "reason": "高阶HDI+存储芯片+光模块PCB",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "高阶HDI+存储芯片+光模块PCB",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.14亿 日换手率达到20%的前5只证券；日涨幅偏离值达到7%的前5只证券",
+   "lhb_net": 13734321.64,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "688797",
+   "name": "臻宝科技",
+   "theme": "存储芯片",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 29.4,
+   "float_yi": 61.94,
+   "limit_type": "换手板",
+   "reason": "半导体设备零部件+存储芯片+股份回购",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "半导体设备零部件+存储芯片+股份回购",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.08亿 有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+   "lhb_net": 7656801.59999999,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000888",
+   "name": "峨眉山Ａ",
+   "theme": "旅游景区",
+   "role": "龙头",
+   "lbc": 2,
+   "hs": 9.12,
+   "float_yi": 69.08,
+   "limit_type": "换手板",
+   "reason": "综艺+冰雪旅游+乐山机场通航+文旅产业",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "综艺+冰雪旅游+乐山机场通航+文旅产业",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +1.46亿 连续三个交易日内，涨幅偏离值累计达到20%的证券",
+   "lhb_net": 146434165.61,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "600749",
+   "name": "西藏旅游",
+   "theme": "旅游景区",
+   "role": "补涨",
+   "lbc": 2,
+   "hs": 10.85,
+   "float_yi": 29.3,
+   "limit_type": "换手板",
+   "reason": "冬游西藏+入境游+景区旅游",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "冬游西藏+入境游+景区旅游",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 -0.16亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+   "lhb_net": -15590655.42,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000430",
+   "name": "张家界",
+   "theme": "旅游景区",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 11.51,
+   "float_yi": 23.2,
+   "limit_type": "换手板",
+   "reason": "旅游及酒店+大庸古城+入境游+国企改革",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "旅游及酒店+大庸古城+入境游+国企改革",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨",
     "突破平台"
    ],
    "strategy_status": "ok"
   },
   {
-   "code": "603179",
-   "name": "新泉股份",
-   "theme": "机器人",
+   "code": "000978",
+   "name": "桂林旅游",
+   "theme": "旅游景区",
    "role": "补涨",
    "lbc": 1,
-   "hs": 5.25,
-   "float_yi": 338.46,
+   "hs": 14.93,
+   "float_yi": 31.79,
    "limit_type": "换手板",
-   "reason": "机器人零部件+汽车饰件+座椅业务",
+   "reason": "旅游酒店+康养冬游+闲置资产处置",
    "status": "未正式入池",
    "blocks": [
-    "流通市值338.5亿，不在15–150亿",
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "机器人零部件+汽车饰件+座椅业务",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2025年12月11日公告，公司投资1亿元设立常州新泉智能机器人有限公司，聚焦机器人核心零部件及轻量化结构件研发生产；据2026年8月4日半年报，公司持有新泉机器人70%股权，该子公司尚未开展业务。2、据2026年3月20日年报，公司主营汽车饰件整体解决方案，产品覆盖内饰、外饰及座椅附件，并计划在墨西哥、欧洲及东南亚建立新生产基地。3、据2026年10月31日三季报，公司前三季度营收127.02亿元，同比增长11.29%；归母净利润6.38亿元，同比增长2.49%。（免",
+   "limitup_reason": "旅游酒店+康养冬游+闲置资产处置",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002059",
+   "name": "云南旅游",
+   "theme": "旅游景区",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 8.78,
+   "float_yi": 40.51,
+   "limit_type": "换手板",
+   "reason": "景区运营+文旅科技+央企",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "景区运营+文旅科技+央企",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "300859",
+   "name": "西域旅游",
+   "theme": "旅游景区",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 14.89,
+   "float_yi": 38.02,
+   "limit_type": "换手板",
+   "reason": "旅游及酒店+国有股份划转+新疆文旅",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "旅游及酒店+国有股份划转+新疆文旅",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.57亿 日涨幅达到15%的前5只证券",
+   "lhb_net": 57428230.48,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
    "strategy_status": "ok"
   },
   {
    "code": "603370",
    "name": "华新精科",
    "theme": "机器人",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 9.24,
-   "float_yi": 21.1,
+   "role": "龙头",
+   "lbc": 2,
+   "hs": 3.28,
+   "float_yi": 23.21,
    "limit_type": "换手板",
-   "reason": "人形机器人+关节电机铁芯+精密冲压铁芯",
+   "reason": "董事长提议回购+人形机器人+关节电机铁芯",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "人形机器人+关节电机铁芯+精密冲压铁芯",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：12月4日，在特斯拉股东大会上，马斯克预计人形机器人将于2027年四季度前后实现规模化生产，目标年产能达到100万台。公司原因：1、据2026年8月25日公告，公司具身智能板块聚焦人形机器人等赛道，主营无框力矩电机铁芯、空心杯电机铁芯等关节精密铁芯零部件，截至2026年6月30日累计获得12个项目定点，其中国内10个、海外2个。2、据2026年8月25日半年报，公司深耕精密冲压铁芯行业二十余载，自主研发模内点胶技术实现高速级进模内冲压与粘接同步完成，降低涡流损耗与噪",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "limitup_reason": "董事长提议回购+人形机器人+关节电机铁芯",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.56亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+   "lhb_net": 56318829.21,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [],
    "strategy_status": "ok"
   },
   {
-   "code": "603418",
-   "name": "友升股份",
+   "code": "000030",
+   "name": "富奥股份",
    "theme": "机器人",
    "role": "补涨",
    "lbc": 1,
-   "hs": 6.98,
-   "float_yi": 36.78,
+   "hs": 1.15,
+   "float_yi": 61.99,
    "limit_type": "换手板",
-   "reason": "人形机器人+汽车轻量化+特斯拉客户",
+   "reason": "机器人+电控减振器+智能底盘+控股股东变更",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "人形机器人+汽车轻量化+特斯拉客户",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年10月30日三季报，公司正积极推动某人形机器人客户相关产品开发设计及交付任务，机器人业务处于小批量验证阶段。2、据2026年4月29日年报，公司以汽车轻量化铝合金零部件为主业，形成材料自研及挤压、锻造、精密机加、焊接一体化制造能力；据2026年10月21日互动易，特斯拉是公司汽车零部件核心客户，双方合作关系较为紧密。3、据2026年12月8日报道，特斯拉人形机器人产线已在弗里蒙特爬坡，目标年产能100万台，预计2027年第四季度规模化生产并对外交付。（免责声明",
+   "limitup_reason": "机器人+电控减振器+智能底盘+控股股东变更",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000910",
+   "name": "大亚圣象",
+   "theme": "机器人",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 1.36,
+   "float_yi": 27.74,
+   "limit_type": "换手板",
+   "reason": "七腾机器人+超薄PCB纤维板+铝板带",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "七腾机器人+超薄PCB纤维板+铝板带",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002148",
+   "name": "北纬科技",
+   "theme": "机器人",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 30.26,
+   "float_yi": 40.01,
+   "limit_type": "换手板",
+   "reason": "四足机器人+天宇经纬+手机游戏+物联网",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "四足机器人+天宇经纬+手机游戏+物联网",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002354",
+   "name": "天娱数科",
+   "theme": "机器人",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 23.54,
+   "float_yi": 116.17,
+   "limit_type": "换手板",
+   "reason": "具身智能数据集+AI影视+AI营销+算力",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "具身智能数据集+AI影视+AI营销+算力",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +3.98亿 日涨幅偏离值达到7%的前5只证券",
+   "lhb_net": 397793559.3,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [
     "放量上涨"
    ],
    "strategy_status": "ok"
   },
   {
-   "code": "603955",
-   "name": "灵动股份",
+   "code": "002406",
+   "name": "远东传动",
    "theme": "机器人",
    "role": "补涨",
    "lbc": 1,
-   "hs": 8.09,
-   "float_yi": 43.88,
+   "hs": 8.29,
+   "float_yi": 38.73,
    "limit_type": "换手板",
-   "reason": "宠物经济+机器人+文旅+证券简称变更",
+   "reason": "人形机器人+华为昇腾+传动轴",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "宠物经济+机器人+文旅+证券简称变更",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月2日股票交易异常波动公告，2026年上半年公司宠物业务营业收入占公司整体营业收入比重为63.16%，为公司目前核心主营业务。2、据绍兴市发改委2025年10月31日官方公众号文章，公司子公司浙江深辰凯动科技的羽毛球机器人正从实验原型阶段迈向产业化，为市场推广做好准备。3、据2026年半年报，公司生态园林业务主要聚焦城市更新、乡村振兴、生态修复三大业务方向，同时依托多业务资质优势，灵活承接各类建筑工程项目，进一步丰富业务构成与收入来源。公司文旅运营业务已由",
+   "limitup_reason": "人形机器人+华为昇腾+传动轴",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "均线多头"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "688698",
-   "name": "伟创电气",
-   "theme": "机器人",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 11.74,
-   "float_yi": 94.44,
-   "limit_type": "换手板",
-   "reason": "人形机器人+具身智能+工业自动化",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "人形机器人+具身智能+工业自动化",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月4日投资者关系活动记录表，公司深度布局机器人全场景核心动力与运动控制解决方案，覆盖具身智能、人机协作、高效移动三大赛道，聚焦执行端核心零部件研发，推出空心杯电机、无框力矩电机、低压伺服系统、伺服一体轮等产品，并通过合资公司布局关节模组、灵巧手等解决方案。2、据2026年10月30日三季报，公司具身智能产品收入4788.91万元，同比增长215.01%；工业自动化产品收入14.07亿元，同比增长11.64%。3、据2026年11月11日投资者关系活动记录表",
-   "lhb_text": "净买 +1.35亿 有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
-   "lhb_net": 134665986.26,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "放量上涨"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "000066",
-   "name": "中国长城",
-   "theme": "算力",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 11.92,
-   "float_yi": 471.26,
-   "limit_type": "换手板",
-   "reason": "国产CPU+太空算力+自主智算+服务器电源",
-   "status": "未正式入池",
-   "blocks": [
-    "流通市值471.3亿，不在15–150亿",
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "国产CPU+太空算力+自主智算+服务器电源",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、国产CPU领域领军企业飞腾公司是中国长城的参股企业，公司持有飞腾公司28.035%股份。据2026年11月26日互动易，公司聚焦自主智算产业，加速推动服务器、计算芯片、算力网络等关键核心技术突破；据2026年11月24日官微，公司已推出基于飞腾平台的AI系列服务器，技术重心向算力集群、超节点等系统级架构延伸。2、据2026年11月26日互动易，公司计算产业相关产品可为太空算力建设提供算力基础。3、据2026年11月26日互动易，公司关注AI算力基础设施供电架构技术演进，综",
-   "lhb_text": "净买 +1.78亿 日涨幅偏离值达到7%的前5只证券",
-   "lhb_net": 177860237.09,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [],
    "strategy_status": "ok"
   },
   {
-   "code": "002657",
-   "name": "中科金财",
-   "theme": "算力",
+   "code": "603166",
+   "name": "福达股份",
+   "theme": "机器人",
    "role": "补涨",
    "lbc": 1,
-   "hs": 4.64,
-   "float_yi": 51.76,
+   "hs": 5.22,
+   "float_yi": 77.97,
    "limit_type": "换手板",
-   "reason": "算力租赁+银行AI+AI应用",
+   "reason": "精密减速器+人形机器人+曲轴",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "算力租赁+银行AI+AI应用",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2023年9月公告，公司以自有资金2亿元设立全资子公司中科智算，主营算力中心咨询、建设、运维及算力租赁、算力运营业务。2、据2025年年报，公司金融科技综合服务覆盖银行前、中、后台全业务流程，累计服务国内外银行客户500余家；据2026年4月29日年报，公司与头部AI厂商合作覆盖基础设施、平台工具、产品实施、场景交付全链条，落地AI原生智能体平台、智能营销、全流程智能贷款等核心场景。3、据2026年8月4日半年报，公司组建由语言学、社会学、哲学专家构成的咨询团队，在认知",
+   "limitup_reason": "精密减速器+人形机器人+曲轴",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [
+    "放量上涨",
     "突破平台"
-   ],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "600654",
-   "name": "中安科",
-   "theme": "算力",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 2.13,
-   "float_yi": 68.36,
-   "limit_type": "换手板",
-   "reason": "算力+安保安防+网络安全",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "算力+安保安防+网络安全",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：当地时间12月8日，Anthropic宣布，鉴于先进AI模型的数学能力正在加速提升，公司正式更新使用政策，即日起禁止用户利用Claude开发新的或改进现有的密码破解方法，以及求解广泛使用的密码技术赖以保障安全的数学问题。公司原因：1、据2026年6月4日公告，公司子公司中标宜兴市人工智能算力中心设备采购及运营项目，中标金额2.53亿元，并计划分两期建设总算力1000P的人工智能算力中心。2、据2026年8月27日半年度报告，公司形成境内外安保、安防完整产业链，覆盖安",
-   "lhb_text": "净买 +0.63亿 有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-   "lhb_net": 62894421.75,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [],
-   "strategy_status": "ok"
-  },
-  {
-   "code": "603203",
-   "name": "快克智能",
-   "theme": "算力",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 4.72,
-   "float_yi": 122.66,
-   "limit_type": "换手板",
-   "reason": "光模块检测+先进封装+精密焊接",
-   "status": "未正式入池",
-   "blocks": [
-    "20日均成交额：缺数据",
-    "公告排雷：缺数据"
-   ],
-   "limitup_reason": "光模块检测+先进封装+精密焊接",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年8月27日半年报，公司自主研发光模块专用光学检测设备，可识别激光器芯片偏移、金线键合缺陷、光芯片波导区亚微米级损伤等，形成光芯片多面检等系列产品，适配多种封装工艺。2、据2026年8月27日半年报，公司全资子公司快克芯装备自主开发热压键合、高速高精共晶/固晶等核心装备，产品应用于高带宽存储三维堆叠、先进封装等领域。3、据2026年5月9日年度股东会会议资料，公司主营精密焊接装联设备、机器视觉制程设备、智能制造成套装备和固晶键合封装设备，下游涉及消费电子、半导体",
-   "lhb_text": "未上榜",
-   "lhb_net": null,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "停机坪"
    ],
    "strategy_status": "ok"
   },
@@ -1255,46 +1883,523 @@
    "code": "603357",
    "name": "设计总院",
    "theme": "算力",
-   "role": "补涨",
-   "lbc": 1,
-   "hs": 3.19,
-   "float_yi": 30.05,
+   "role": "龙头",
+   "lbc": 2,
+   "hs": 7.79,
+   "float_yi": 33.07,
    "limit_type": "换手板",
-   "reason": "量子通讯数据传输研究+AI算力+低空经济+车路云",
+   "reason": "AI算力+量子通讯数据传输研究+低空经济+工程咨询",
    "status": "未正式入池",
    "blocks": [
     "20日均成交额：缺数据",
     "公告排雷：缺数据"
    ],
-   "limitup_reason": "量子通讯数据传输研究+AI算力+低空经济+车路云",
-   "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：当地时间12月8日，Anthropic宣布，鉴于先进AI模型的数学能力正在加速提升，公司正式更新使用政策，即日起禁止用户利用Claude开发新的或改进现有的密码破解方法，以及求解广泛使用的密码技术赖以保障安全的数学问题。公司原因：1、据2025年9月29日互动易，公司前期开展了关于特定场景下量子通讯数据的传输方面的前期研究工作，目前该研究工作对公司业务暂无影响。2、据2026年12月2日互动易，公司的AI算力主要服务于自身勘察设计主业及交通基础设施数智化业务，算力资",
-   "lhb_text": "净买 +0.06亿 有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-   "lhb_net": 5627828.48,
-   "chip_open_text": "未上榜",
-   "chip_end_text": "未上榜",
+   "limitup_reason": "AI算力+量子通讯数据传输研究+低空经济+工程咨询",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.16亿 有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券；非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+   "lhb_net": 15576181.6,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨",
+    "突破平台"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002123",
+   "name": "梦网科技",
+   "theme": "算力",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 3.53,
+   "float_yi": 58.58,
+   "limit_type": "换手板",
+   "reason": "重载无人机+战略合作+算力租赁+云通信",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "重载无人机+战略合作+算力租赁+云通信",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "theme": "算力",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 48.18,
+   "float_yi": 92.69,
+   "limit_type": "换手板",
+   "reason": "华为昇腾+存储设备集采+算力服务+网络安全",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "华为昇腾+存储设备集采+算力服务+网络安全",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +2.25亿 日涨幅偏离值达到7%的前5只证券；日换手率达到20%的前5只证券",
+   "lhb_net": 225241021.49,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "600797",
+   "name": "浙大网新",
+   "theme": "算力",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 6.03,
+   "float_yi": 75.93,
+   "limit_type": "换手板",
+   "reason": "算力租赁+华为昇腾+智算转型+AI应用",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "算力租赁+华为昇腾+智算转型+AI应用",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "603890",
+   "name": "春秋电子",
+   "theme": "算力",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 2.76,
+   "float_yi": 59.63,
+   "limit_type": "换手板",
+   "reason": "数据中心液冷+人形机器人+股份回购",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "数据中心液冷+人形机器人+股份回购",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.43亿 有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+   "lhb_net": 43436202.0,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "601579",
+   "name": "会稽山",
+   "theme": "酒类",
+   "role": "回避·尾盘",
+   "lbc": 4,
+   "hs": 17.19,
+   "float_yi": 140.48,
+   "limit_type": "换手板",
+   "reason": "中高端黄酒+兰亭+酿酒",
+   "status": "未正式入池",
+   "blocks": [
+    "回避·尾盘",
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "中高端黄酒+兰亭+酿酒",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.55亿 非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券；有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
+   "lhb_net": 54616623.99,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "000799",
+   "name": "酒鬼酒",
+   "theme": "酒类",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 6.52,
+   "float_yi": 113.84,
+   "limit_type": "换手板",
+   "reason": "白酒+胖东来合作+国企改革",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "白酒+胖东来合作+国企改革",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [
+    "放量上涨",
+    "突破平台"
+   ],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "600381",
+   "name": "青海春天",
+   "theme": "酒类",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 10.15,
+   "float_yi": 33.99,
+   "limit_type": "换手板",
+   "reason": "白酒+听花酒+股份协议转让+摘帽",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "白酒+听花酒+股份协议转让+摘帽",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "净买 +0.38亿 有价格涨跌幅限制的日价格振幅达到15%的前五只证券；有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+   "lhb_net": 38129932.49,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
+   "strategy_tags": [],
+   "strategy_status": "ok"
+  },
+  {
+   "code": "600702",
+   "name": "舍得酒业",
+   "theme": "酒类",
+   "role": "补涨",
+   "lbc": 1,
+   "hs": 3.16,
+   "float_yi": 114.36,
+   "limit_type": "换手板",
+   "reason": "白酒+老酒战略",
+   "status": "未正式入池",
+   "blocks": [
+    "20日均成交额：缺数据",
+    "公告排雷：缺数据"
+   ],
+   "limitup_reason": "白酒+老酒战略",
+   "limitup_reason_source": "ths-limit-up-pool",
+   "limitup_detail": "数据缺失",
+   "lhb_text": "未上榜",
+   "lhb_net": null,
+   "chip_open_text": "数据缺失",
+   "chip_end_text": "数据缺失",
    "strategy_tags": [],
    "strategy_status": "ok"
   }
  ],
- "kings": [],
+ "kings": [
+  {
+   "code": "603203",
+   "name": "快克智能",
+   "theme": "半导体",
+   "theme_id": "semi",
+   "weight": 7.5,
+   "float_yi": 134.93,
+   "ma60": 35.99066666666667,
+   "close": 41.36,
+   "catalyst": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+   "reason": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）；信号日收盘涨停，计入近30日涨停跟踪；流通市值134.93亿，在中军区间50–300亿；收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）；旧门槛审计·capacity缺数据：不阻断；旧门槛审计·day未过：截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内；满足新口径买入必要条件（催化+近30日涨停+中军+MA60），收盘出信号、次日开盘模拟成交"
+  }
+ ],
+ "buy_filter_audit": [
+  {
+   "pass": true,
+   "code": "603203",
+   "name": "快克智能",
+   "theme": "半导体",
+   "theme_id": "semi",
+   "leader_role": null,
+   "ma60": {
+    "pass": true,
+    "close": 41.36,
+    "ma20": 35.99066666666667,
+    "ma": 35.99066666666667,
+    "n": 60,
+    "asof": "2026-12-10",
+    "last_bar": "2026-12-10",
+    "window": 60,
+    "adj": "前复权",
+    "reason": "收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）"
+   },
+   "float_yi": 134.93,
+   "catalyst": {
+    "state": "pass",
+    "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+    "hits": [
+     {
+      "date": "2026-12-09",
+      "source": "盈盈《全球财经早报》",
+      "kind": "policy",
+      "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。",
+      "why": [
+       "theme_id=semi",
+       "theme=半导体",
+       "keyword=半导体"
+      ]
+     }
+    ]
+   },
+   "reasons": [
+    "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+    "信号日收盘涨停，计入近30日涨停跟踪",
+    "流通市值134.93亿，在中军区间50–300亿",
+    "收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）",
+    "旧门槛审计·capacity缺数据：不阻断",
+    "旧门槛审计·day未过：截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+    "满足新口径买入必要条件（催化+近30日涨停+中军+MA60），收盘出信号、次日开盘模拟成交"
+   ],
+   "asof": "2026-12-10",
+   "data_date": "2026-12-10",
+   "old_gates_audit": {
+    "echelon": {
+     "state": "pass",
+     "text": "涨停9只，最高3板，有2板以上"
+    },
+    "capacity": {
+     "state": "missing",
+     "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+     "amount": {
+      "state": "missing",
+      "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+      "amount_ok": false,
+      "board": null
+     },
+     "midcap_state": "pass"
+    },
+    "day": {
+     "state": "fail",
+     "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+     "stats": {
+      "window_active_days": 1,
+      "streak_to_asof": 1,
+      "last_active": "2026-12-10",
+      "asof_active": true,
+      "asof": "2026-12-10",
+      "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+     }
+    },
+    "qualified_old": false
+   },
+   "picked": true,
+   "theme_qualified_old": false,
+   "all_tried": [
+    {
+     "pass": true,
+     "code": "603203",
+     "name": "快克智能",
+     "theme": "半导体",
+     "theme_id": "semi",
+     "leader_role": null,
+     "ma60": {
+      "pass": true,
+      "close": 41.36,
+      "ma20": 35.99066666666667,
+      "ma": 35.99066666666667,
+      "n": 60,
+      "asof": "2026-12-10",
+      "last_bar": "2026-12-10",
+      "window": 60,
+      "adj": "前复权",
+      "reason": "收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）"
+     },
+     "float_yi": 134.93,
+     "catalyst": {
+      "state": "pass",
+      "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+      "hits": [
+       {
+        "date": "2026-12-09",
+        "source": "盈盈《全球财经早报》",
+        "kind": "policy",
+        "text": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。",
+        "why": [
+         "theme_id=semi",
+         "theme=半导体",
+         "keyword=半导体"
+        ]
+       }
+      ]
+     },
+     "reasons": [
+      "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+      "信号日收盘涨停，计入近30日涨停跟踪",
+      "流通市值134.93亿，在中军区间50–300亿",
+      "收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）",
+      "旧门槛审计·capacity缺数据：不阻断",
+      "旧门槛审计·day未过：截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+      "满足新口径买入必要条件（催化+近30日涨停+中军+MA60），收盘出信号、次日开盘模拟成交"
+     ],
+     "asof": "2026-12-10",
+     "data_date": "2026-12-10",
+     "old_gates_audit": {
+      "echelon": {
+       "state": "pass",
+       "text": "涨停9只，最高3板，有2板以上"
+      },
+      "capacity": {
+       "state": "missing",
+       "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额；有合格中军（流通市值 50–300 亿且收盘>MA60）",
+       "amount": {
+        "state": "missing",
+        "text": "缺数据：未绑定板块，不能用个股成交额冒充题材成交额",
+        "amount_ok": false,
+        "board": null
+       },
+       "midcap_state": "pass"
+      },
+      "day": {
+       "state": "fail",
+       "text": "截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内",
+       "stats": {
+        "window_active_days": 1,
+        "streak_to_asof": 1,
+        "last_active": "2026-12-10",
+        "asof_active": true,
+        "asof": "2026-12-10",
+        "definition": "连续天数=自 asof 起向前连续有该题材收盘涨停的交易日数；asof 无则 0"
+       }
+      },
+      "qualified_old": false
+     },
+     "picked": true
+    }
+   ]
+  }
+ ],
+ "history_meta": {
+  "present": true,
+  "daily_days": [
+   "2026-12-10"
+  ],
+  "window": {
+   "asof": "2026-12-10",
+   "start": "2026-10-10",
+   "end": "2026-12-10",
+   "inclusive": true,
+   "unit": "calendar_months",
+   "months": 2,
+   "note": "滚动两个自然月，起止日均含；落在窗口内的交易日由 A 股日历决定，不预先固定 40 或 60 个交易日。"
+  },
+  "session_count": 44
+ },
+ "catalyst_meta": {
+  "present": true,
+  "path": "/workspace/daee-fire-theme/data/catalyst_increments.json",
+  "updated_at": "2026-12-10",
+  "n": 3
+ },
+ "theme_sections_meta": {
+  "present": true,
+  "path": "/workspace/daee-fire-theme/data/theme_sections/2026-12-10.json",
+  "source": "语嫣 /workspace/tasks/2026-11-11-fupan-outsource/data/2026-12-10.limit_up_section_reasons.md",
+  "added": [
+   "tourism",
+   "alcohol",
+   "catering",
+   "storage_chip"
+  ],
+  "theme_ids": [
+   "tourism",
+   "alcohol",
+   "catering",
+   "storage_chip",
+   "semi",
+   "compute"
+  ]
+ },
  "official": {
-  "rebalance_date": "2026-12-09",
-  "next_rebalance": "2026-12-10",
+  "rebalance_date": "2026-12-10",
+  "next_rebalance": "2026-12-11",
   "freq": "daily",
-  "codes": [],
+  "codes": [
+   "603203"
+  ],
   "prev_codes": [],
   "prev_items": [],
-  "prev_rebalance_date": "2026-12-08",
+  "prev_rebalance_date": "2026-12-09",
   "changes": [
-   "没有题材同时通过催化、梯队、容量、天数",
+   "旧四条（催化/梯队/容量/天数）无全过题材，已写入审计，缺数据项不阻断新口径买入",
    "情绪退潮，新开仓压到半仓以下（最多1只、7.5%）",
-   "四王留空，不凑数"
+   "情绪退潮，新开仓最多 1 只，不强制满仓"
   ],
-  "items": [],
-  "computed_at": "2026-12-10 09:01"
+  "items": [
+   {
+    "code": "603203",
+    "name": "快克智能",
+    "theme": "半导体",
+    "theme_id": "semi",
+    "weight": 7.5,
+    "float_yi": 134.93,
+    "ma60": 35.99066666666667,
+    "close": 41.36,
+    "catalyst": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）",
+    "reason": "海关总署：前11个月出口同比+18.1%，集成电路和3D打印机出口倍增。（盈盈《全球财经早报》 2026-12-09）；信号日收盘涨停，计入近30日涨停跟踪；流通市值134.93亿，在中军区间50–300亿；收盘 41.3600 高于 60 日均线 35.9907（前复权，可择机，非自动买入）；旧门槛审计·capacity缺数据：不阻断；旧门槛审计·day未过：截至 当日有涨停 连续第 1 天（窗口累计 1 天，通过区间 2–4，上次活跃 2026-12-10）；不在启动/加速窗口内；满足新口径买入必要条件（催化+近30日涨停+中军+MA60），收盘出信号、次日开盘模拟成交"
+   }
+  ],
+  "buy_filter": {
+   "rule": "2026-12-10口径：盈盈硬信号催化 + 近30日收盘涨停 + 中军流通市值50–300亿 + 收盘>MA60（前复权）；不以龙一/龙二为必要条件；一字板买不进顺延；收盘信号次日开盘模拟成交",
+   "hot": "题材命中盈盈催化即可进入筛选；旧四条可算未过写入审计，缺板块/缺日归档/空manual不阻断",
+   "cap": 1,
+   "catalyst_file": "data/catalyst_increments.json"
+  },
+  "computed_at": "2026-12-10 22:46"
  },
  "monitor": [
+  {
+   "code": "600053",
+   "name": "*ST九鼎",
+   "start": "2026-12-10",
+   "end": "2026-12-23",
+   "market": "1"
+  },
+  {
+   "code": "513390",
+   "name": "纳指基金",
+   "start": "2026-12-10",
+   "end": "2026-12-23",
+   "market": "1"
+  },
+  {
+   "code": "513110",
+   "name": "纳指100",
+   "start": "2026-12-10",
+   "end": "2026-12-23",
+   "market": "1"
+  },
+  {
+   "code": "513100",
+   "name": "纳指ETF",
+   "start": "2026-12-10",
+   "end": "2026-12-23",
+   "market": "1"
+  },
   {
    "code": "513310",
    "name": "中韩芯片",
@@ -1448,20 +2553,6 @@
    "start": "2026-11-30",
    "end": "2026-12-11",
    "market": "0"
-  },
-  {
-   "code": "159696",
-   "name": "纳100ETF",
-   "start": "2026-11-27",
-   "end": "2026-12-10",
-   "market": "0"
-  },
-  {
-   "code": "159501",
-   "name": "纳指基金",
-   "start": "2026-11-27",
-   "end": "2026-12-10",
-   "market": "0"
   }
  ],
  "monitor_ok": true,
@@ -1481,8 +2572,8 @@
   "payoff": null,
   "max_loss": null,
   "closed": 0,
-  "hs300_return": -0.014412,
-  "cyb_return": -0.065284,
+  "hs300_return": -0.009208,
+  "cyb_return": -0.051078,
   "note": "虚拟资金。只按正式四王调仓记录建仓，策略标签不触发买卖。没有平仓时胜率、盈亏比、最大单笔亏损保持空值，不编造。A股买入当日不可卖，下一交易日可卖；卖出款当日可再买，交收不重复入账。",
   "source": "data/paper.json"
  },
@@ -1496,728 +2587,719 @@
   "lbc_min": 2,
   "float_min_yi": 15,
   "float_max_yi": 150,
+  "float_mid_min_yi": 50,
   "float_mid_max_yi": 300,
+  "day_min": 2,
+  "day_max": 4,
   "amount_avg_yi": 2
  },
- "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。题材第几天、中军趋势、20日成交额、公告排雷未核的，仍是缺数据。",
+ "scope_note": "2026-12-10起买入看：盈盈早报硬信号催化、近30日收盘涨停、中军50–300亿、收盘>MA60。题材以语嫣涨停分析细分节为准，不锁死预设词典。旧四条可算未过写入审计；未绑定板块/无日归档/空manual_catalyst 不再阻断。情绪退潮最多1只。策略标签等附加信息不参与入选。",
  "limitup_reason": {
-  "status": "ok",
-  "date": "2026-12-09",
-  "count": 55,
+  "status": "数据缺失",
+  "date": "2026-12-10",
+  "count": 0,
   "detail_missing": 0
  },
  "lhb": {
   "status": "ok",
-  "date": "2026-12-09",
-  "count": 59,
+  "date": "2026-12-10",
+  "count": 61,
   "rows": [
-   {
-    "code": "600410",
-    "name": "华胜天成",
-    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
-    "close": 28.51,
-    "pct": -4.2324,
-    "net": -777915383.14,
-    "buy": 630279792.81,
-    "sell": 1408195175.95,
-    "deal": 2038474968.76
-   },
-   {
-    "code": "002268",
-    "name": "电科网安",
-    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券；日涨幅偏离值达到7%的前5只证券",
-    "close": 22.51,
-    "pct": 10.0196,
-    "net": 440419537.0,
-    "buy": 1437757419.54,
-    "sell": 997337882.54,
-    "deal": 2435095302.08
-   },
    {
     "code": "123270",
     "name": "盛德转债",
-    "reason": "日振幅值达到30%的前5只可转债；日跌幅达到15%的前5只可转债",
-    "close": 220.8,
+    "reason": "严重异常期间日收盘价格跌幅偏离值累计达到50%的可转债；日跌幅达到15%的前5只可转债；连续三个交易日内，跌幅偏离值累计达到30%的可转债",
+    "close": 176.64,
     "pct": -20.0,
-    "net": -286443695.87,
-    "buy": 728525897.39,
-    "sell": 1014969593.26,
-    "deal": 1743495490.65
+    "net": -431389681.61,
+    "buy": 1081121759.13,
+    "sell": 1512511440.74,
+    "deal": 2593633199.87
    },
    {
-    "code": "600839",
-    "name": "四川长虹",
-    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
-    "close": 8.44,
-    "pct": -10.0213,
-    "net": -261759313.96,
-    "buy": 341530051.9,
-    "sell": 603289365.86,
-    "deal": 944819417.76
+    "code": "002354",
+    "name": "天娱数科",
+    "reason": "日涨幅偏离值达到7%的前5只证券",
+    "close": 7.14,
+    "pct": 10.0154,
+    "net": 397793559.3,
+    "buy": 529159081.35,
+    "sell": 131365522.05,
+    "deal": 660524603.4
+   },
+   {
+    "code": "000530",
+    "name": "冰山冷热",
+    "reason": "日涨幅偏离值达到7%的前5只证券",
+    "close": 11.72,
+    "pct": 10.0469,
+    "net": 341044255.42,
+    "buy": 494763650.45,
+    "sell": 153719395.03,
+    "deal": 648483045.48
    },
    {
     "code": "002086",
     "name": "东方海洋",
-    "reason": "日换手率达到20%的前5只证券",
-    "close": 6.19,
-    "pct": 5.9932,
-    "net": -228503152.15,
-    "buy": 276137391.07,
-    "sell": 504640543.22,
-    "deal": 780777934.29
+    "reason": "日换手率达到20%的前5只证券；连续三个交易日内，涨幅偏离值累计达到20%的证券",
+    "close": 6.64,
+    "pct": 7.2698,
+    "net": -241321282.52,
+    "buy": 693322158.75,
+    "sell": 934643441.27,
+    "deal": 1627965600.02
    },
    {
-    "code": "000555",
-    "name": "神州信息",
-    "reason": "日涨幅偏离值达到7%的前5只证券；连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 14.76,
-    "pct": 9.9851,
-    "net": 215234075.81,
-    "buy": 581631082.85,
-    "sell": 366397007.04,
-    "deal": 948028089.89
+    "code": "002642",
+    "name": "荣联科技",
+    "reason": "日涨幅偏离值达到7%的前5只证券；日换手率达到20%的前5只证券",
+    "close": 14.01,
+    "pct": 9.9686,
+    "net": 225241021.49,
+    "buy": 634621563.65,
+    "sell": 409380542.16,
+    "deal": 1044002105.81
    },
    {
-    "code": "600198",
-    "name": "大唐电信",
-    "reason": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
-    "close": 8.26,
-    "pct": 9.9867,
-    "net": 182718558.63,
-    "buy": 225009304.0,
-    "sell": 42290745.37,
-    "deal": 267300049.37
-   },
-   {
-    "code": "000066",
-    "name": "中国长城",
-    "reason": "日涨幅偏离值达到7%的前5只证券",
-    "close": 14.61,
-    "pct": 10.0151,
-    "net": 177860237.09,
-    "buy": 708644181.67,
-    "sell": 530783944.58,
-    "deal": 1239428126.25
-   },
-   {
-    "code": "000521",
-    "name": "长虹美菱",
-    "reason": "日换手率达到20%的前5只证券",
-    "close": 6.68,
-    "pct": 10.0494,
-    "net": -172210796.12,
-    "buy": 117857654.72,
-    "sell": 290068450.84,
-    "deal": 407926105.56
-   },
-   {
-    "code": "002226",
-    "name": "江南化工",
-    "reason": "日振幅值达到15%的前5只证券",
-    "close": 6.28,
-    "pct": 1.6181,
-    "net": -172068938.62,
-    "buy": 104438520.71,
-    "sell": 276507459.33,
-    "deal": 380945980.04
-   },
-   {
-    "code": "000062",
-    "name": "深圳华强",
-    "reason": "日跌幅偏离值达到7%的前5只证券",
-    "close": 25.65,
-    "pct": -10.0,
-    "net": -152208906.45,
-    "buy": 229354663.76,
-    "sell": 381563570.21,
-    "deal": 610918233.97
-   },
-   {
-    "code": "603030",
-    "name": "全筑股份",
-    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
-    "close": 2.59,
-    "pct": 0.7782,
-    "net": -144327540.18,
-    "buy": 46543149.48,
-    "sell": 190870689.66,
-    "deal": 237413839.14
+    "code": "002017",
+    "name": "东信和平",
+    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+    "close": 15.8,
+    "pct": 10.0279,
+    "net": 214108164.67,
+    "buy": 299003767.71,
+    "sell": 84895603.04,
+    "deal": 383899370.75
    },
    {
     "code": "603232",
     "name": "格尔软件",
     "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
-    "close": 23.1,
-    "pct": 5.6725,
-    "net": -143348254.16,
-    "buy": 128815728.42,
-    "sell": 272163982.58,
-    "deal": 400979711.0
+    "close": 23.8,
+    "pct": 3.0303,
+    "net": 178974623.13,
+    "buy": 312350035.18,
+    "sell": 133375412.05,
+    "deal": 445725447.23
    },
    {
-    "code": "688698",
-    "name": "伟创电气",
-    "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
-    "close": 43.92,
-    "pct": 20.0,
-    "net": 134665986.26,
-    "buy": 245328962.65,
-    "sell": 110662976.39,
-    "deal": 355991939.04
-   },
-   {
-    "code": "002456",
-    "name": "欧菲光",
-    "reason": "日涨幅偏离值达到7%的前5只证券；连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 6.36,
-    "pct": 10.0346,
-    "net": 129233896.94,
-    "buy": 379917606.36,
-    "sell": 250683709.42,
-    "deal": 630601315.78
-   },
-   {
-    "code": "002724",
-    "name": "海洋王",
-    "reason": "日振幅值达到15%的前5只证券",
-    "close": 10.44,
-    "pct": 10.0105,
-    "net": 124392780.75,
-    "buy": 203758630.75,
-    "sell": 79365850.0,
-    "deal": 283124480.75
-   },
-   {
-    "code": "000536",
-    "name": "华映科技",
-    "reason": "日跌幅偏离值达到7%的前5只证券",
-    "close": 4.04,
-    "pct": -10.0223,
-    "net": -115485803.29,
-    "buy": 118439935.0,
-    "sell": 233925738.29,
-    "deal": 352365673.29
-   },
-   {
-    "code": "002164",
-    "name": "宁波东力",
+    "code": "002104",
+    "name": "恒宝股份",
     "reason": "日涨幅偏离值达到7%的前5只证券",
-    "close": 27.59,
-    "pct": 10.008,
-    "net": 113122770.07,
-    "buy": 485800012.5,
-    "sell": 372677242.43,
-    "deal": 858477254.93
+    "close": 11.19,
+    "pct": 10.0295,
+    "net": 163867529.62,
+    "buy": 256087399.65,
+    "sell": 92219870.03,
+    "deal": 348307269.68
+   },
+   {
+    "code": "000888",
+    "name": "峨眉山A",
+    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+    "close": 13.11,
+    "pct": 9.9832,
+    "net": 146434165.61,
+    "buy": 222560924.11,
+    "sell": 76126758.5,
+    "deal": 298687682.61
+   },
+   {
+    "code": "301583",
+    "name": "托伦斯",
+    "reason": "日换手率达到30%的前5只证券",
+    "close": 120.0,
+    "pct": 14.0793,
+    "net": 119815492.2,
+    "buy": 241955699.16,
+    "sell": 122140206.96,
+    "deal": 364095906.12
+   },
+   {
+    "code": "600410",
+    "name": "华胜天成",
+    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+    "close": 27.83,
+    "pct": -2.3851,
+    "net": 91239868.8199999,
+    "buy": 834308837.01,
+    "sell": 743068968.19,
+    "deal": 1577377805.2
+   },
+   {
+    "code": "002331",
+    "name": "皖通科技",
+    "reason": "日跌幅偏离值达到7%的前5只证券",
+    "close": 7.44,
+    "pct": -7.6923,
+    "net": -86425225.68,
+    "buy": 40545703.0,
+    "sell": 126970928.68,
+    "deal": 167516631.68
+   },
+   {
+    "code": "002076",
+    "name": "星光股份",
+    "reason": "日换手率达到20%的前5只证券",
+    "close": 2.47,
+    "pct": 0.4065,
+    "net": -84413481.63,
+    "buy": 98527715.0,
+    "sell": 182941196.63,
+    "deal": 281468911.63
+   },
+   {
+    "code": "002467",
+    "name": "二六三",
+    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+    "close": 5.58,
+    "pct": 10.0592,
+    "net": 76601784.82,
+    "buy": 303242441.23,
+    "sell": 226640656.41,
+    "deal": 529883097.64
+   },
+   {
+    "code": "688203",
+    "name": "海正生材",
+    "reason": "有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券；有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+    "close": 20.74,
+    "pct": 20.0231,
+    "net": 76019319.2,
+    "buy": 248708221.6,
+    "sell": 172688902.4,
+    "deal": 421397124.0
    },
    {
     "code": "002197",
     "name": "证通电子",
-    "reason": "日振幅值达到15%的前5只证券；日换手率达到20%的前5只证券",
-    "close": 11.0,
-    "pct": -3.169,
-    "net": -108900085.42,
-    "buy": 171778978.0,
-    "sell": 280679063.42,
-    "deal": 452458041.42
+    "reason": "日换手率达到20%的前5只证券",
+    "close": 11.15,
+    "pct": 1.3636,
+    "net": 68801444.63,
+    "buy": 256818952.71,
+    "sell": 188017508.08,
+    "deal": 444836460.79
    },
    {
-    "code": "300386",
-    "name": "飞天诚信",
-    "reason": "日涨幅达到15%的前5只证券",
-    "close": 14.12,
-    "pct": 19.966,
-    "net": 106492303.66,
-    "buy": 188944047.67,
-    "sell": 82451744.01,
-    "deal": 271395791.68
-   },
-   {
-    "code": "600280",
-    "name": "中央商场",
-    "reason": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
-    "close": 3.43,
-    "pct": -2.0,
-    "net": -72986898.02,
-    "buy": 84048726.23,
-    "sell": 157035624.25,
-    "deal": 241084350.48
-   },
-   {
-    "code": "600802",
-    "name": "福建水泥",
-    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
-    "close": 5.18,
-    "pct": 6.5844,
-    "net": 70591586.28,
-    "buy": 168705030.43,
-    "sell": 98113444.15,
-    "deal": 266818474.58
+    "code": "603027",
+    "name": "千禾味业",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+    "close": 7.66,
+    "pct": 10.0575,
+    "net": 67109936.67,
+    "buy": 179853190.95,
+    "sell": 112743254.28,
+    "deal": 292596445.23
    },
    {
     "code": "002144",
     "name": "宏达高科",
-    "reason": "日跌幅偏离值达到7%的前5只证券",
-    "close": 9.68,
-    "pct": -10.0372,
-    "net": -68784204.08,
-    "buy": 22635836.0,
-    "sell": 91420040.08,
-    "deal": 114055876.08
-   },
-   {
-    "code": "600654",
-    "name": "中安科",
-    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-    "close": 2.95,
-    "pct": 10.0746,
-    "net": 62894421.75,
-    "buy": 81884828.2,
-    "sell": 18990406.45,
-    "deal": 100875234.65
-   },
-   {
-    "code": "603316",
-    "name": "诚邦股份",
-    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-    "close": 11.33,
-    "pct": 10.0,
-    "net": 54504657.0,
-    "buy": 68593759.0,
-    "sell": 14089102.0,
-    "deal": 82682861.0
-   },
-   {
-    "code": "300215",
-    "name": "电科院",
-    "reason": "日涨幅达到15%的前5只证券",
-    "close": 6.0,
-    "pct": 20.0,
-    "net": 50180760.12,
-    "buy": 92938633.72,
-    "sell": 42757873.6,
-    "deal": 135696507.32
-   },
-   {
-    "code": "301252",
-    "name": "同星科技",
-    "reason": "日涨幅达到15%的前5只证券；连续三个交易日内，涨幅偏离值累计达到30%的证券",
-    "close": 52.63,
-    "pct": 19.9954,
-    "net": 46569794.65,
-    "buy": 187800753.38,
-    "sell": 141230958.73,
-    "deal": 329031712.11
-   },
-   {
-    "code": "000721",
-    "name": "西安饮食",
-    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 7.55,
-    "pct": 10.0583,
-    "net": 41118316.4,
-    "buy": 62298806.4,
-    "sell": 21180490.0,
-    "deal": 83479296.4
-   },
-   {
-    "code": "600467",
-    "name": "好当家",
-    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券；有价格涨跌幅限制的日换手率达到20%的前五只证券",
-    "close": 3.61,
-    "pct": 10.061,
-    "net": -40099330.43,
-    "buy": 153516156.92,
-    "sell": 193615487.35,
-    "deal": 347131644.27
-   },
-   {
-    "code": "603038",
-    "name": "华立股份",
-    "reason": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
-    "close": 15.23,
-    "pct": -3.6686,
-    "net": -36444697.7,
-    "buy": 73880446.9,
-    "sell": 110325144.6,
-    "deal": 184205591.5
-   },
-   {
-    "code": "603360",
-    "name": "百傲化学",
-    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-    "close": 11.35,
-    "pct": 9.9806,
-    "net": 34045008.01,
-    "buy": 166866948.26,
-    "sell": 132821940.25,
-    "deal": 299688888.51
-   },
-   {
-    "code": "002872",
-    "name": "天圣制药",
-    "reason": "日换手率达到20%的前5只证券",
-    "close": 7.35,
-    "pct": 0.9615,
-    "net": -32331257.4,
-    "buy": 57418560.25,
-    "sell": 89749817.65,
-    "deal": 147168377.9
-   },
-   {
-    "code": "002774",
-    "name": "快意电梯",
     "reason": "连续三个交易日内，跌幅偏离值累计达到20%的证券",
-    "close": 13.42,
-    "pct": -3.6612,
-    "net": -30449546.04,
-    "buy": 54697635.0,
-    "sell": 85147181.04,
-    "deal": 139844816.04
-   },
-   {
-    "code": "605122",
-    "name": "四方新材",
-    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-    "close": 11.86,
-    "pct": 3.6713,
-    "net": 29341826.93,
-    "buy": 95196511.8,
-    "sell": 65854684.87,
-    "deal": 161051196.67
-   },
-   {
-    "code": "002286",
-    "name": "保龄宝",
-    "reason": "日跌幅偏离值达到7%的前5只证券",
-    "close": 9.07,
-    "pct": -10.0198,
-    "net": -27098615.0,
-    "buy": 24104138.0,
-    "sell": 51202753.0,
-    "deal": 75306891.0
-   },
-   {
-    "code": "600255",
-    "name": "鑫科材料",
-    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-    "close": 3.12,
-    "pct": 9.8592,
-    "net": 20603858.33,
-    "buy": 154074826.96,
-    "sell": 133470968.63,
-    "deal": 287545795.59
-   },
-   {
-    "code": "000890",
-    "name": "法尔胜",
-    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 5.92,
-    "pct": 4.2254,
-    "net": -17809567.45,
-    "buy": 133130555.2,
-    "sell": 150940122.65,
-    "deal": 284070677.85
+    "close": 9.17,
+    "pct": -5.2686,
+    "net": -66101637.56,
+    "buy": 64380904.9,
+    "sell": 130482542.46,
+    "deal": 194863447.36
    },
    {
     "code": "001255",
     "name": "博菲电气",
+    "reason": "日跌幅偏离值达到7%的前5只证券；日振幅值达到15%的前5只证券",
+    "close": 27.62,
+    "pct": -10.0033,
+    "net": -65997477.4,
+    "buy": 39629210.68,
+    "sell": 105626688.08,
+    "deal": 145255898.76
+   },
+   {
+    "code": "000428",
+    "name": "华天酒店",
     "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 30.69,
-    "pct": 10.0,
-    "net": -16794082.67,
-    "buy": 135504305.3,
-    "sell": 152298387.97,
-    "deal": 287802693.27
+    "close": 3.99,
+    "pct": 6.4,
+    "net": -58638819.62,
+    "buy": 105118400.66,
+    "sell": 163757220.28,
+    "deal": 268875620.94
    },
    {
-    "code": "001306",
-    "name": "夏厦精密",
-    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 66.08,
-    "pct": 4.7725,
-    "net": 15707671.11,
-    "buy": 121267675.82,
-    "sell": 105560004.71,
-    "deal": 226827680.53
+    "code": "688785",
+    "name": "恒运昌",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+    "close": 297.17,
+    "pct": 15.8874,
+    "net": 58272389.96,
+    "buy": 151905153.63,
+    "sell": 93632763.67,
+    "deal": 245537917.3
    },
    {
-    "code": "000593",
-    "name": "德龙汇能",
-    "reason": "日跌幅偏离值达到7%的前5只证券",
-    "close": 19.31,
-    "pct": -9.9767,
-    "net": -15567804.94,
-    "buy": 63154327.97,
-    "sell": 78722132.91,
-    "deal": 141876460.88
+    "code": "300859",
+    "name": "西域旅游",
+    "reason": "日涨幅达到15%的前5只证券",
+    "close": 24.53,
+    "pct": 20.0098,
+    "net": 57428230.48,
+    "buy": 90493820.48,
+    "sell": 33065590.0,
+    "deal": 123559410.48
    },
    {
-    "code": "300695",
-    "name": "兆丰股份",
-    "reason": "连续三个交易日内，涨幅偏离值累计达到30%的证券",
-    "close": 78.0,
-    "pct": 13.9351,
-    "net": 12638007.48,
-    "buy": 224431324.1,
-    "sell": 211793316.62,
-    "deal": 436224640.72
+    "code": "603370",
+    "name": "华新精科",
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+    "close": 27.48,
+    "pct": 10.008,
+    "net": 56318829.21,
+    "buy": 93838981.8,
+    "sell": 37520152.59,
+    "deal": 131359134.39
    },
    {
-    "code": "603838",
-    "name": "四通股份",
+    "code": "601579",
+    "name": "会稽山",
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券；有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
+    "close": 29.3,
+    "pct": 9.985,
+    "net": 54616623.99,
+    "buy": 553550515.4,
+    "sell": 498933891.41,
+    "deal": 1052484406.81
+   },
+   {
+    "code": "600467",
+    "name": "好当家",
+    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+    "close": 3.47,
+    "pct": -3.8781,
+    "net": -45074945.65,
+    "buy": 115576749.7,
+    "sell": 160651695.35,
+    "deal": 276228445.05
+   },
+   {
+    "code": "603890",
+    "name": "春秋电子",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+    "close": 11.83,
+    "pct": 10.0465,
+    "net": 43436202.0,
+    "buy": 65844627.0,
+    "sell": 22408425.0,
+    "deal": 88253052.0
+   },
+   {
+    "code": "000555",
+    "name": "神州信息",
+    "reason": "日振幅值达到15%的前5只证券",
+    "close": 15.21,
+    "pct": 3.0488,
+    "net": -43414064.52,
+    "buy": 286627236.9,
+    "sell": 330041301.42,
+    "deal": 616668538.32
+   },
+   {
+    "code": "603402",
+    "name": "陕西旅游",
+    "reason": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券；有价格涨跌幅限制的日换手率达到20%的前五只证券",
+    "close": 56.99,
+    "pct": 9.9344,
+    "net": 40945698.21,
+    "buy": 58033721.61,
+    "sell": 17088023.4,
+    "deal": 75121745.01
+   },
+   {
+    "code": "600381",
+    "name": "青海春天",
+    "reason": "有价格涨跌幅限制的日价格振幅达到15%的前五只证券；有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+    "close": 5.79,
+    "pct": 10.076,
+    "net": 38129932.49,
+    "buy": 83652877.49,
+    "sell": 45522945.0,
+    "deal": 129175822.49
+   },
+   {
+    "code": "603098",
+    "name": "森特股份",
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+    "close": 11.25,
+    "pct": 3.3058,
+    "net": 29855920.44,
+    "buy": 118926040.2,
+    "sell": 89070119.76,
+    "deal": 207996159.96
+   },
+   {
+    "code": "688651",
+    "name": "盛邦安全",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+    "close": 27.26,
+    "pct": 19.9824,
+    "net": 27721637.33,
+    "buy": 76886344.24,
+    "sell": 49164706.91,
+    "deal": 126051051.15
+   },
+   {
+    "code": "603038",
+    "name": "华立股份",
     "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
-    "close": 12.79,
-    "pct": -9.993,
-    "net": -12353371.0,
-    "buy": 7050707.0,
-    "sell": 19404078.0,
-    "deal": 26454785.0
+    "close": 13.72,
+    "pct": -9.9146,
+    "net": -26888419.95,
+    "buy": 43697838.0,
+    "sell": 70586257.95,
+    "deal": 114284095.95
+   },
+   {
+    "code": "603360",
+    "name": "百傲化学",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
+    "close": 12.49,
+    "pct": 10.0441,
+    "net": 26341075.45,
+    "buy": 157365036.35,
+    "sell": 131023960.9,
+    "deal": 288388997.25
    },
    {
     "code": "605366",
     "name": "宏柏新材",
-    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-    "close": 6.99,
-    "pct": 10.0787,
-    "net": 9867643.41,
-    "buy": 60689406.58,
-    "sell": 50821763.17,
-    "deal": 111511169.75
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+    "close": 7.69,
+    "pct": 10.0143,
+    "net": 23692484.96,
+    "buy": 80274180.1,
+    "sell": 56581695.14,
+    "deal": 136855875.24
    },
    {
-    "code": "300338",
-    "name": "*ST开元",
-    "reason": "日振幅值达到30%的前5只证券",
-    "close": 1.28,
-    "pct": 3.2258,
-    "net": -8880944.09,
-    "buy": 8846862.91,
-    "sell": 17727807.0,
-    "deal": 26574669.91
-   },
-   {
-    "code": "002148",
-    "name": "北纬科技",
-    "reason": "日振幅值达到15%的前5只证券",
-    "close": 8.06,
-    "pct": -6.0606,
-    "net": 6942936.18000001,
-    "buy": 115204431.76,
-    "sell": 108261495.58,
-    "deal": 223465927.34
-   },
-   {
-    "code": "002868",
-    "name": "绿康生化",
+    "code": "002786",
+    "name": "银宝山新",
     "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
-    "close": 21.51,
-    "pct": 7.8195,
-    "net": 6790996.52,
-    "buy": 59027204.37,
-    "sell": 52236207.85,
-    "deal": 111263412.22
+    "close": 7.74,
+    "pct": 9.9432,
+    "net": 21192315.94,
+    "buy": 29904489.94,
+    "sell": 8712174.0,
+    "deal": 38616663.94
    },
    {
-    "code": "603377",
-    "name": "ST东时",
-    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-    "close": 3.03,
-    "pct": 10.1818,
-    "net": 5978593.11,
-    "buy": 14044742.11,
-    "sell": 8066149.0,
-    "deal": 22110891.11
+    "code": "300123",
+    "name": "ST亚光",
+    "reason": "日跌幅达到15%的前5只证券",
+    "close": 2.88,
+    "pct": -18.8732,
+    "net": -20466815.85,
+    "buy": 25864345.34,
+    "sell": 46331161.19,
+    "deal": 72195506.53
+   },
+   {
+    "code": "600749",
+    "name": "西藏旅游",
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+    "close": 12.91,
+    "pct": 9.9659,
+    "net": -15590655.42,
+    "buy": 55019203.0,
+    "sell": 70609858.42,
+    "deal": 125629061.42
    },
    {
     "code": "603357",
     "name": "设计总院",
-    "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券",
-    "close": 5.36,
-    "pct": 10.0616,
-    "net": 5627828.48,
-    "buy": 25736053.48,
-    "sell": 20108225.0,
-    "deal": 45844278.48
-   },
-   {
-    "code": "002642",
-    "name": "荣联科技",
-    "reason": "日换手率达到20%的前5只证券",
-    "close": 12.74,
-    "pct": 3.5772,
-    "net": -5521024.5,
-    "buy": 387703980.0,
-    "sell": 393225004.5,
-    "deal": 780928984.5
-   },
-   {
-    "code": "600180",
-    "name": "*ST瑞茂",
-    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券；非S证券连续三个交易日内收盘价格跌幅偏离值累计达到20%的证券",
-    "close": 0.77,
-    "pct": -10.4651,
-    "net": -3488224.4,
-    "buy": 3428488.0,
-    "sell": 6916712.4,
-    "deal": 10345200.4
-   },
-   {
-    "code": "920023",
-    "name": "*ST田野",
-    "reason": "北交所股票连续3个交易日内日收盘价涨跌幅偏离值累计达到+40%(-40%)",
-    "close": 0.59,
-    "pct": -15.7143,
-    "net": -3376446.93,
-    "buy": 2003967.72,
-    "sell": 5380414.65,
-    "deal": 7384382.37
-   },
-   {
-    "code": "920196",
-    "name": "南方乳业",
-    "reason": "当日换手率达到20%的前5只股票",
-    "close": 15.94,
-    "pct": -6.4005,
-    "net": -2868584.84,
-    "buy": 12190603.1,
-    "sell": 15059187.94,
-    "deal": 27249791.04
-   },
-   {
-    "code": "000838",
-    "name": "*ST发展",
-    "reason": "连续三个交易日内，跌幅偏离值累计达到20%的证券",
-    "close": 1.1,
-    "pct": -8.3333,
-    "net": 2083517.72,
-    "buy": 18420940.3,
-    "sell": 16337422.58,
-    "deal": 34758362.88
-   },
-   {
-    "code": "600173",
-    "name": "卧龙新能",
     "reason": "有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券；非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
-    "close": 5.35,
-    "pct": 10.0823,
-    "net": -2060267.5,
-    "buy": 65451940.0,
-    "sell": 67512207.5,
-    "deal": 132964147.5
+    "close": 5.9,
+    "pct": 10.0746,
+    "net": 15576181.6,
+    "buy": 50262049.59,
+    "sell": 34685867.99,
+    "deal": 84947917.58
    },
    {
-    "code": "600537",
-    "name": "*ST亿晶",
-    "reason": "有价格涨跌幅限制的连续10个交易日内收盘价格跌幅偏离值累计达到-50%的证券；有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
-    "close": 0.9,
-    "pct": -10.0,
-    "net": -1787310.0,
-    "buy": 1379970.0,
-    "sell": 3167280.0,
-    "deal": 4547250.0
+    "code": "002579",
+    "name": "中京电子",
+    "reason": "日换手率达到20%的前5只证券；日涨幅偏离值达到7%的前5只证券",
+    "close": 16.82,
+    "pct": 10.0065,
+    "net": 13734321.64,
+    "buy": 403342652.59,
+    "sell": 389608330.95,
+    "deal": 792950983.54
    },
    {
-    "code": "000826",
-    "name": "*ST启环",
-    "reason": "日振幅值达到15%的前5只证券",
-    "close": 0.65,
-    "pct": 10.1695,
-    "net": 1574066.91,
-    "buy": 13903814.95,
-    "sell": 12329748.04,
-    "deal": 26233562.99
+    "code": "002630",
+    "name": "*ST华西",
+    "reason": "日振幅值达到15%的前5只证券；日跌幅偏离值达到7%的前5只证券",
+    "close": 1.51,
+    "pct": -7.9268,
+    "net": -12063104.12,
+    "buy": 5408377.0,
+    "sell": 17471481.12,
+    "deal": 22879858.12
    },
    {
-    "code": "603778",
-    "name": "ST国晟",
-    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
-    "close": 4.53,
-    "pct": -9.9404,
-    "net": -1161039.0,
-    "buy": 684936.0,
-    "sell": 1845975.0,
-    "deal": 2530911.0
+    "code": "920670",
+    "name": "数字人",
+    "reason": "当日收盘价涨幅达到20%的前5只股票；当日换手率达到20%的前5只股票",
+    "close": 12.38,
+    "pct": 26.3265,
+    "net": 11668589.1,
+    "buy": 25980235.85,
+    "sell": 14311646.75,
+    "deal": 40291882.6
+   },
+   {
+    "code": "603203",
+    "name": "快克智能",
+    "reason": "非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券",
+    "close": 41.36,
+    "pct": 10.0,
+    "net": 11242499.63,
+    "buy": 182577410.83,
+    "sell": 171334911.2,
+    "deal": 353912322.03
+   },
+   {
+    "code": "920298",
+    "name": "腾信精密",
+    "reason": "当日换手率达到20%的前5只股票",
+    "close": 93.0,
+    "pct": 10.268,
+    "net": -10074346.15,
+    "buy": 43902757.03,
+    "sell": 53977103.18,
+    "deal": 97879860.21
+   },
+   {
+    "code": "688845",
+    "name": "傲拓科技",
+    "reason": "有价格涨跌幅限制的日换手率达到30%的前五只证券",
+    "close": 50.65,
+    "pct": 0.6758,
+    "net": -8909596.34,
+    "buy": 33452622.41,
+    "sell": 42362218.75,
+    "deal": 75814841.16
    },
    {
     "code": "920309",
     "name": "菊乐股份",
     "reason": "当日换手率达到20%的前5只股票",
-    "close": 35.78,
-    "pct": -6.2615,
-    "net": -264592.810000001,
-    "buy": 16139611.5,
-    "sell": 16404204.31,
-    "deal": 32543815.81
+    "close": 40.69,
+    "pct": 13.7228,
+    "net": 8061699.19,
+    "buy": 36558576.7,
+    "sell": 28496877.51,
+    "deal": 65055454.21
    },
    {
-    "code": "200056",
-    "name": "*ST皇庭B",
-    "reason": "日涨幅偏离值达到7%的前5只证券",
-    "close": 0.47,
-    "pct": 9.3023,
-    "net": 5182.84,
-    "buy": 36525.53,
-    "sell": 31342.69,
-    "deal": 67868.22
+    "code": "002679",
+    "name": "福建金森",
+    "reason": "日振幅值达到15%的前5只证券",
+    "close": 9.4,
+    "pct": 3.8674,
+    "net": 7934678.56,
+    "buy": 26849610.72,
+    "sell": 18914932.16,
+    "deal": 45764542.88
+   },
+   {
+    "code": "688797",
+    "name": "臻宝科技",
+    "reason": "有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券",
+    "close": 212.16,
+    "pct": 20.0,
+    "net": 7656801.59999999,
+    "buy": 253562849.26,
+    "sell": 245906047.66,
+    "deal": 499468896.92
+   },
+   {
+    "code": "127080",
+    "name": "声迅转债",
+    "reason": "日涨幅达到15%的前5只可转债",
+    "close": 296.6,
+    "pct": 17.4653,
+    "net": -7290023.30999994,
+    "buy": 1340513280.16,
+    "sell": 1347803303.47,
+    "deal": 2688316583.63
+   },
+   {
+    "code": "000838",
+    "name": "*ST发展",
+    "reason": "日跌幅偏离值达到7%的前5只证券",
+    "close": 0.99,
+    "pct": -10.0,
+    "net": -6083455.0,
+    "buy": 3713666.0,
+    "sell": 9797121.0,
+    "deal": 13510787.0
+   },
+   {
+    "code": "000536",
+    "name": "华映科技",
+    "reason": "日跌幅偏离值达到7%的前5只证券",
+    "close": 3.7,
+    "pct": -8.4158,
+    "net": 5814067.14999999,
+    "buy": 112385753.52,
+    "sell": 106571686.37,
+    "deal": 218957439.89
+   },
+   {
+    "code": "688066",
+    "name": "*ST航图",
+    "reason": "有价格涨跌幅限制的日收盘价格跌幅达到15%的前五只证券",
+    "close": 2.08,
+    "pct": -15.7895,
+    "net": -4678661.49,
+    "buy": 5710302.19,
+    "sell": 10388963.68,
+    "deal": 16099265.87
+   },
+   {
+    "code": "603030",
+    "name": "全筑股份",
+    "reason": "有价格涨跌幅限制的日换手率达到20%的前五只证券",
+    "close": 2.55,
+    "pct": -1.5444,
+    "net": 4670047.0,
+    "buy": 47898250.0,
+    "sell": 43228203.0,
+    "deal": 91126453.0
+   },
+   {
+    "code": "002855",
+    "name": "捷荣技术",
+    "reason": "日振幅值达到15%的前5只证券",
+    "close": 14.34,
+    "pct": 1.4144,
+    "net": -3763350.28,
+    "buy": 60365043.22,
+    "sell": 64128393.5,
+    "deal": 124493436.72
+   },
+   {
+    "code": "603359",
+    "name": "*ST东珠",
+    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券；非S证券连续三个交易日内收盘价格跌幅偏离值累计达到20%的证券",
+    "close": 0.61,
+    "pct": -10.2941,
+    "net": -3320809.0,
+    "buy": 2190102.0,
+    "sell": 5510911.0,
+    "deal": 7701013.0
+   },
+   {
+    "code": "000826",
+    "name": "*ST启环",
+    "reason": "连续三个交易日内，涨幅偏离值累计达到20%的证券",
+    "close": 0.72,
+    "pct": 10.7692,
+    "net": -2908270.49,
+    "buy": 27443997.95,
+    "sell": 30352268.44,
+    "deal": 57796266.39
+   },
+   {
+    "code": "920196",
+    "name": "南方乳业",
+    "reason": "当日换手率达到20%的前5只股票",
+    "close": 16.95,
+    "pct": 6.3363,
+    "net": 2129092.19,
+    "buy": 17095628.09,
+    "sell": 14966535.9,
+    "deal": 32062163.99
+   },
+   {
+    "code": "600537",
+    "name": "*ST亿晶",
+    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
+    "close": 0.81,
+    "pct": -10.0,
+    "net": -1433943.0,
+    "buy": 1320705.0,
+    "sell": 2754648.0,
+    "deal": 4075353.0
+   },
+   {
+    "code": "600180",
+    "name": "*ST瑞茂",
+    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
+    "close": 0.69,
+    "pct": -10.3896,
+    "net": -1061496.0,
+    "buy": 957444.0,
+    "sell": 2018940.0,
+    "deal": 2976384.0
+   },
+   {
+    "code": "603778",
+    "name": "ST国晟",
+    "reason": "有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券",
+    "close": 4.08,
+    "pct": -9.9338,
+    "net": -680952.0,
+    "buy": 613632.0,
+    "sell": 1294584.0,
+    "deal": 1908216.0
+   },
+   {
+    "code": "920092",
+    "name": "汉鑫科技",
+    "reason": "当日换手率达到20%的前5只股票",
+    "close": 44.5,
+    "pct": 10.8068,
+    "net": -400076.189999998,
+    "buy": 49458761.18,
+    "sell": 49858837.37,
+    "deal": 99317598.55
+   },
+   {
+    "code": "300044",
+    "name": "*ST赛为",
+    "reason": "严重异常期间日收盘价格跌幅偏离值累计达到50%的证券",
+    "close": 1.21,
+    "pct": -9.0226,
+    "net": 0.0,
+    "buy": 1933307359.84,
+    "sell": 1933307359.84,
+    "deal": 1933307359.84
    }
   ],
   "error": ""
  },
  "chip_open": {
-  "status": "ok",
-  "date": "2026-12-09",
+  "status": "数据缺失",
+  "date": "2026-12-10",
   "count": 0,
   "rows": [],
-  "error": ""
+  "error": "数据缺失"
  },
  "chip_end": {
-  "status": "ok",
-  "date": "2026-12-09",
+  "status": "数据缺失",
+  "date": "2026-12-10",
   "count": 0,
   "rows": [],
-  "error": ""
+  "error": "数据缺失"
  },
  "concept_flow": {
-  "status": "ok",
-  "error": "",
-  "matched": [
-   {
-    "id": "robot",
-    "name": "机器人",
-    "concept": "虚拟机器人",
-    "concept_code": "BK1190",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
-   },
-   {
-    "id": "semi",
-    "name": "半导体",
-    "concept": "半导体概念",
-    "concept_code": "BK0917",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
-   },
-   {
-    "id": "compute",
-    "name": "算力",
-    "concept": "算力租赁",
-    "concept_code": "BK1792",
-    "main_net": null,
-    "main_pct": null,
-    "pct": 0.0,
-    "top_name": "-",
-    "top_code": "-"
-   }
-  ],
+  "status": "数据缺失",
+  "error": "概念资金流向：HTTP Error 502: Bad Gateway",
+  "matched": [],
   "top": [],
-  "count": 400,
-  "date": "2026-12-09"
+  "count": 0,
+  "date": "2026-12-10"
  },
  "strategy_rules": [
   {

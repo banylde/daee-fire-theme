@@ -12,16 +12,23 @@ CFG = {
 }
 
 
-def _bars(code, n=25, start=dt.date(2026, 11, 10), step=0.2):
+def _bars(code, n=70, step=0.2, start=10.0):
+    import datetime as dt
+    day = dt.date(2026, 12, 9)
+    dates = []
+    cur = day
+    while len(dates) < n:
+        if cur.weekday() < 5:
+            dates.append(cur.isoformat())
+        cur -= dt.timedelta(days=1)
+    dates = list(reversed(dates))
     out = []
-    i = 0
-    d = start
-    while len(out) < n:
-        if d.weekday() < 5:
-            out.append({"date": d.isoformat(), "close": 10 + i * step})
-            i += 1
-        d += dt.timedelta(days=1)
+    px = start
+    for d in dates:
+        out.append({"date": d, "close": px})
+        px += step
     return out
+
 
 
 def test_day_pass_in_window():
@@ -98,12 +105,13 @@ def test_missing_not_pass_for_qualified():
     assert out["capacity"]["state"] == "missing"
 
 
-def test_buy_filter_requires_qualified_theme():
+def test_buy_filter_requires_catalyst():
     theme = {
         "name": "测", "qualified": False,
+        "catalyst": {"state": "fail", "text": "无映射"},
         "members": [
-            {"code": "000001", "name": "龙", "lbc": 3, "fbt": 93000, "limit_type": "换手板"},
-            {"code": "000002", "name": "二", "lbc": 2, "fbt": 100000, "limit_type": "换手板"},
+            {"code": "000001", "name": "龙", "lbc": 3, "fbt": 93000, "limit_type": "换手板", "float_yi": 80},
+            {"code": "000002", "name": "二", "lbc": 2, "fbt": 100000, "limit_type": "换手板", "float_yi": 90},
         ],
     }
     bars = {"000001": _bars("000001", step=0.3), "000002": _bars("000002", step=0.3)}
@@ -115,12 +123,16 @@ def test_buy_filter_requires_qualified_theme():
     assert picked["items"] == []
 
 
-def test_official_pick_when_qualified():
+def test_official_pick_when_catalyst_midcap_ma60():
     theme = {
-        "name": "测", "qualified": True,
+        "name": "测", "qualified": False,
+        "catalyst": {"state": "pass", "text": "集成电路出口倍增"},
+        "echelon": {"state": "fail", "text": "旧门槛未过"},
+        "capacity": {"state": "missing", "text": "缺板块"},
+        "day": {"state": "missing", "text": "缺归档"},
         "members": [
-            {"code": "000001", "name": "龙", "lbc": 3, "fbt": 93000, "limit_type": "换手板"},
-            {"code": "000002", "name": "二", "lbc": 2, "fbt": 100000, "limit_type": "换手板"},
+            {"code": "000001", "name": "龙", "lbc": 3, "fbt": 93000, "limit_type": "换手板", "float_yi": 80, "reason": "芯片"},
+            {"code": "000002", "name": "小盘", "lbc": 2, "fbt": 100000, "limit_type": "换手板", "float_yi": 20, "reason": "芯片"},
         ],
     }
     bars = {"000001": _bars("000001", step=0.3), "000002": _bars("000002", step=0.3)}
@@ -131,7 +143,6 @@ def test_official_pick_when_qualified():
     )
     assert len(picked["items"]) == 1, picked
     assert picked["items"][0]["code"] == "000001"
-    assert picked["items"][0]["leader_role"] == "龙一"
 
 
 def main():
