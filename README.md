@@ -113,10 +113,17 @@ GitHub 托管 Runner 在海外，东财或同花顺可能超时、重置连接�
 
 Framework Preset 选 Other，Build Command 和 Output Directory 留空。`vercel.json` 只给 `data/` 和 `sw.js` 加了 no-cache。
 
+## 门槛补齐（本 PR）
+
+- 每个交易日把收盘涨停写入 `data/history/daily/YYYY-MM-DD.json`，用连续活跃天数判定「启动/加速第 2–4 天」（`day_min`/`day_max`）。
+- 容量：已绑定板块的成交额 ≥ 前 5 日中位数 × `amp_ratio`，且有合格中军（流通市值 `float_mid_min_yi`–`float_mid_max_yi` 亿且收盘 > MA20）。
+- 四条全过后，按龙一/龙二 + 收盘 > MA20 写入 `official.json`（此前即使题材名入选也从不写股票代码）。
+- 催化仍须鹅哥写入 `manual_catalyst`。未绑定板块的题材容量保持缺数据。
+- missing / manual 不等于 pass，不凑数。
+
 ## 下一轮
 
-- 每个交易日把题材和涨停落档，用来计算题材是第几天。这和 `data/history.json` 的调仓记录不是同一份。回填不了就继续缺数据，不推定
-- 容量里的中军：流通市值约 50–300 亿、收盘在 20 日均线之上
+- 为机器人 / 半导体 / 算力等题材绑定经确认的东财板块代码
 - 硬过滤：近 20 日日均成交额 > 2 亿；30 日内减持、立案、业绩暴雷公告
 - 正式入选后的次日观察买点（涨停价或关键支撑，高开超过 8% 不追）和止损位
 - 模拟盘已按正式调仓记录记账。胜率、盈亏比、最大单笔亏损仍要有平仓才算，没有就保持空值。调入调出写在 `data/history.json`

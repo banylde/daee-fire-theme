@@ -1,5 +1,5 @@
 {
-  "_note": "默认参数，待确认。策略标签和模拟盘不改变四王只数、仓位和入选阈值。天数或容量未核实的题材不算正式可做，四王不凑数。",
+  "_note": "默认参数。天数通过区间与中军市值上下限按既有文档写入；缺数据或缺人工催化不算通过，四王不凑数。",
   "kings": 4,
   "weight_each": 7.5,
   "weight_cap": 30,
@@ -13,7 +13,11 @@
   "lbc_min": 2,
   "float_min_yi": 15,
   "float_max_yi": 150,
+  "float_mid_min_yi": 50,
   "float_mid_max_yi": 300,
+  "day_min": 2,
+  "day_max": 4,
+  "history_months": 2,
   "amount_avg_yi": 2,
   "amp_ratio": 1.2,
   "attack_zt": 60,
@@ -35,5 +39,20 @@
     {"id": "auto", "name": "汽车", "board": "", "keywords": ["汽车"]},
     {"id": "agri", "name": "农业种业", "board": "", "keywords": ["种业", "转基因", "棉花"]},
     {"id": "ice", "name": "冰雪旅游", "board": "", "keywords": ["冰雪", "旅游"]}
-  ]
+  ],
+  "buy_filter": {
+    "enabled": true,
+    "ma20_window": 20,
+    "ma20_compare": "close > MA20",
+    "adj": "前复权",
+    "hot_definition": "existing_official_qualified_only",
+    "hot_note": "热点等于催化/梯队/容量/天数四条全过。不以全市场涨幅前二定义热点。",
+    "leader_note": "龙一至少2板；龙二为同排序第二；同一题材最多一只；退潮最多1只。",
+    "buy_only": true,
+    "no_auto_buy_on_ma20": true,
+    "no_sell_on_ma20_break": true,
+    "max_names": 4,
+    "one_per_theme": true
+  },
+  "_board_note": "机器人/半导体/算力等未绑定东财板块代码，容量成交额侧保持缺数据，待鹅哥确认 BK 后再写入。"
 }

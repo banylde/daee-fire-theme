@@ -7,6 +7,12 @@
 import os, re, sys, json, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common
+import buy_filter
+import ma20 as ma20mod
+import theme_leaders
+import calendar_window
+import theme_history
+import marketdata
 import enrich
 import strategy_tags
 import paper
@@ -71,10 +77,10 @@ def index_dates(end):
     j = __import__("json").loads(common.get(url))
     return [x.split(",")[0] for x in j["data"]["klines"]]
 
-def board_amount(bk, end):
+def board_amount(bk, end, lmt=60):
     url = ("https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=90.%s"
-           "&fields1=f1,f2,f3&fields2=f51,f57&klt=101&fqt=0&end=%s&lmt=8"
-           "&ut=fa5fd1943c7b386f172d6893dbfba10b") % (bk, end)
+           "&fields1=f1,f2,f3&fields2=f51,f57&klt=101&fqt=0&end=%s&lmt=%d"
+           "&ut=fa5fd1943c7b386f172d6893dbfba10b") % (bk, end, int(lmt))
     j = __import__("json").loads(common.get(url))
     data = j.get("data") or {}
     lines = data.get("klines") or []
@@ -295,6 +301,111 @@ def stock_rows(themes, monitor_codes):
     rows.sort(key=lambda r: (r["theme"], -r["lbc"], r["code"]))
     return rows
 
+
+
+def save_daily_archive(asof, stocks, sent):
+    """每个交易日落档收盘涨停成员，供天数门槛使用。与 history.json 调仓记录不是同一份。"""
+    root = os.path.join(common.ROOT, "data", "history", "daily")
+    os.makedirs(root, exist_ok=True)
+    rows = []
+    for s in stocks or []:
+        rows.append({
+            "code": s.get("code"),
+            "name": s.get("name"),
+            "date": asof,
+            "kind": "close_limit",
+            "reason": s.get("reason") or "",
+            "limit_type": s.get("limit_type") or "",
+            "lbc": s.get("lbc"),
+            "fbt": s.get("fbt"),
+            "zbc": s.get("zbc"),
+            "hybk": s.get("hybk") or "",
+            "close": s.get("close"),
+            "float_yi": s.get("float_yi"),
+            "hs": s.get("hs"),
+            "limit_pct": s.get("limit_pct"),
+            "theme_id": s.get("theme_id"),
+            "theme": s.get("theme"),
+            "theme_denied": s.get("theme_denied"),
+        })
+    doc = {
+        "date": asof,
+        "close_limit": rows,
+        "sentiment": {"status": (sent or {}).get("status"), "zt": (sent or {}).get("zt"),
+                      "dt": (sent or {}).get("dt"), "height": (sent or {}).get("height")},
+        "note": "收盘涨停档案，供题材天数计算；不代替 official 调仓记录",
+    }
+    common.save("data/history/daily/%s.json" % asof, doc)
+    return doc
+
+
+def load_history_daily():
+    root = os.path.join(common.ROOT, "data", "history", "daily")
+    if not os.path.isdir(root):
+        return {}
+    out = {}
+    for name in os.listdir(root):
+        if not name.endswith(".json"):
+            continue
+        with open(os.path.join(root, name), encoding="utf-8") as f:
+            obj = json.load(f)
+        day = obj.get("date") or name.replace(".json", "")
+        out[day] = obj
+    return out
+
+
+def fetch_member_bars(codes, asof, failed, sources):
+    """取前复权日K：marketdata.load_many（东财/腾讯/新浪），缺的再试 ma20 东财。"""
+    bars_by_code = {}
+    got, srcs, note = marketdata.load_many(codes, asof, lmt=60)
+    bars_by_code.update(got or {})
+    for s in srcs or []:
+        if s and s not in sources:
+            sources.append(s)
+    if note:
+        failed.append(note)
+    end = ymd(asof)
+    for code in codes:
+        code = marketdata.norm_code(code)
+        if not code or bars_by_code.get(code):
+            continue
+        try:
+            bars, src = ma20mod.fetch_qfq_bars(code, lmt=60, end=end)
+            bars_by_code[code] = bars or []
+            if src and src not in sources:
+                sources.append(src)
+        except Exception as e:
+            failed.append("K线 %s：%s" % (code, e))
+            bars_by_code[code] = []
+    return bars_by_code
+
+
+def apply_capacity_day_gates(themes, cfg, asof, dates, bars_by_code, failed):
+    """用日归档与K线把容量/天数从缺数据推进到 pass/fail/missing。不改催化与梯队。"""
+    daily = load_history_daily()
+    win = calendar_window.rolling_n_calendar_months(asof, int(cfg.get("history_months") or 2))
+    sessions = calendar_window.sessions_in_window(dates, win["start"], win["end"])
+    groups = theme_history.theme_memberships(daily, cfg, classify) if daily else {}
+    rule_board = {t["id"]: t.get("board") or "" for t in cfg.get("themes") or []}
+    enriched = []
+    for t in themes:
+        tid = t.get("id")
+        board_id = rule_board.get(tid) or ""
+        try:
+            amount = theme_history.board_capacity(board_id, asof, cfg.get("amp_ratio") or 1.2)
+        except Exception as e:
+            failed.append("板块成交额 %s：%s" % (t.get("name"), e))
+            amount = {"state": "missing", "text": "缺数据：板块成交额未取到", "amount_ok": False}
+        mid = theme_history.midcap_gate(t.get("members") or [], bars_by_code, asof, cfg)
+        enriched.append(theme_history.enrich_theme(t, groups, sessions, asof, cfg, amount=amount, midcap=mid))
+    meta = {
+        "present": bool(daily),
+        "daily_days": sorted(daily),
+        "window": win,
+        "session_count": len(sessions),
+    }
+    return enriched, meta
+
 def next_weekday(iso):
     d = dt.date.fromisoformat(iso) + dt.timedelta(days=1)
     while d.weekday() >= 5:
@@ -459,7 +570,9 @@ def write_stale_latest(reason, expected=None):
             "failed": [],
             "themes": [],
             "pool": [],
-            "kings": [],
+            "kings": kings,
+"buy_filter_audit": picked.get("audit") or [],
+"history_meta": history_meta,
             "sentiment": {"status": "暂停入选", "why": "没有行情", "zt": None, "dt": None, "zb": None,
                           "height": None, "zb_rate": None, "yzt_avg": None, "dt_prev": None,
                           "height_prev": None, "height_broken": None, "missing": ["数据"], "ebb": []},
@@ -728,18 +841,18 @@ def run():
     else:
         prev["today_height"] = None
     themes = build_themes(stocks, cfg, asof)
-    shown = [t for t in themes if t["n"] >= 3 or t["qualified"]] or themes[:8]
     sent = sentiment(zt_tc, dt_tc, zb_tc, yzt_avg, prev)
-    # 正式四王：题材四条全过，且情绪不是暂停入选。本轮天数与中军未核，通常为空。
-    kings = []
-    if sent["status"] != "暂停入选":
-        cap_n = 1 if sent["status"] == "退潮" else cfg["kings"]
-        for t in themes:
-            if len(kings) >= cap_n:
-                break
-            if not t["qualified"]:
-                continue
-            kings.append(t["name"])
+    # 先落当日档案，再算天数（含当日）
+    save_daily_archive(asof, stocks, sent)
+    # 为题材成员取 K 线，供中军与买入过滤
+    member_codes = []
+    for t in themes:
+        for m in t.get("members") or []:
+            if m.get("code"):
+                member_codes.append(m["code"])
+    bars_by_code = fetch_member_bars(member_codes, asof, failed, sources)
+    themes, history_meta = apply_capacity_day_gates(themes, cfg, asof, dates, bars_by_code, failed)
+    shown = [t for t in themes if t["n"] >= 3 or t["qualified"]] or themes[:8]
     reasons = []
     if not any(t["qualified"] for t in themes):
         reasons.append("没有题材同时通过催化、梯队、容量、天数")
@@ -747,8 +860,18 @@ def run():
         reasons.append("情绪数据不完整，暂停入选")
     elif sent["status"] == "退潮":
         reasons.append("情绪退潮，新开仓压到半仓以下（最多1只、7.5%）")
-    if not kings:
-        reasons.append("四王留空，不凑数")
+    # 买入过滤：合格题材内龙一/龙二且收盘>MA20 才写入正式名单
+    picked = buy_filter.select_official_buys(
+        themes, sent, bars_by_code, asof, asof,
+        calendar=dates, data_date=asof, cfg=cfg,
+    )
+    if picked.get("reasons"):
+        for r in picked["reasons"]:
+            if r not in reasons:
+                reasons.append(r)
+    if not picked.get("items"):
+        if "四王留空，不凑数" not in reasons:
+            reasons.append("四王留空，不凑数")
     opath = os.path.join(common.ROOT, "data", "official.json")
     old = {}
     if os.path.exists(opath):
@@ -758,14 +881,20 @@ def run():
         "rebalance_date": asof,
         "next_rebalance": next_weekday(asof),
         "freq": "daily",
-        "codes": [],
+        "codes": [x["code"] for x in picked.get("items") or []],
         "prev_codes": prev_codes,
         "prev_items": prev_items,
         "prev_rebalance_date": prev_rebalance_date,
         "changes": reasons,
-        "items": [],
+        "items": picked.get("items") or [],
+        "buy_filter": {
+            "rule": "热点题材龙一或龙二，且收盘>20日均线；必要而非充分；不限首次上穿；不因均线跌破清仓",
+            "hot": "催化/梯队/容量/天数四条全过",
+            "cap": picked.get("cap"),
+        },
         "computed_at": common.now_bj().strftime("%Y-%m-%d %H:%M"),
     }
+    kings = list(official.get("items") or [])
     untagged = sum(1 for s in stocks if not s["theme_id"])
     out = {
         "updated_at": common.now_bj().strftime("%Y-%m-%d %H:%M"),
@@ -784,7 +913,9 @@ def run():
         "sentiment": sent,
         "themes": shown,
         "pool": stock_rows(shown, mon_codes),
-        "kings": [],
+        "kings": kings,
+        "buy_filter_audit": picked.get("audit") or [],
+        "history_meta": history_meta,
         "official": official,
         "monitor": mon or [],
         "monitor_ok": mon is not None,
@@ -794,15 +925,15 @@ def run():
             "stop_pct": cfg["stop_pct"], "no_chase_gap": cfg["no_chase_gap"],
             "echelon_min": cfg["echelon_min"], "lbc_min": cfg["lbc_min"],
             "float_min_yi": cfg["float_min_yi"], "float_max_yi": cfg["float_max_yi"],
-            "float_mid_max_yi": cfg["float_mid_max_yi"], "amount_avg_yi": cfg["amount_avg_yi"],
+            "float_mid_min_yi": cfg.get("float_mid_min_yi"), "float_mid_max_yi": cfg["float_mid_max_yi"], "day_min": cfg.get("day_min"), "day_max": cfg.get("day_max"), "amount_avg_yi": cfg["amount_avg_yi"],
         },
-        "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。题材第几天、中军趋势、20日成交额、公告排雷未核的，仍是缺数据。",
+        "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪。容量=板块成交放大+合格中军；天数=日归档连续第2–4天。催化须人工。missing/manual 不等于 pass。策略标签等附加信息不参与入选。未绑定板块、缺K线或无档案时对应门槛仍为缺数据。",
     }
     # 观察买点只写在未入选说明里，正式四王为空就不编造价位。附加数据失败也不能改这四只的产生逻辑。
     finish_outputs(out, stocks, cfg, asof, dates, failed, sources, official, old, True)
     print("情绪", sent["status"], sent["why"])
     print("题材", [(t["name"], t["n"], t["qualified"], t["day"]["state"], t["capacity"]["text"][:40]) for t in shown[:8]])
-    print("四王", kings or "空", "未归类", untagged, "失败", failed)
+    print("四王", [k.get("code") if isinstance(k, dict) else k for k in (kings or [])] or "空", "未归类", untagged, "失败", failed)
 
 def main():
     try:
