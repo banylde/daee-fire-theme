@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 11:08",
+ "updated_at": "2026-12-16 12:48",
  "data_date": "2026-12-15",
  "stale": false,
  "stale_reason": "",
@@ -19,7 +19,7 @@
   "tencent-kline"
  ],
  "failed": [
-  "概念资金流向未取全 200/576"
+  "概念资金流向未取全 500/576"
  ],
  "ths_total": 40,
  "zt_count": 40,
@@ -270,12 +270,12 @@
    ],
    "concept_flow": {
     "status": "ok",
-    "text": "+2.35亿（+0.13%）机器人概念",
+    "text": "+25.71亿（+1.23%）机器人概念",
     "concept": "机器人概念",
     "concept_code": "BK1090",
-    "main_net": 234556672.0,
-    "main_pct": 0.13,
-    "pct": 0.44,
+    "main_net": 2571000320.0,
+    "main_pct": 1.23,
+    "pct": 0.8,
     "top_name": "立讯精密",
     "top_code": "002475"
    }
@@ -399,14 +399,14 @@
    ],
    "concept_flow": {
     "status": "ok",
-    "text": "+2.63亿（+1.45%）光刻机",
-    "concept": "光刻机",
-    "concept_code": "BK0884",
-    "main_net": 262731872.0,
-    "main_pct": 1.45,
-    "pct": 0.72,
-    "top_name": "北方华创",
-    "top_code": "002371"
+    "text": "+28.73亿（+1.38%）半导体概念",
+    "concept": "半导体概念",
+    "concept_code": "BK0917",
+    "main_net": 2873262080.0,
+    "main_pct": 1.38,
+    "pct": 1.36,
+    "top_name": "源杰科技",
+    "top_code": "688498"
    }
   },
   {
@@ -476,12 +476,12 @@
    ],
    "concept_flow": {
     "status": "ok",
-    "text": "+3.18亿（+0.71%）固态电池",
+    "text": "+8.78亿（+1.67%）固态电池",
     "concept": "固态电池",
     "concept_code": "BK0968",
-    "main_net": 318352512.0,
-    "main_pct": 0.71,
-    "pct": 0.89,
+    "main_net": 877715968.0,
+    "main_pct": 1.67,
+    "pct": 1.14,
     "top_name": "先导智能",
     "top_code": "300450"
    }
@@ -1139,7 +1139,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-16 11:08"
+  "computed_at": "2026-12-16 12:48"
  },
  "monitor": [
   {
@@ -2227,7 +2227,7 @@
    {
     "code": "603667",
     "name": "五洲新春",
-    "pct": 3.36,
+    "pct": 5.02,
     "pre_close": 61.58,
     "open": 63.27,
     "deal_amount": 87319243.35,
@@ -2241,7 +2241,7 @@
    {
     "code": "003021",
     "name": "兆威机电",
-    "pct": 7.86,
+    "pct": 10.0,
     "pre_close": 99.88,
     "open": 108.01,
     "deal_amount": 65989573.58,
@@ -2250,12 +2250,12 @@
     "bid_deal": 46083330.58,
     "bid_ratio": 69.83,
     "days": 2,
-    "boards": 1
+    "boards": 2
    },
    {
     "code": "688498",
     "name": "源杰科技",
-    "pct": 8.67,
+    "pct": 12.37,
     "pre_close": 728.81,
     "open": 743.0,
     "deal_amount": 90325767.0,
@@ -2269,7 +2269,7 @@
    {
     "code": "301661",
     "name": "猎奇智能",
-    "pct": 6.41,
+    "pct": 7.78,
     "pre_close": 499.0,
     "open": 508.37,
     "deal_amount": 43019286.14,
@@ -2283,7 +2283,7 @@
    {
     "code": "600641",
     "name": "先导基电",
-    "pct": 0.24,
+    "pct": 0.18,
     "pre_close": 33.21,
     "open": 33.44,
     "deal_amount": 65880144.0,
@@ -2311,7 +2311,7 @@
    {
     "code": "300115",
     "name": "长盈精密",
-    "pct": 5.12,
+    "pct": 5.23,
     "pre_close": 27.17,
     "open": 28.41,
     "deal_amount": 28716828.0,
@@ -2325,7 +2325,7 @@
    {
     "code": "603119",
     "name": "浙江荣泰",
-    "pct": 5.01,
+    "pct": 5.95,
     "pre_close": 61.86,
     "open": 63.09,
     "deal_amount": 52470691.2,
@@ -2339,7 +2339,7 @@
    {
     "code": "002031",
     "name": "巨轮智能",
-    "pct": 3.53,
+    "pct": 3.73,
     "pre_close": 5.1,
     "open": 5.21,
     "deal_amount": 72825557.14,
@@ -2367,7 +2367,7 @@
    {
     "code": "688608",
     "name": "恒玄科技",
-    "pct": 7.34,
+    "pct": 7.07,
     "pre_close": 117.5,
     "open": 123.93,
     "deal_amount": 39079590.48,
@@ -2381,7 +2381,7 @@
    {
     "code": "002472",
     "name": "双环传动",
-    "pct": 9.39,
+    "pct": 9.68,
     "pre_close": 45.25,
     "open": 46.92,
     "deal_amount": 29636314.2,
@@ -2409,7 +2409,7 @@
    {
     "code": "000034",
     "name": "神州数码",
-    "pct": 0.88,
+    "pct": -0.48,
     "pre_close": 24.86,
     "open": 25.08,
     "deal_amount": 51234703.08,
@@ -2423,7 +2423,7 @@
    {
     "code": "002491",
     "name": "通鼎互联",
-    "pct": 0.08,
+    "pct": 0.23,
     "pre_close": 13.08,
     "open": 13.21,
     "deal_amount": 22006539.0,
@@ -2437,7 +2437,7 @@
    {
     "code": "603893",
     "name": "瑞芯微",
-    "pct": 3.0,
+    "pct": 2.01,
     "pre_close": 221.83,
     "open": 221.83,
     "deal_amount": 44765294.0,
@@ -2465,7 +2465,7 @@
    {
     "code": "688018",
     "name": "乐鑫科技",
-    "pct": 3.39,
+    "pct": 3.15,
     "pre_close": 162.57,
     "open": 165.55,
     "deal_amount": 16419249.0,
@@ -2479,7 +2479,7 @@
    {
     "code": "603316",
     "name": "诚邦股份",
-    "pct": 6.08,
+    "pct": 4.91,
     "pre_close": 12.82,
     "open": 13.1,
     "deal_amount": 22045990.0,
@@ -2493,7 +2493,7 @@
    {
     "code": "688678",
     "name": "福立旺",
-    "pct": 9.55,
+    "pct": 8.47,
     "pre_close": 18.53,
     "open": 19.48,
     "deal_amount": 12611877.96,
@@ -2507,7 +2507,7 @@
    {
     "code": "600719",
     "name": "大连热电",
-    "pct": 1.74,
+    "pct": 2.01,
     "pre_close": 7.46,
     "open": 8.1,
     "deal_amount": 87471090.0,
@@ -2521,7 +2521,7 @@
    {
     "code": "301391",
     "name": "卡莱特",
-    "pct": 5.88,
+    "pct": 12.91,
     "pre_close": 60.72,
     "open": 62.95,
     "deal_amount": 22404093.85,
@@ -2535,7 +2535,7 @@
    {
     "code": "000559",
     "name": "万向钱潮",
-    "pct": -0.58,
+    "pct": 0.08,
     "pre_close": 12.09,
     "open": 12.1,
     "deal_amount": 47765960.0,
@@ -2549,7 +2549,7 @@
    {
     "code": "600171",
     "name": "上海贝岭",
-    "pct": 5.91,
+    "pct": 5.83,
     "pre_close": 25.54,
     "open": 25.88,
     "deal_amount": 71234700.0,
@@ -2563,7 +2563,7 @@
    {
     "code": "002261",
     "name": "拓维信息",
-    "pct": 4.46,
+    "pct": 3.31,
     "pre_close": 26.01,
     "open": 26.01,
     "deal_amount": 33582057.21,
@@ -2577,7 +2577,7 @@
    {
     "code": "600637",
     "name": "东方明珠",
-    "pct": -1.24,
+    "pct": -1.12,
     "pre_close": 8.04,
     "open": 8.13,
     "deal_amount": 14470587.0,
@@ -2591,7 +2591,7 @@
    {
     "code": "300278",
     "name": "华昌达",
-    "pct": 8.72,
+    "pct": 7.75,
     "pre_close": 4.13,
     "open": 4.27,
     "deal_amount": 26384283.03,
@@ -2605,7 +2605,7 @@
    {
     "code": "300508",
     "name": "维宏股份",
-    "pct": 11.79,
+    "pct": 16.81,
     "pre_close": 45.8,
     "open": 47.0,
     "deal_amount": 12182400.0,
@@ -2619,7 +2619,7 @@
    {
     "code": "002164",
     "name": "宁波东力",
-    "pct": 0.12,
+    "pct": -0.47,
     "pre_close": 25.27,
     "open": 25.38,
     "deal_amount": 20049463.98,
@@ -2649,77 +2649,95 @@
     "name": "机器人",
     "concept": "机器人概念",
     "concept_code": "BK1090",
-    "main_net": 234556672.0,
-    "main_pct": 0.13,
-    "pct": 0.44,
+    "main_net": 2571000320.0,
+    "main_pct": 1.23,
+    "pct": 0.8,
     "top_name": "立讯精密",
     "top_code": "002475"
    },
    {
     "id": "semi",
     "name": "半导体",
-    "concept": "光刻机",
-    "concept_code": "BK0884",
-    "main_net": 262731872.0,
-    "main_pct": 1.45,
-    "pct": 0.72,
-    "top_name": "北方华创",
-    "top_code": "002371"
+    "concept": "半导体概念",
+    "concept_code": "BK0917",
+    "main_net": 2873262080.0,
+    "main_pct": 1.38,
+    "pct": 1.36,
+    "top_name": "源杰科技",
+    "top_code": "688498"
    },
    {
     "id": "solid",
     "name": "固态电池",
     "concept": "固态电池",
     "concept_code": "BK0968",
-    "main_net": 318352512.0,
-    "main_pct": 0.71,
-    "pct": 0.89,
+    "main_net": 877715968.0,
+    "main_pct": 1.67,
+    "pct": 1.14,
     "top_name": "先导智能",
     "top_code": "300450"
    }
   ],
   "top": [
    {
+    "code": "BK1650",
+    "name": "通信技术",
+    "pct": 1.24,
+    "main_net": 8227834368.0,
+    "main_pct": 4.73,
+    "top_name": "中际旭创",
+    "top_code": "300308"
+   },
+   {
     "code": "BK1128",
     "name": "CPO概念",
-    "pct": 1.72,
-    "main_net": 4363117056.0,
-    "main_pct": 5.53,
+    "pct": 2.16,
+    "main_net": 7672783616.0,
+    "main_pct": 7.36,
     "top_name": "中际旭创",
     "top_code": "300308"
    },
    {
     "code": "BK1136",
     "name": "光通信模块",
-    "pct": 2.01,
-    "main_net": 4053640192.0,
-    "main_pct": 5.17,
-    "top_name": "中际旭创",
-    "top_code": "300308"
-   },
-   {
-    "code": "BK1650",
-    "name": "通信技术",
-    "pct": 0.93,
-    "main_net": 3858422016.0,
-    "main_pct": 2.82,
-    "top_name": "中际旭创",
-    "top_code": "300308"
-   },
-   {
-    "code": "BK0536",
-    "name": "基金重仓",
-    "pct": 1.09,
-    "main_net": 3255759104.0,
-    "main_pct": 2.81,
+    "pct": 2.48,
+    "main_net": 7212462336.0,
+    "main_pct": 7.02,
     "top_name": "中际旭创",
     "top_code": "300308"
    },
    {
     "code": "BK0714",
     "name": "5G概念",
-    "pct": 0.74,
-    "main_net": 3223061248.0,
+    "pct": 1.06,
+    "main_net": 7206473216.0,
+    "main_pct": 5.0,
+    "top_name": "中际旭创",
+    "top_code": "300308"
+   },
+   {
+    "code": "BK1713",
+    "name": "科技风格",
+    "pct": 1.33,
+    "main_net": 6056359680.0,
+    "main_pct": 3.71,
+    "top_name": "中际旭创",
+    "top_code": "300308"
+   },
+   {
+    "code": "BK0536",
+    "name": "基金重仓",
+    "pct": 1.48,
+    "main_net": 5995955200.0,
+    "main_pct": 4.18,
+    "top_name": "中际旭创",
+    "top_code": "300308"
+   },
+   {
+    "code": "BK1059",
+    "name": "百元股",
+    "pct": 1.99,
+    "main_net": 5222104832.0,
     "main_pct": 2.86,
     "top_name": "中际旭创",
     "top_code": "300308"
@@ -2727,32 +2745,14 @@
    {
     "code": "BK1660",
     "name": "光纤概念",
-    "pct": 1.16,
-    "main_net": 3007463424.0,
-    "main_pct": 6.16,
-    "top_name": "中际旭创",
-    "top_code": "300308"
-   },
-   {
-    "code": "BK1770",
-    "name": "昨日成交前十",
-    "pct": 2.13,
-    "main_net": 2459350528.0,
-    "main_pct": 5.32,
-    "top_name": "中际旭创",
-    "top_code": "300308"
-   },
-   {
-    "code": "BK1713",
-    "name": "科技风格",
-    "pct": 0.9,
-    "main_net": 1963613952.0,
-    "main_pct": 1.51,
+    "pct": 1.56,
+    "main_net": 4864638208.0,
+    "main_pct": 7.6,
     "top_name": "中际旭创",
     "top_code": "300308"
    }
   ],
-  "count": 200,
+  "count": 500,
   "date": "2026-12-15"
  },
  "strategy_rules": [
