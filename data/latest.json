@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17 22:36",
+ "updated_at": "2026-12-18 00:46",
  "data_date": "2026-12-17",
  "stale": false,
  "stale_reason": "",
@@ -8,7 +8,6 @@
  "next_date": "2026-12-18",
  "sources": [
   "eastmoney-zt",
-  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -16,11 +15,12 @@
   "eastmoney-lhb",
   "tdx-chip-open",
   "tdx-chip-end",
+  "eastmoney-concept-flow",
+  "eastmoney-kline",
   "tencent-kline"
  ],
  "failed": [
-  "东财交易日历：Remote end closed connection without response",
-  "概念资金流向：HTTP Error 502: Bad Gateway"
+  "概念资金流向未取全 400/576"
  ],
  "ths_total": 47,
  "zt_count": 48,
@@ -323,8 +323,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "+15.09亿（+0.48%）机器人概念",
+    "concept": "机器人概念",
+    "concept_code": "BK1090",
+    "main_net": 1508862208.0,
+    "main_pct": 0.48,
+    "pct": 0.79,
+    "top_name": "瑞芯微",
+    "top_code": "603893"
    }
   },
   {
@@ -419,8 +426,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "+0.11亿（+0.01%）算力概念",
+    "concept": "算力概念",
+    "concept_code": "BK1134",
+    "main_net": 11252224.0,
+    "main_pct": 0.01,
+    "pct": 0.49,
+    "top_name": "中际旭创",
+    "top_code": "300308"
    }
   },
   {
@@ -489,8 +503,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "-0.84亿（-0.15%）第三代半导体",
+    "concept": "第三代半导体",
+    "concept_code": "BK0952",
+    "main_net": -84038144.0,
+    "main_pct": -0.15,
+    "pct": 0.28,
+    "top_name": "科翔股份",
+    "top_code": "300903"
    }
   }
  ],
@@ -1192,7 +1213,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-17 22:36"
+  "computed_at": "2026-12-18 00:46"
  },
  "monitor": [
   {
@@ -1382,7 +1403,7 @@
  "limitup_reason": {
   "status": "ok",
   "date": "2026-12-17",
-  "count": 50,
+  "count": 49,
   "detail_missing": 0
  },
  "lhb": {
@@ -2921,11 +2942,118 @@
   "error": ""
  },
  "concept_flow": {
-  "status": "数据缺失",
-  "error": "概念资金流向：HTTP Error 502: Bad Gateway",
-  "matched": [],
-  "top": [],
-  "count": 0,
+  "status": "ok",
+  "error": "",
+  "matched": [
+   {
+    "id": "robot",
+    "name": "机器人",
+    "concept": "机器人概念",
+    "concept_code": "BK1090",
+    "main_net": 1508862208.0,
+    "main_pct": 0.48,
+    "pct": 0.79,
+    "top_name": "瑞芯微",
+    "top_code": "603893"
+   },
+   {
+    "id": "compute",
+    "name": "算力",
+    "concept": "算力概念",
+    "concept_code": "BK1134",
+    "main_net": 11252224.0,
+    "main_pct": 0.01,
+    "pct": 0.49,
+    "top_name": "中际旭创",
+    "top_code": "300308"
+   },
+   {
+    "id": "semi",
+    "name": "半导体",
+    "concept": "第三代半导体",
+    "concept_code": "BK0952",
+    "main_net": -84038144.0,
+    "main_pct": -0.15,
+    "pct": 0.28,
+    "top_name": "科翔股份",
+    "top_code": "300903"
+   }
+  ],
+  "top": [
+   {
+    "code": "BK0714",
+    "name": "5G概念",
+    "pct": 1.17,
+    "main_net": 6347125248.0,
+    "main_pct": 2.6,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1650",
+    "name": "通信技术",
+    "pct": 1.11,
+    "main_net": 6203660032.0,
+    "main_pct": 2.18,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1749",
+    "name": "2026中报预增",
+    "pct": 0.35,
+    "main_net": 4233045248.0,
+    "main_pct": 1.32,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1709",
+    "name": "海外业务",
+    "pct": 0.62,
+    "main_net": 3518000640.0,
+    "main_pct": 2.49,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1128",
+    "name": "CPO概念",
+    "pct": 0.63,
+    "main_net": 3331597312.0,
+    "main_pct": 2.02,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1680",
+    "name": "2026一季报预增",
+    "pct": 0.35,
+    "main_net": 3227213312.0,
+    "main_pct": 4.29,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK1136",
+    "name": "光通信模块",
+    "pct": 0.63,
+    "main_net": 2978284544.0,
+    "main_pct": 1.81,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   },
+   {
+    "code": "BK0877",
+    "name": "PCB",
+    "pct": 0.63,
+    "main_net": 2588148480.0,
+    "main_pct": 2.19,
+    "top_name": "东山精密",
+    "top_code": "002384"
+   }
+  ],
+  "count": 400,
   "date": "2026-12-17"
  },
  "strategy_rules": [
