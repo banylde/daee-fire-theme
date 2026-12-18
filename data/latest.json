@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18 22:21",
+ "updated_at": "2026-12-19 00:24",
  "data_date": "2026-12-18",
  "stale": false,
  "stale_reason": "",
@@ -19,7 +19,7 @@
   "eastmoney-kline"
  ],
  "failed": [
-  "概念资金流向未取全 200/576"
+  "概念资金流向未取全 300/576"
  ],
  "ths_total": 50,
  "zt_count": 50,
@@ -189,8 +189,15 @@
     }
    ],
    "concept_flow": {
-    "status": "未匹配",
-    "text": "未匹配到概念板块"
+    "status": "ok",
+    "text": "-5.43亿（-5.76%）虚拟机器人",
+    "concept": "虚拟机器人",
+    "concept_code": "BK1190",
+    "main_net": -543029168.0,
+    "main_pct": -5.76,
+    "pct": -2.13,
+    "top_name": "东方财富",
+    "top_code": "300059"
    }
   },
   {
@@ -896,7 +903,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-18 22:21"
+  "computed_at": "2026-12-19 00:24"
  },
  "monitor": [
   {
@@ -2715,6 +2722,17 @@
   "error": "",
   "matched": [
    {
+    "id": "robot",
+    "name": "机器人",
+    "concept": "虚拟机器人",
+    "concept_code": "BK1190",
+    "main_net": -543029168.0,
+    "main_pct": -5.76,
+    "pct": -2.13,
+    "top_name": "东方财富",
+    "top_code": "300059"
+   },
+   {
     "id": "semi",
     "name": "半导体",
     "concept": "第四代半导体",
@@ -2800,7 +2818,7 @@
     "top_code": "600396"
    }
   ],
-  "count": 200,
+  "count": 300,
   "date": "2026-12-18"
  },
  "strategy_rules": [
