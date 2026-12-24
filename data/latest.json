@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24 23:04",
+ "updated_at": "2026-12-25 01:23",
  "data_date": "2026-12-24",
  "stale": false,
  "stale_reason": "",
@@ -8,7 +8,6 @@
  "next_date": "2026-12-25",
  "sources": [
   "eastmoney-zt",
-  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -17,11 +16,11 @@
   "tdx-chip-open",
   "tdx-chip-end",
   "eastmoney-concept-flow",
-  "tencent-kline"
+  "eastmoney-kline"
  ],
  "failed": [
-  "东财交易日历：Remote end closed connection without response",
-  "概念资金流向未取全 400/576"
+  "涨停详因数据缺失 3 只，短原因仍保留",
+  "概念资金流向未取全 300/576"
  ],
  "ths_total": 62,
  "zt_count": 62,
@@ -858,7 +857,7 @@
    ],
    "limitup_reason": "人形机器人+机器人轴承+关节模组",
    "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：1、12月18日，工信部等九部门印发《国家人形机器人产业标准体系建设指南》，我国首次从国家层面系统构建人形机器人标准体系。2、据华创证券12月21日研报，OpenAI发布Skydive、OptimusV3最新视频有望近期发布，系列催化有望带动机器人产业链上行。公司原因：1、据2026年12月22日上海证券报报道，公司董事长李树华表示机器人、智能穿戴设备尤其是智能眼镜是公司看好的产业方向，希望在机器人、智能穿戴等领域与郑州相关企业寻求合作。2、据2026年11月1日投",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
    "chip_open_text": "未上榜",
@@ -1120,7 +1119,7 @@
    ],
    "limitup_reason": "宇树机器人+间接持股宇树+公司债融资+北京国资",
    "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "1、据2026年12月24日财闻报道，宇树科技G1-D双臂人形机器人落地汽配工厂；据2026年12月16日澎湃新闻报道，公司控股子公司盈信公司通过投资金石成长基金间接持有宇树科技股权，公司称间接持股比例很低，对基金决策运作无控制力和影响力。2、据2026年12月10日公告，公司拟面向专业投资者非公开发行公司债券，票面总额不超过188亿元，募集资金用于偿还到期、回售或赎回的公司债券及阶段性补充流动资金，该议案尚需股东会审议。3、据2026年4月23日年报，公司控股股东首开集团为",
+   "limitup_detail": "数据缺失",
    "lhb_text": "净买 +1.06亿 有价格涨跌幅限制的日价格振幅达到15%的前五只证券",
    "lhb_net": 106002865.54,
    "chip_open_text": "未上榜",
@@ -1380,7 +1379,7 @@
    ],
    "limitup_reason": "人形机器人+谐波减速器+精密行星减速器",
    "limitup_reason_source": "ths-getharden",
-   "limitup_detail": "行业原因：1、12月18日，工信部等九部门印发《国家人形机器人产业标准体系建设指南》，我国首次从国家层面系统构建人形机器人标准体系。2、据华创证券12月21日研报，OpenAI发布Skydive、OptimusV3最新视频有望近期发布，系列催化有望带动机器人产业链上行。公司原因：1、据2026年8月28日半年度报告，国茂精密以谐波减速器产品为核心，深化与高成长赛道多个优质战略客户的合作粘性；据2026年5月12日公告，国茂精密以谐波减速器为战略支点，与主机厂开展商务对接、样品",
+   "limitup_detail": "数据缺失",
    "lhb_text": "未上榜",
    "lhb_net": null,
    "chip_open_text": "未上榜",
@@ -1454,7 +1453,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-24 23:04"
+  "computed_at": "2026-12-25 01:23"
  },
  "monitor": [
   {
@@ -1631,7 +1630,7 @@
   "status": "ok",
   "date": "2026-12-24",
   "count": 65,
-  "detail_missing": 0
+  "detail_missing": 3
  },
  "lhb": {
   "status": "ok",
@@ -3269,7 +3268,7 @@
     "top_code": "300674"
    }
   ],
-  "count": 400,
+  "count": 300,
   "date": "2026-12-24"
  },
  "strategy_rules": [
