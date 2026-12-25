@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25 23:09",
+ "updated_at": "2026-12-26 01:17",
  "data_date": "2026-12-25",
  "stale": false,
  "stale_reason": "",
@@ -8,7 +8,6 @@
  "next_date": "2026-12-28",
  "sources": [
   "eastmoney-zt",
-  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -17,10 +16,10 @@
   "tdx-chip-open",
   "tdx-chip-end",
   "eastmoney-concept-flow",
+  "eastmoney-kline",
   "tencent-kline"
  ],
  "failed": [
-  "东财交易日历：Remote end closed connection without response",
   "概念资金流向未取全 300/576"
  ],
  "ths_total": 24,
@@ -388,7 +387,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-25 23:09"
+  "computed_at": "2026-12-26 01:17"
  },
  "monitor": [
   {
