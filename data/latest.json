@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29 02:08",
+ "updated_at": "2026-12-29 04:58",
  "data_date": "2026-12-28",
  "stale": false,
  "stale_reason": "",
@@ -8,6 +8,7 @@
  "next_date": "2026-12-29",
  "sources": [
   "eastmoney-zt",
+  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -15,11 +16,11 @@
   "eastmoney-lhb",
   "tdx-chip-open",
   "tdx-chip-end",
-  "eastmoney-concept-flow",
-  "eastmoney-kline"
+  "tencent-kline"
  ],
  "failed": [
-  "概念资金流向未取全 300/576"
+  "东财交易日历：Remote end closed connection without response",
+  "概念资金流向：HTTP Error 502: Bad Gateway"
  ],
  "ths_total": 44,
  "zt_count": 44,
@@ -177,8 +178,8 @@
     }
    ],
    "concept_flow": {
-    "status": "未匹配",
-    "text": "未匹配到概念板块"
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   },
   {
@@ -247,15 +248,8 @@
     }
    ],
    "concept_flow": {
-    "status": "ok",
-    "text": "+13.21亿（+1.10%）锂电池概念",
-    "concept": "锂电池概念",
-    "concept_code": "BK0574",
-    "main_net": 1321116928.0,
-    "main_pct": 1.1,
-    "pct": 0.14,
-    "top_name": "宁德时代",
-    "top_code": "300750"
+    "status": "数据缺失",
+    "text": "数据缺失"
    }
   }
  ],
@@ -511,7 +505,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-29 02:08"
+  "computed_at": "2026-12-29 04:58"
  },
  "monitor": [
   {
@@ -2307,96 +2301,11 @@
   "error": ""
  },
  "concept_flow": {
-  "status": "ok",
-  "error": "",
-  "matched": [
-   {
-    "id": "battery",
-    "name": "锂电材料",
-    "concept": "锂电池概念",
-    "concept_code": "BK0574",
-    "main_net": 1321116928.0,
-    "main_pct": 1.1,
-    "pct": 0.14,
-    "top_name": "宁德时代",
-    "top_code": "300750"
-   }
-  ],
-  "top": [
-   {
-    "code": "BK1660",
-    "name": "光纤概念",
-    "pct": 1.93,
-    "main_net": 2665530624.0,
-    "main_pct": 3.86,
-    "top_name": "永鼎股份",
-    "top_code": "600105"
-   },
-   {
-    "code": "BK1650",
-    "name": "通信技术",
-    "pct": 0.22,
-    "main_net": 2412582144.0,
-    "main_pct": 1.55,
-    "top_name": "永鼎股份",
-    "top_code": "600105"
-   },
-   {
-    "code": "BK1136",
-    "name": "光通信模块",
-    "pct": 1.06,
-    "main_net": 2106475008.0,
-    "main_pct": 2.09,
-    "top_name": "永鼎股份",
-    "top_code": "600105"
-   },
-   {
-    "code": "BK0595",
-    "name": "风能",
-    "pct": 0.7,
-    "main_net": 2009277440.0,
-    "main_pct": 3.33,
-    "top_name": "永鼎股份",
-    "top_code": "600105"
-   },
-   {
-    "code": "BK0968",
-    "name": "固态电池",
-    "pct": 0.75,
-    "main_net": 1908775936.0,
-    "main_pct": 2.46,
-    "top_name": "宁德时代",
-    "top_code": "300750"
-   },
-   {
-    "code": "BK0714",
-    "name": "5G概念",
-    "pct": 0.07,
-    "main_net": 1759203072.0,
-    "main_pct": 1.12,
-    "top_name": "永鼎股份",
-    "top_code": "600105"
-   },
-   {
-    "code": "BK1686",
-    "name": "保险新进",
-    "pct": 0.92,
-    "main_net": 1548818688.0,
-    "main_pct": 2.29,
-    "top_name": "中际旭创",
-    "top_code": "300308"
-   },
-   {
-    "code": "BK0877",
-    "name": "PCB",
-    "pct": 0.55,
-    "main_net": 1379150080.0,
-    "main_pct": 1.76,
-    "top_name": "中京电子",
-    "top_code": "002579"
-   }
-  ],
-  "count": 300,
+  "status": "数据缺失",
+  "error": "概念资金流向：HTTP Error 502: Bad Gateway",
+  "matched": [],
+  "top": [],
+  "count": 0,
   "date": "2026-12-28"
  },
  "strategy_rules": [
