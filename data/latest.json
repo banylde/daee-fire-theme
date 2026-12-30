@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30 23:37",
+ "updated_at": "2026-12-31 01:52",
  "data_date": "2026-12-30",
  "stale": false,
  "stale_reason": "",
@@ -19,7 +19,7 @@
   "eastmoney-kline"
  ],
  "failed": [
-  "概念资金流向未取全 200/576"
+  "概念资金流向未取全 300/576"
  ],
  "ths_total": 41,
  "zt_count": 41,
@@ -241,8 +241,15 @@
     }
    ],
    "concept_flow": {
-    "status": "未匹配",
-    "text": "未匹配到概念板块"
+    "status": "ok",
+    "text": "-2.46亿（-3.35%）虚拟机器人",
+    "concept": "虚拟机器人",
+    "concept_code": "BK1190",
+    "main_net": -245832336.0,
+    "main_pct": -3.35,
+    "pct": -0.69,
+    "top_name": "润建股份",
+    "top_code": "002929"
    }
   },
   {
@@ -626,7 +633,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-30 23:37"
+  "computed_at": "2026-12-31 01:52"
  },
  "monitor": [
   {
@@ -2474,6 +2481,17 @@
     "top_code": "300750"
    },
    {
+    "id": "robot",
+    "name": "机器人",
+    "concept": "虚拟机器人",
+    "concept_code": "BK1190",
+    "main_net": -245832336.0,
+    "main_pct": -3.35,
+    "pct": -0.69,
+    "top_name": "润建股份",
+    "top_code": "002929"
+   },
+   {
     "id": "battery",
     "name": "锂电材料",
     "concept": "锂电池概念",
@@ -2559,7 +2577,7 @@
     "top_code": "600150"
    }
   ],
-  "count": 200,
+  "count": 300,
   "date": "2026-12-30"
  },
  "strategy_rules": [
