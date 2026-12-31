@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31 23:42",
+ "updated_at": "2027-01-01 01:59",
  "data_date": "2026-12-31",
  "stale": false,
  "stale_reason": "",
@@ -8,7 +8,6 @@
  "next_date": "2027-01-01",
  "sources": [
   "eastmoney-zt",
-  "tencent-calendar-backup",
   "ths-limit-up",
   "eastmoney-monitor",
   "eastmoney-prev",
@@ -16,11 +15,12 @@
   "eastmoney-lhb",
   "tdx-chip-open",
   "tdx-chip-end",
+  "eastmoney-concept-flow",
+  "eastmoney-kline",
   "tencent-kline"
  ],
  "failed": [
-  "东财交易日历：Remote end closed connection without response",
-  "概念资金流向：HTTP Error 502: Bad Gateway"
+  "概念资金流向未取全 400/576"
  ],
  "ths_total": 76,
  "zt_count": 77,
@@ -281,8 +281,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "+71.64亿（+2.77%）机器人概念",
+    "concept": "机器人概念",
+    "concept_code": "BK1090",
+    "main_net": 7163765504.0,
+    "main_pct": 2.77,
+    "pct": 2.62,
+    "top_name": "立讯精密",
+    "top_code": "002475"
    }
   },
   {
@@ -390,8 +397,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "+50.16亿（+3.60%）算力概念",
+    "concept": "算力概念",
+    "concept_code": "BK1134",
+    "main_net": 5015562240.0,
+    "main_pct": 3.6,
+    "pct": 3.26,
+    "top_name": "紫光股份",
+    "top_code": "000938"
    }
   },
   {
@@ -412,7 +426,7 @@
    },
    "capacity": {
     "state": "missing",
-    "text": "缺数据：板块成交额未取到"
+    "text": "成交额为前5日中位数的 1.20 倍（门槛 1.20，已放大）；中军：缺数据（本轮未核市值与均线）"
    },
    "day": {
     "state": "missing",
@@ -460,8 +474,15 @@
     }
    ],
    "concept_flow": {
-    "status": "数据缺失",
-    "text": "数据缺失"
+    "status": "ok",
+    "text": "+9.62亿（+5.90%）短剧互动游戏",
+    "concept": "短剧互动游戏",
+    "concept_code": "BK1151",
+    "main_net": 961833440.0,
+    "main_pct": 5.9,
+    "pct": 2.72,
+    "top_name": "芒果超媒",
+    "top_code": "300413"
    }
   }
  ],
@@ -852,9 +873,7 @@
    "lhb_net": null,
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
-   "strategy_tags": [
-    "放量上涨"
-   ],
+   "strategy_tags": [],
    "strategy_status": "ok"
   },
   {
@@ -1032,7 +1051,7 @@
    "四王留空，不凑数"
   ],
   "items": [],
-  "computed_at": "2026-12-31 23:42"
+  "computed_at": "2027-01-01 01:59"
  },
  "monitor": [
   {
@@ -1173,7 +1192,7 @@
  "limitup_reason": {
   "status": "ok",
   "date": "2026-12-31",
-  "count": 80,
+  "count": 79,
   "detail_missing": 0
  },
  "lhb": {
@@ -2888,11 +2907,118 @@
   "error": ""
  },
  "concept_flow": {
-  "status": "数据缺失",
-  "error": "概念资金流向：HTTP Error 502: Bad Gateway",
-  "matched": [],
-  "top": [],
-  "count": 0,
+  "status": "ok",
+  "error": "",
+  "matched": [
+   {
+    "id": "robot",
+    "name": "机器人",
+    "concept": "机器人概念",
+    "concept_code": "BK1090",
+    "main_net": 7163765504.0,
+    "main_pct": 2.77,
+    "pct": 2.62,
+    "top_name": "立讯精密",
+    "top_code": "002475"
+   },
+   {
+    "id": "compute",
+    "name": "算力",
+    "concept": "算力概念",
+    "concept_code": "BK1134",
+    "main_net": 5015562240.0,
+    "main_pct": 3.6,
+    "pct": 3.26,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "id": "film",
+    "name": "影视传媒",
+    "concept": "短剧互动游戏",
+    "concept_code": "BK1151",
+    "main_net": 961833440.0,
+    "main_pct": 5.9,
+    "pct": 2.72,
+    "top_name": "芒果超媒",
+    "top_code": "300413"
+   }
+  ],
+  "top": [
+   {
+    "code": "BK0596",
+    "name": "融资融券",
+    "pct": 2.08,
+    "main_net": 25561993216.0,
+    "main_pct": 2.19,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK1689",
+    "name": "基金减仓",
+    "pct": 2.01,
+    "main_net": 17032015872.0,
+    "main_pct": 2.44,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0804",
+    "name": "深股通",
+    "pct": 2.16,
+    "main_net": 16072988416.0,
+    "main_pct": 2.55,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0867",
+    "name": "富时罗素",
+    "pct": 1.66,
+    "main_net": 15735013376.0,
+    "main_pct": 2.49,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0800",
+    "name": "人工智能",
+    "pct": 3.8,
+    "main_net": 13830808064.0,
+    "main_pct": 4.66,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0879",
+    "name": "标准普尔",
+    "pct": 1.24,
+    "main_net": 12705207040.0,
+    "main_pct": 2.68,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0821",
+    "name": "MSCI中国",
+    "pct": 1.65,
+    "main_net": 12208828416.0,
+    "main_pct": 2.22,
+    "top_name": "紫光股份",
+    "top_code": "000938"
+   },
+   {
+    "code": "BK0854",
+    "name": "华为概念",
+    "pct": 3.48,
+    "main_net": 12129721600.0,
+    "main_pct": 4.08,
+    "top_name": "网宿科技",
+    "top_code": "300017"
+   }
+  ],
+  "count": 400,
   "date": "2026-12-31"
  },
  "strategy_rules": [
