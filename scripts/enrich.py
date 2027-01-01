@@ -142,9 +142,16 @@ def parse_chip_datas(datas):
     return rows
 
 
+def concept_diff_rows(diff):
+    """东财 clist 的 diff 有时是 list，有时是按下标做键的 dict。"""
+    if isinstance(diff, dict):
+        diff = list(diff.values())
+    return diff or []
+
+
 def parse_concept_diff(diff):
     rows = []
-    for row in diff or []:
+    for row in concept_diff_rows(diff):
         if not isinstance(row, dict):
             continue
         name = row.get("f14")
@@ -253,46 +260,166 @@ def fetch_chip(asof, period):
     return parse_chip_datas(payload.get("datas") or [])
 
 
-def _concept_page(page):
-    """东财概念板块资金。带 ut 的地址会间歇 502，备用地址不带 ut。"""
-    urls = [
-        ("https://push2.eastmoney.com/api/qt/clist/get?pn=%d&pz=100&po=1&np=1"
-         "&fltt=2&invt=2&fid=f62&fs=m:90+t:3&fields=f12,f14,f3,f62,f184,f204,f205") % page,
-        ("https://push2.eastmoney.com/api/qt/clist/get?pn=%d&pz=100&po=1&np=1"
-         "&ut=b2884a393a59ad64002292a3e90d46a5&fltt=2&invt=2&fid=f62&fs=m:90+t:3"
-         "&fields=f12,f14,f3,f62,f184,f204,f205") % page,
-    ]
+CONCEPT_HOSTS = (
+    "https://push2.eastmoney.com",
+    "https://82.push2.eastmoney.com",
+    "https://push2delay.eastmoney.com",
+    "https://79.push2.eastmoney.com",
+)
+CONCEPT_PAGE_SIZE = 100
+CONCEPT_PAGE_PAUSE = 0.45
+CONCEPT_PAGE_TRIES = 3
+
+
+def _concept_urls(page, pz=CONCEPT_PAGE_SIZE):
+    """东财概念板块资金。带 ut 的地址会间歇 502，同一页换主机和去 ut 地址再试。"""
+    qs = ("pn=%d&pz=%d&po=1&np=1&fltt=2&invt=2&fid=f62&fs=m:90+t:3"
+          "&fields=f12,f14,f3,f62,f184,f204,f205") % (page, pz)
+    urls = []
+    for host in CONCEPT_HOSTS:
+        urls.append("%s/api/qt/clist/get?%s" % (host, qs))
+        urls.append("%s/api/qt/clist/get?ut=b2884a393a59ad64002292a3e90d46a5&%s" % (host, qs))
+    return urls
+
+
+def _concept_page(page, pz=CONCEPT_PAGE_SIZE):
     err = None
-    for url in urls:
+    for url in _concept_urls(page, pz):
         try:
-            return json.loads(common.get(url, {"Referer": "https://data.eastmoney.com/bkzj/gn.html"}, timeout=8, tries=1))
+            return json.loads(common.get(
+                url, {"Referer": "https://data.eastmoney.com/bkzj/gn.html"}, timeout=12, tries=2))
         except Exception as e:
             err = e
+            time.sleep(0.2)
     raise err
 
 
-def fetch_concepts():
-    rows, page, total = [], 1, None
-    while page <= 8:
-        try:
-            payload = _concept_page(page)
-        except Exception:
-            if rows:
-                return rows, "概念资金流向未取全 %d/%s" % (len(rows), total or "?")
-            raise
-        data = payload.get("data") or {}
-        diff = data.get("diff") or []
-        total = data.get("total") if data.get("total") is not None else total
-        rows.extend(parse_concept_diff(diff))
-        if not diff or (total is not None and page * 100 >= int(total)):
+def _concept_ratio(fetched, total):
+    return "%d/%s" % (fetched, total if total is not None else "?")
+
+
+def concept_flow_status(fetched, total, failed_pages=None, error=""):
+    """未取全不得报 ok。有部分行是不完整，一行都没有是数据缺失。"""
+    if error and not fetched:
+        return MISSING
+    if not fetched:
+        return MISSING
+    if failed_pages:
+        return "不完整"
+    if total is not None and int(fetched) < int(total):
+        return "不完整"
+    if total is None:
+        return "不完整"
+    return "ok"
+
+
+def merge_concept_rows(existing, chunk):
+    """按板块代码去重，断点续传时后到的页不覆盖先到的完整行。"""
+    by_code = {}
+    for row in list(existing or []) + list(chunk or []):
+        key = row.get("code") or row.get("name")
+        if not key or key in by_code:
+            continue
+        by_code[key] = row
+    return list(by_code.values())
+
+
+def fetch_concepts(page_loader=None, pause=CONCEPT_PAGE_PAUSE, pz=CONCEPT_PAGE_SIZE):
+    """分页抓概念资金。单页失败不中断后续页，失败页再补抓一轮，按代码去重。"""
+    load = page_loader or _concept_page
+    by_code, failed_pages, total = {}, [], None
+    page, max_pages = 1, 12
+    seen_keys = set()
+
+    def take(payload):
+        nonlocal total, max_pages
+        data = (payload or {}).get("data") or {}
+        if data.get("total") is not None:
+            total = int(data.get("total"))
+            max_pages = min(12, max(1, (total + pz - 1) // pz + 1))
+        raw = concept_diff_rows(data.get("diff"))
+        for item in raw:
+            if isinstance(item, dict):
+                key = item.get("f12") or item.get("f14")
+                if key:
+                    seen_keys.add(key)
+        chunk = parse_concept_diff(raw)
+        for row in chunk:
+            key = row.get("code") or row.get("name")
+            if key and key not in by_code:
+                by_code[key] = row
+        return raw
+
+    while page <= max_pages:
+        payload, last_err = None, None
+        for attempt in range(CONCEPT_PAGE_TRIES):
+            try:
+                payload = load(page, pz)
+                break
+            except TypeError:
+                payload = load(page)
+                break
+            except Exception as e:
+                last_err = e
+                if attempt + 1 < CONCEPT_PAGE_TRIES:
+                    time.sleep(0.6 * (attempt + 1))
+        if payload is None:
+            failed_pages.append(page)
+            if not by_code and page == 1 and last_err:
+                raise last_err
+            page += 1
+            if pause:
+                time.sleep(pause)
+            continue
+        raw = take(payload)
+        if not raw:
+            if total is not None and len(by_code) < total:
+                failed_pages.append(page)
+            else:
+                break
+        elif total is not None and page * pz >= total:
             break
         page += 1
-        time.sleep(0.15)
+        if pause:
+            time.sleep(pause)
+
+    still_failed = []
+    for failed_page in failed_pages:
+        if pause:
+            time.sleep(max(pause, 0.6))
+        try:
+            payload = load(failed_page, pz)
+        except TypeError:
+            try:
+                payload = load(failed_page)
+            except Exception:
+                still_failed.append(failed_page)
+                continue
+        except Exception:
+            still_failed.append(failed_page)
+            continue
+        take(payload)
+
+    rows = list(by_code.values())
     if not rows:
         raise RuntimeError("概念资金流向为空")
-    if total and len(rows) + 5 < int(total):
-        return rows, "概念资金流向未取全 %d/%s" % (len(rows), total)
-    return rows, None
+    fetched = len(rows)
+    # 空名称行会被丢掉，用去重后的原始条数判断是否取全，避免把解析跳过当成缺页。
+    covered = max(fetched, len(seen_keys))
+    complete = (not still_failed) and total is not None and covered >= int(total)
+    status = "ok" if complete else concept_flow_status(fetched, total, still_failed)
+    ratio = _concept_ratio(fetched, total)
+    note = None if status == "ok" else "概念资金流向未取全 %s" % ratio
+    meta = {
+        "status": status,
+        "fetched": fetched,
+        "total": total,
+        "ratio": ratio,
+        "complete": status == "ok",
+        "failed_pages": still_failed,
+        "covered": covered,
+    }
+    return rows, note, meta
 
 
 def _yi_text(net, pct, name):
@@ -355,33 +482,47 @@ def annotate(pool, stocks, reason_map, lhb_map, open_map, end_map, reason_ok, lh
             row["chip_end_text"] = MISSING
 
 
-def attach_concept(themes, concepts, keywords_by_id, ok, error):
+def attach_concept(themes, concepts, keywords_by_id, ok, error, meta=None):
+    meta = meta or {}
+    board_status = meta.get("status") or ("ok" if ok else MISSING)
+    ratio = meta.get("ratio") or ""
     matched = []
     for theme in themes:
         if not ok:
-            theme["concept_flow"] = {"status": MISSING, "text": MISSING}
+            theme["concept_flow"] = {"status": MISSING, "text": MISSING, "ratio": ratio}
             continue
         hit = match_concept(theme.get("name"), keywords_by_id.get(theme.get("id")) or [], concepts)
         if not hit:
-            theme["concept_flow"] = {"status": "未匹配", "text": "未匹配到概念板块"}
+            miss = "未匹配到概念板块"
+            if board_status == "不完整" and ratio:
+                miss = "未匹配到概念板块（概念资金未取全 %s）" % ratio
+            theme["concept_flow"] = {"status": "未匹配", "text": miss, "ratio": ratio, "board_status": board_status}
             continue
         text = _yi_text(hit.get("main_net"), hit.get("main_pct"), hit.get("name"))
+        # 板块未取全时，单条匹配即使对上也不能报 ok。
+        row_status = "ok" if board_status == "ok" else board_status
         flow = {
-            "status": "ok", "text": text, "concept": hit.get("name"),
+            "status": row_status, "text": text, "concept": hit.get("name"),
             "concept_code": hit.get("code"), "main_net": hit.get("main_net"),
             "main_pct": hit.get("main_pct"), "pct": hit.get("pct"),
             "top_name": hit.get("top_name") or "", "top_code": hit.get("top_code") or "",
+            "ratio": ratio, "board_status": board_status,
         }
         theme["concept_flow"] = flow
         matched.append({"id": theme.get("id"), "name": theme.get("name"), **{k: flow[k] for k in
                         ("concept", "concept_code", "main_net", "main_pct", "pct", "top_name", "top_code")}})
     top = sorted([c for c in concepts if c.get("main_net") is not None], key=lambda c: c["main_net"], reverse=True)[:8]
     return {
-        "status": "ok" if ok else MISSING,
+        "status": board_status if ok else MISSING,
         "error": error or "",
         "matched": matched,
         "top": [{k: c.get(k) for k in ("code", "name", "pct", "main_net", "main_pct", "top_name", "top_code")} for c in top],
         "count": len(concepts),
+        "fetched": meta.get("fetched", len(concepts)),
+        "total": meta.get("total"),
+        "ratio": ratio or _concept_ratio(len(concepts), meta.get("total")),
+        "complete": bool(meta.get("complete")) if meta else bool(ok),
+        "failed_pages": list(meta.get("failed_pages") or []),
     }
 
 
@@ -419,22 +560,33 @@ def gather(pool, themes, stocks, cfg, asof, failed, sources):
         sources.append("tdx-chip-end")
     except Exception as e:
         failed.append("尾盘抢筹：" + str(e))
-    concepts, flow_note, flow_ok = [], None, False
+    concepts, flow_note, flow_ok, flow_meta = [], None, False, {
+        "status": MISSING, "fetched": 0, "total": None, "ratio": "0/?", "complete": False, "failed_pages": [],
+    }
     try:
-        concepts, flow_note = fetch_concepts()
-        flow_ok = True
+        concepts, flow_note, flow_meta = fetch_concepts()
+        flow_ok = bool(concepts)
         sources.append("eastmoney-concept-flow")
         if flow_note:
             failed.append(flow_note)
+        elif flow_meta.get("status") != "ok":
+            failed.append("概念资金流向未取全 %s" % flow_meta.get("ratio"))
     except Exception as e:
         failed.append("概念资金流向：" + str(e))
+        flow_meta = {
+            "status": MISSING, "fetched": 0, "total": None, "ratio": "0/?",
+            "complete": False, "failed_pages": [], "error": str(e),
+        }
     keywords = {t.get("id"): t.get("keywords") or [] for t in (cfg.get("themes") or [])}
     lhb_map = {row["code"]: row for row in lhb_rows}
     annotate(pool, stocks, reason_map, lhb_map,
              {row["code"]: row for row in chip_open},
              {row["code"]: row for row in chip_end},
              reason_ok, lhb_ok, open_ok, end_ok)
-    concept_block = attach_concept(themes, concepts, keywords, flow_ok, "" if flow_ok else (failed[-1] if failed else MISSING))
+    concept_block = attach_concept(
+        themes, concepts, keywords, flow_ok,
+        "" if flow_meta.get("status") == "ok" else (flow_note or (failed[-1] if failed else MISSING)),
+        flow_meta)
     if [row.get("code") for row in pool] != before:
         raise RuntimeError("数据增强改变了股票池")
     return {
@@ -496,6 +648,8 @@ def self_test():
         {"f12": "BK2", "f14": "-", "f3": 1, "f62": 1},
     ])
     assert len(concepts) == 1 and concepts[0]["top_code"] == "002931"
+    dict_rows = parse_concept_diff({"0": {"f12": "BK1", "f14": "机器人概念", "f3": 3.2, "f62": 1.2e8, "f184": 4.5, "f204": "锋龙", "f205": "2931"}})
+    assert len(dict_rows) == 1 and dict_rows[0]["code"] == "BK1"
     hit = match_concept("机器人", ["具身", "机器人"], concepts)
     assert hit["code"] == "BK1"
     assert match_concept("光伏", ["光伏"], concepts) is None
@@ -508,12 +662,56 @@ def self_test():
     assert pool[0]["lhb_text"] == MISSING and pool[0]["chip_open_text"] == "未上榜"
     assert pool[1]["chip_end_text"] == MISSING and pool[1]["limitup_reason"] == "数据缺失"
     themes = [{"id": "robot", "name": "机器人", "qualified": False}]
-    block = attach_concept(themes, concepts, {"robot": ["机器人"]}, True, "")
+    block = attach_concept(themes, concepts, {"robot": ["机器人"]}, True, "",
+                           {"status": "ok", "fetched": 1, "total": 1, "ratio": "1/1", "complete": True})
     assert themes[0]["qualified"] is False and themes[0]["concept_flow"]["status"] == "ok"
-    assert block["top"][0]["name"] == "机器人概念"
+    assert block["top"][0]["name"] == "机器人概念" and block["status"] == "ok"
     themes[0]["qualified"] = False
     attach_concept(themes, [], {"robot": []}, False, "down")
     assert themes[0]["concept_flow"]["status"] == MISSING and themes[0]["qualified"] is False
+    partial = [{"id": "robot", "name": "机器人", "qualified": False}]
+    partial_block = attach_concept(
+        partial, concepts, {"robot": ["机器人"]}, True, "概念资金流向未取全 400/576",
+        {"status": "不完整", "fetched": 400, "total": 576, "ratio": "400/576", "complete": False})
+    assert partial_block["status"] == "不完整" and partial_block["ratio"] == "400/576"
+    assert partial[0]["concept_flow"]["status"] != "ok"
+    assert concept_flow_status(400, 576) == "不完整"
+    assert concept_flow_status(576, 576) == "ok"
+    assert concept_flow_status(0, 576) == MISSING
+
+    pages = {
+        1: {"data": {"total": 3, "diff": [
+            {"f12": "BK1", "f14": "甲", "f3": 1, "f62": 3, "f184": 1, "f204": "a", "f205": "1"},
+            {"f12": "BK2", "f14": "乙", "f3": 1, "f62": 2, "f184": 1, "f204": "b", "f205": "2"},
+        ]}},
+        2: {"data": {"total": 3, "diff": [
+            {"f12": "BK2", "f14": "乙", "f3": 1, "f62": 2, "f184": 1, "f204": "b", "f205": "2"},
+            {"f12": "BK3", "f14": "丙", "f3": 1, "f62": 1, "f184": 1, "f204": "c", "f205": "3"},
+        ]}},
+    }
+    calls = {"n": 0}
+
+    def loader(page, pz=100):
+        calls["n"] += 1
+        if page == 2 and calls["n"] < 4:
+            raise RuntimeError("page2 down")
+        return pages[page]
+
+    rows, note, meta = fetch_concepts(page_loader=loader, pause=0, pz=2)
+    assert meta["complete"] is True and meta["status"] == "ok" and len(rows) == 3
+    assert note is None
+
+    def short_loader(page, pz=100):
+        if page == 1:
+            return {"data": {"total": 576, "diff": [
+                {"f12": "BK%d" % i, "f14": "概念%d" % i, "f3": 1, "f62": i, "f184": 1, "f204": "", "f205": ""}
+                for i in range(100)
+            ]}}
+        raise RuntimeError("later pages down")
+
+    rows, note, meta = fetch_concepts(page_loader=short_loader, pause=0)
+    assert meta["status"] != "ok" and meta["ratio"].startswith("100/")
+    assert note and "未取全" in note
     print("enrich self-test ok")
 
 
