@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 单元测试
+        run: python scripts/test_health_fixes.py && python scripts/build.py --self-test
       - name: 抓数并计算
         run: python scripts/build.py
       - name: 提交 data

@@ -5,7 +5,7 @@
  "stale_reason": "",
  "expected_date": "2026-12-31",
  "prev_date": "2026-12-30",
- "next_date": "2027-01-01",
+ "next_date": "2027-01-04",
  "sources": [
   "eastmoney-zt",
   "ths-limit-up",
@@ -24,61 +24,8 @@
  ],
  "ths_total": 76,
  "zt_count": 77,
- "untagged": 52,
- "untagged_names": [
-  "中新赛克 002912",
-  "京北方 002987",
-  "海量数据 603138",
-  "中铝国际 601068",
-  "法尔胜 000890",
-  "英方软件 688435",
-  "电科数字 600850",
-  "信雅达 600571",
-  "粤宏远Ａ 000573",
-  "证通电子 002197",
-  "邦彦技术 688132",
-  "吉大正元 003029",
-  "南天信息 000948",
-  "深中华A 000017",
-  "华菱线缆 001208",
-  "星环科技-U 688031",
-  "紫光股份 000938",
-  "航天发展 000547",
-  "禾望电气 603063",
-  "宁波中百 600857",
-  "楚天龙 003040",
-  "三六零 601360",
-  "天融信 002212",
-  "奥普光电 002338",
-  "安邦护卫 603373",
-  "用友网络 600588",
-  "科远智慧 002380",
-  "奥飞娱乐 002292",
-  "同有科技 300302",
-  "奇安信-U 688561",
-  "延华智能 002178",
-  "盛龙股份 001257",
-  "金诚信 603979",
-  "格尔软件 603232",
-  "高争民爆 002827",
-  "西部矿业 601168",
-  "勘设股份 603458",
-  "洛阳钼业 603993",
-  "藏格矿业 000408",
-  "恒为科技 603496",
-  "北方铜业 000737",
-  "川大智胜 002253",
-  "皮阿诺 002853",
-  "盛邦安全 688651",
-  "博睿数据 688229",
-  "常友科技 301557",
-  "山石网科 688030",
-  "泛微网络 603039",
-  "众诚科技 920207",
-  "网宿科技 300017",
-  "威派格 603956",
-  "国网信通 600131"
- ],
+ "untagged": 0,
+ "untagged_names": [],
  "sentiment": {
   "status": "退潮",
   "why": "高度标断板",
@@ -281,7 +228,7 @@
     }
    ],
    "concept_flow": {
-    "status": "ok",
+    "status": "不完整",
     "text": "+71.64亿（+2.77%）机器人概念",
     "concept": "机器人概念",
     "concept_code": "BK1090",
@@ -289,8 +236,15 @@
     "main_pct": 2.77,
     "pct": 2.62,
     "top_name": "立讯精密",
-    "top_code": "002475"
-   }
+    "top_code": "002475",
+    "ratio": "400/576",
+    "board_status": "不完整"
+   },
+   "missing_fields": [
+    "题材天数",
+    "板块成交额",
+    "中军趋势"
+   ]
   },
   {
    "id": "compute",
@@ -397,7 +351,7 @@
     }
    ],
    "concept_flow": {
-    "status": "ok",
+    "status": "不完整",
     "text": "+50.16亿（+3.60%）算力概念",
     "concept": "算力概念",
     "concept_code": "BK1134",
@@ -405,8 +359,15 @@
     "main_pct": 3.6,
     "pct": 3.26,
     "top_name": "紫光股份",
-    "top_code": "000938"
-   }
+    "top_code": "000938",
+    "ratio": "400/576",
+    "board_status": "不完整"
+   },
+   "missing_fields": [
+    "题材天数",
+    "板块成交额",
+    "中军趋势"
+   ]
   },
   {
    "id": "film",
@@ -474,7 +435,7 @@
     }
    ],
    "concept_flow": {
-    "status": "ok",
+    "status": "不完整",
     "text": "+9.62亿（+5.90%）短剧互动游戏",
     "concept": "短剧互动游戏",
     "concept_code": "BK1151",
@@ -482,8 +443,15 @@
     "main_pct": 5.9,
     "pct": 2.72,
     "top_name": "芒果超媒",
-    "top_code": "300413"
-   }
+    "top_code": "300413",
+    "ratio": "400/576",
+    "board_status": "不完整"
+   },
+   "missing_fields": [
+    "题材天数",
+    "板块成交额",
+    "中军趋势"
+   ]
   }
  ],
  "pool": [
@@ -510,7 +478,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "301231",
@@ -537,7 +513,15 @@
    "strategy_tags": [
     "放量上涨"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "605398",
@@ -562,7 +546,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "000700",
@@ -591,7 +583,15 @@
     "突破平台",
     "均线多头"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "001326",
@@ -616,7 +616,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "002048",
@@ -644,7 +652,15 @@
    "strategy_tags": [
     "突破平台"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "002164",
@@ -671,7 +687,15 @@
    "strategy_tags": [
     "均线多头"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "002869",
@@ -696,7 +720,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "003033",
@@ -721,7 +753,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603040",
@@ -746,7 +786,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603626",
@@ -772,7 +820,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603859",
@@ -797,7 +853,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "605133",
@@ -824,7 +888,15 @@
    "strategy_tags": [
     "突破平台"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "605566",
@@ -849,7 +921,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "688080",
@@ -874,7 +954,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "000158",
@@ -903,7 +991,15 @@
     "突破平台",
     "均线多头"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "300768",
@@ -928,7 +1024,15 @@
    "chip_open_text": "幅度+3.72% 占比31.4%",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603052",
@@ -953,7 +1057,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603803",
@@ -980,7 +1092,15 @@
    "strategy_tags": [
     "放量上涨"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "603912",
@@ -1005,7 +1125,15 @@
    "chip_open_text": "未上榜",
    "chip_end_text": "未上榜",
    "strategy_tags": [],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   },
   {
    "code": "688158",
@@ -1033,13 +1161,21 @@
     "放量上涨",
     "突破平台"
    ],
-   "strategy_status": "ok"
+   "strategy_status": "ok",
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
   }
  ],
  "kings": [],
  "official": {
   "rebalance_date": "2026-12-31",
-  "next_rebalance": "2027-01-01",
+  "next_rebalance": "2027-01-04",
   "freq": "daily",
   "codes": [],
   "prev_codes": [],
@@ -1188,7 +1324,7 @@
   "float_mid_max_yi": 300,
   "amount_avg_yi": 2
  },
- "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。题材第几天、中军趋势、20日成交额、公告排雷未核的，仍是缺数据。",
+ "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。题材第几天、中军趋势、20日成交额、公告排雷未核的，仍是缺数据。 兜底标注只用于展示，不写入正式题材梯队。",
  "limitup_reason": {
   "status": "ok",
   "date": "2026-12-31",
@@ -2907,8 +3043,8 @@
   "error": ""
  },
  "concept_flow": {
-  "status": "ok",
-  "error": "",
+  "status": "不完整",
+  "error": "概念资金流向未取全 400/576",
   "matched": [
    {
     "id": "robot",
@@ -3019,7 +3155,11 @@
    }
   ],
   "count": 400,
-  "date": "2026-12-31"
+  "date": "2026-12-31",
+  "fetched": 400,
+  "total": 576,
+  "ratio": "400/576",
+  "complete": false
  },
  "strategy_rules": [
   {
@@ -3046,5 +3186,1775 @@
    "name": "均线多头",
    "text": "最近30根K线的30日均线在第1、11、21、30根上严格抬高，且最新一根比窗口起点高出20%以上"
   }
- ]
+ ],
+ "data_gaps": {
+  "theme_day": {
+   "status": "缺数据",
+   "text": "还没有逐日题材档案，不能推定第几天"
+  },
+  "mid_army": {
+   "status": "缺数据",
+   "text": "中军趋势本轮未核市值与均线"
+  },
+  "amount_20d": {
+   "status": "缺数据",
+   "text": "近20日日均成交额未核"
+  },
+  "announcement": {
+   "status": "缺数据",
+   "text": "公告排雷未核"
+  }
+ },
+ "limit_up": [
+  {
+   "code": "002912",
+   "name": "中新赛克",
+   "reason": "网络安全+AI安全+AI-WorkForce+深圳国资",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "计算机设",
+   "lbc": 3,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002987",
+   "name": "京北方",
+   "reason": "银企直联安全+银行系统改造+AI安全测试",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603138",
+   "name": "海量数据",
+   "reason": "数据安全+数据库+定增募投",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "601068",
+   "name": "中铝国际",
+   "reason": "央企稳市+股东增持计划+拟收购九冶股权",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "央企稳市",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "专业工程",
+   "lbc": 2,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000890",
+   "name": "法尔胜",
+   "reason": "捐赠到账+净资产为负+或被实施退市风险警示",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "净资产为负",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "环保设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688435",
+   "name": "英方软件",
+   "reason": "数据安全+防勒索+华为供应商",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600850",
+   "name": "电科数字",
+   "reason": "智能体安全+开源软件安全+数字新基建",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 2,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600571",
+   "name": "信雅达",
+   "reason": "后量子密码机验证+智能体安全+金融AI",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000573",
+   "name": "粤宏远Ａ",
+   "reason": "减速器+精密传动+收购金旺达+地天板",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "机器人",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "房地产开",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002197",
+   "name": "证通电子",
+   "reason": "金融支付安全+加密键盘+开源鸿蒙",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688132",
+   "name": "邦彦技术",
+   "reason": "数据安全+AI安全计算+云电脑",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "军工电子",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "reason": "抗量子密码研发+暂未形成相关收入+商用密码",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 3,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000948",
+   "name": "南天信息",
+   "reason": "金融AI风控+智能体安全+智能办公",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000017",
+   "name": "深中华A",
+   "reason": "深圳本地股+黄金珠宝+珠宝加工",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "深圳本地股",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "饰品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "001208",
+   "name": "华菱线缆",
+   "reason": "项目中标+可转债收购获批+特种线缆",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "特种线缆",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "电网设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603052",
+   "name": "可川科技",
+   "reason": "光模块现货涨价+硅光芯片+送样验证",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "消费电子",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002343",
+   "name": "慈文传媒",
+   "reason": "AI影视+央视片单+委托理财",
+   "reason_status": "ok",
+   "theme_id": "film",
+   "theme": "影视传媒",
+   "display_theme": "影视传媒",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "影视院线",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "605133",
+   "name": "嵘泰股份",
+   "reason": "前期回调+机器人结构件+行星滚柱丝杠",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688031",
+   "name": "星环科技-U",
+   "reason": "支付安全+GPU认知数据库+信创数据库",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000938",
+   "name": "紫光股份",
+   "reason": "超节点+智算中心+Wi-Fi 7",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "算力",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "301231",
+   "name": "荣信文化",
+   "reason": "AI漫剧+余禾文化+AI动画",
+   "reason_status": "ok",
+   "theme_id": "film",
+   "theme": "影视传媒",
+   "display_theme": "影视传媒",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "出版",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000547",
+   "name": "航天发展",
+   "reason": "数据安全+容灾备份+通信与指控",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "军工电子",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603063",
+   "name": "禾望电气",
+   "reason": "中压UPS+数据中心电源+海外测试",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "算力",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "风电设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600857",
+   "name": "宁波中百",
+   "reason": "债权转让+非经常性收益+百货零售",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "非经常性收益",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "一般零售",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "003040",
+   "name": "楚天龙",
+   "reason": "数据安全+数字人民币+量子加密",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "通信设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "reason": "华为昇腾+算力合作+新能源电力",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688262",
+   "name": "国芯科技",
+   "reason": "抗量子密码+金融POS芯片+RAID卡",
+   "reason_status": "ok",
+   "theme_id": "semi",
+   "theme": "半导体",
+   "display_theme": "半导体",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "半导体",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "601360",
+   "name": "三六零",
+   "reason": "金蝶战略合作+金融安全+AI安全",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002212",
+   "name": "天融信",
+   "reason": "抗量子密评+银企直联防护+AI安全",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603626",
+   "name": "科森科技",
+   "reason": "机器人结构件+承接订单+小批量试产",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "消费电子",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002048",
+   "name": "宁波华翔",
+   "reason": "人形机器人+智元机器人+PEEK材料",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "001311",
+   "name": "多利科技",
+   "reason": "谐波减速器+一体化压铸+汽车零部件",
+   "reason_status": "ok",
+   "theme_id": "auto",
+   "theme": "汽车",
+   "display_theme": "汽车",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002338",
+   "name": "奥普光电",
+   "reason": "高端装备智能制造+光栅传感器+长春光机所",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "高端装备智能制造",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "军工电子",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603373",
+   "name": "安邦护卫",
+   "reason": "金融安全服务+低空安全+国企改革",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "专业服务",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600588",
+   "name": "用友网络",
+   "reason": "财务系统安全+ERP+企业AI",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "AI应用",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603912",
+   "name": "佳力图",
+   "reason": "液冷+数据中心+精密空调",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "通用设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002380",
+   "name": "科远智慧",
+   "reason": "燃机TCS+自主可控PLC+工业AI",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "AI应用",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002292",
+   "name": "奥飞娱乐",
+   "reason": "喜羊羊大电影+羊年IP+潮玩",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "影视传媒",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "文娱用品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "300302",
+   "name": "同有科技",
+   "reason": "AI存储+企业级SSD+定增注册获批",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "AI应用",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "计算机设",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688561",
+   "name": "奇安信-U",
+   "reason": "AI攻击风险雷达+AI安全+网络安全",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002178",
+   "name": "延华智能",
+   "reason": "智慧医疗+合同能源托管+智慧城市",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "智慧医疗",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603803",
+   "name": "瑞斯康达",
+   "reason": "数据安全+光网络+算力网络",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "通信设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "001257",
+   "name": "盛龙股份",
+   "reason": "钼精矿+小庙岭选厂扩产+伴生铜回收",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "小金属",
+   "lbc": 2,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603979",
+   "name": "金诚信",
+   "reason": "铜矿资源+矿山服务+铜价上涨",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "工业金属",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603232",
+   "name": "格尔软件",
+   "reason": "抗量子密码+AI安全+网络安全",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002827",
+   "name": "高争民爆",
+   "reason": "资产重组+铜矿+民爆概念+西藏国资",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "化学制品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002869",
+   "name": "金溢科技",
+   "reason": "车路协同+交通具身智能+智慧交通",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "计算机设",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "601168",
+   "name": "西部矿业",
+   "reason": "铜价上涨+茶亭采矿权+玉龙三期",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "工业金属",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603458",
+   "name": "勘设股份",
+   "reason": "无人驾驶+北斗技术+工程咨询",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "汽车",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "工程咨询",
+   "lbc": 2,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603993",
+   "name": "洛阳钼业",
+   "reason": "铜价上涨+铜钴矿扩产+回购进展",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "工业金属",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000408",
+   "name": "藏格矿业",
+   "reason": "铜价上涨+巨龙铜业+盐湖提锂",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "农化制品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688080",
+   "name": "映翰通",
+   "reason": "边缘AI+具身智能机器人+工业物联网",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "通信设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603496",
+   "name": "恒为科技",
+   "reason": "网络安全+超节点+AI应用",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "算力",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "计算机设",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000737",
+   "name": "北方铜业",
+   "reason": "精炼铜关税+沪铜触及涨停+铜精矿采购",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "有色金属",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "工业金属",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002253",
+   "name": "川大智胜",
+   "reason": "参股信息安全企业+航空空管+整改报告",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002853",
+   "name": "皮阿诺",
+   "reason": "定增过会+定制家居+控股权巩固",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "定制家居",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "家居用品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688651",
+   "name": "盛邦安全",
+   "reason": "网络安全+卫星互联网安全+抗量子密码",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603859",
+   "name": "能科科技",
+   "reason": "具身智能+AI收入增长",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "605398",
+   "name": "新炬网络",
+   "reason": "AI运维+行业标准参编+短剧营销",
+   "reason_status": "ok",
+   "theme_id": "film",
+   "theme": "影视传媒",
+   "display_theme": "影视传媒",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "002164",
+   "name": "宁波东力",
+   "reason": "精密减速器+尼得科合作+机器人",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "通用设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "003033",
+   "name": "征和工业",
+   "reason": "链式灵巧手+收购酷尔芯+液冷散热",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "摩托车及",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688229",
+   "name": "博睿数据",
+   "reason": "大模型可观测+昇腾生态",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "算力",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "301557",
+   "name": "常友科技",
+   "reason": "无人机壳体+复合材料+风电",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "无人机壳体",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "风电设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688030",
+   "name": "山石网科",
+   "reason": "网络安全+ASIC安全产品+海外业务放量",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "688158",
+   "name": "优刻得-W",
+   "reason": "海光天曦上线+AI智算+国产算力",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "000700",
+   "name": "模塑科技",
+   "reason": "人形机器人+机器人外覆盖件+汽车外饰件",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "300768",
+   "name": "迪普科技",
+   "reason": "网络安全+AI安全+算力交换机",
+   "reason_status": "ok",
+   "theme_id": "compute",
+   "theme": "算力",
+   "display_theme": "算力",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603039",
+   "name": "泛微网络",
+   "reason": "AI应用+协同办公+财税数字化+Agentic架构",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "AI应用",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "001326",
+   "name": "联域股份",
+   "reason": "机器人零部件+首次回购+薄膜铌酸锂",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "照明设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "920207",
+   "name": "众诚科技",
+   "reason": "",
+   "reason_status": "缺数据",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "软件开发",
+   "tag_source": "industry",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "软件开发",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "300017",
+   "name": "网宿科技",
+   "reason": "网络安全+边缘AI+MAGI-2开源",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "网络安全",
+   "tag_source": "fallback",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603956",
+   "name": "威派格",
+   "reason": "拟收购臻璟新材+PCB钻针+智慧水务",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "半导体",
+   "tag_source": "alias",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "专用设备",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "603040",
+   "name": "新坐标",
+   "reason": "机器人丝杠+冷精密成形+滚柱丝杠",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "605566",
+   "name": "福莱蒽特",
+   "reason": "柔性触觉传感器+机器人灵巧手+分散染料",
+   "reason_status": "ok",
+   "theme_id": "robot",
+   "theme": "机器人",
+   "display_theme": "机器人",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "化学制品",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600131",
+   "name": "国网信通",
+   "reason": "算电协同+能源数字化+央企市值管理",
+   "reason_status": "ok",
+   "theme_id": null,
+   "theme": null,
+   "display_theme": "算电协同",
+   "tag_source": "reason",
+   "tag_missing": false,
+   "fallback": true,
+   "hybk": "IT服务Ⅱ",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "605255",
+   "name": "天普股份",
+   "reason": "超跌修复+控股股东借款调整为无息+汽车胶管",
+   "reason_status": "ok",
+   "theme_id": "auto",
+   "theme": "汽车",
+   "display_theme": "汽车",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "汽车零部",
+   "lbc": 3,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  },
+  {
+   "code": "600135",
+   "name": "乐凯胶片",
+   "reason": "影像材料+TAC膜+锂电隔膜+国企改革",
+   "reason_status": "ok",
+   "theme_id": "battery",
+   "theme": "锂电材料",
+   "display_theme": "锂电材料",
+   "tag_source": "dictionary",
+   "tag_missing": false,
+   "fallback": false,
+   "hybk": "塑料",
+   "lbc": 1,
+   "missing_fields": [
+    "20日均成交额",
+    "公告排雷"
+   ],
+   "amount_20d": null,
+   "amount_20d_status": "缺数据",
+   "announcement_screen": null,
+   "announcement_status": "缺数据"
+  }
+ ],
+ "official_untagged": 52,
+ "official_untagged_names": [
+  "中新赛克 002912",
+  "京北方 002987",
+  "海量数据 603138",
+  "中铝国际 601068",
+  "法尔胜 000890",
+  "英方软件 688435",
+  "电科数字 600850",
+  "信雅达 600571",
+  "粤宏远Ａ 000573",
+  "证通电子 002197",
+  "邦彦技术 688132",
+  "吉大正元 003029",
+  "南天信息 000948",
+  "深中华A 000017",
+  "华菱线缆 001208",
+  "星环科技-U 688031",
+  "紫光股份 000938",
+  "航天发展 000547",
+  "禾望电气 603063",
+  "宁波中百 600857",
+  "楚天龙 003040",
+  "三六零 601360",
+  "天融信 002212",
+  "奥普光电 002338",
+  "安邦护卫 603373",
+  "用友网络 600588",
+  "科远智慧 002380",
+  "奥飞娱乐 002292",
+  "同有科技 300302",
+  "奇安信-U 688561",
+  "延华智能 002178",
+  "盛龙股份 001257",
+  "金诚信 603979",
+  "格尔软件 603232",
+  "高争民爆 002827",
+  "西部矿业 601168",
+  "勘设股份 603458",
+  "洛阳钼业 603993",
+  "藏格矿业 000408",
+  "恒为科技 603496",
+  "北方铜业 000737",
+  "川大智胜 002253",
+  "皮阿诺 002853",
+  "盛邦安全 688651",
+  "博睿数据 688229",
+  "常友科技 301557",
+  "山石网科 688030",
+  "泛微网络 603039",
+  "众诚科技 920207",
+  "网宿科技 300017",
+  "威派格 603956",
+  "国网信通 600131"
+ ],
+ "fallback_tagged": 52
 }

@@ -78,6 +78,7 @@ details.navday{margin-top:12px}details.navday summary{cursor:pointer;color:var(-
 <div class="wrap"><table class="min" id="themes"><thead><tr></tr></thead><tbody></tbody></table></div>
 <div id="screener"></div>
 <div class="wrap"><table class="min" id="pool"><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="card" id="tags"></div>
 <div id="extra"></div>
 <div class="card" id="kings"></div>
 <div class="card" id="histcard"><h2>调仓记录</h2><div class="mute" id="histnote"></div><div class="wrap"><table class="min" id="hist"><thead><tr></tr></thead><tbody></tbody></table></div></div>
@@ -99,9 +100,17 @@ function flowCell(t){
   const f=t.concept_flow;
   if(!f) return "—";
   if(f.status==="数据缺失") return '<span class="no">数据缺失</span>';
+  if(f.status==="不完整"){
+    const n=Number(f.main_net),cls=n>0?"p":n<0?"n":"";
+    const text=String(f.text||"").replace(/\s*·\s*未取全\s*\S+/,"");
+    return `<span class="${cls}">${esc(text)}</span> <span class="st-wait">不完整 ${esc(f.ratio||"")}</span>`;
+  }
   if(f.status!=="ok") return `<span class="no">${esc(f.text||f.status||"未匹配")}</span>`;
   const n=Number(f.main_net),cls=n>0?"p":n<0?"n":"";
   return `<span class="${cls}">${esc(f.text||"")}</span>`;
+}
+function missText(v, fallback){
+  return (v==null||v==="")?(fallback||"缺数据"):v;
 }
 let POOL=[],TAG="全部",RULES=[];
 function tagText(r){
@@ -118,12 +127,12 @@ function drawPool(){
   const rows=TAG==="全部"?POOL:POOL.filter(r=>(r.strategy_tags||[]).includes(TAG));
   document.querySelector("#pool tbody").innerHTML=rows.map(r=>`<tr>
 <td class="l">${esc(r.code)}</td><td class="l">${esc(r.name)}</td><td class="l">${esc(r.theme)}</td><td class="l">${esc(r.role)}</td>
-<td>${r.lbc}</td><td>${r.float_yi==null?"缺数据":r.float_yi}</td><td class="l">${esc(r.status)}</td>
+<td>${r.lbc==null?"缺数据":r.lbc}</td><td>${r.float_yi==null?"缺数据":r.float_yi}</td><td class="l">${esc(r.status)}</td>
 <td class="wrap">${esc(r.limitup_reason||"—")}</td>
 <td class="wrap">${tagText(r)}</td>
 <td class="wrap">${esc(r.lhb_text||"—")}</td>
 <td class="wrap">早 ${esc(r.chip_open_text||"—")}<br>尾 ${esc(r.chip_end_text||"—")}</td>
-<td class="wrap">${esc((r.blocks||[]).join("；")||"—")}</td></tr>`).join("")||`<tr><td class="l" colspan="12">${TAG==="全部"?"股票池为空":"没有股票命中该标签"}</td></tr>`;
+<td class="wrap">${esc((r.blocks||[]).join("；")||"—")}${r.missing_fields&&r.missing_fields.length?`<br><span class="no">缺数据：${esc(r.missing_fields.join("、"))}</span>`:""}</td></tr>`).join("")||`<tr><td class="l" colspan="12">${TAG==="全部"?"股票池为空":"没有股票命中该标签"}</td></tr>`;
 }
 function miniTable(headers, rows){
   if(!rows.length) return `<p class="mute">当日无记录</p>`;
@@ -137,14 +146,15 @@ function renderExtra(d){
   const lhbRows=(lhb.rows||[]).slice(0,20).map(r=>`<tr><td class="l">${esc(r.code)}</td><td class="l">${esc(r.name)}</td><td class="${(r.net||0)>0?"p":"n"}">${yi(r.net)}</td><td class="wrap">${esc(r.reason||"")}</td></tr>`);
   const chipRows=(rows)=>rows.slice(0,12).map(r=>`<tr><td class="l">${esc(r.code)}</td><td class="l">${esc(r.name)}</td><td>${r.bid_rate==null?"—":(r.bid_rate>0?"+":"")+Number(r.bid_rate).toFixed(2)+"%" }</td><td>${r.bid_ratio==null?"—":Number(r.bid_ratio).toFixed(1)+"%"}</td><td>${yi(r.bid_trust)}</td></tr>`);
   const top=(flow.top||[]).map(r=>`<tr><td class="l">${esc(r.name)}</td><td class="${(r.pct||0)>=0?"p":"n"}">${r.pct==null?"—":(r.pct>0?"+":"")+Number(r.pct).toFixed(2)+"%"}</td><td class="${(r.main_net||0)>=0?"p":"n"}">${yi(r.main_net)}</td><td class="l">${esc(r.top_name||"")}</td></tr>`);
-  const block=(title,status,body)=>`<div class="card"><h2>${title}${status==="数据缺失"?' <span class="tag">数据缺失</span>':""}</h2>${status==="数据缺失"?"<p>数据缺失。构建没有中断，股票池没有因此删行。</p>":body}</div>`;
+  const block=(title,status,body,extra)=>`<div class="card"><h2>${title}${status==="数据缺失"?' <span class="tag">数据缺失</span>':status==="不完整"?` <span class="tag">不完整 ${esc(extra||"")}</span>`:""}</h2>${status==="数据缺失"?"<p>数据缺失。构建没有中断，股票池没有因此删行。</p>":status==="不完整"?`<p class="st-wait">概念资金未取全 ${esc(extra||"")}，下列数字只覆盖已抓到的板块，状态不是 ok。</p>`+body:body}</div>`;
   document.getElementById("extra").innerHTML=
     block("龙虎榜",lhb.status,`<p class="mute">${esc(lhb.date||d.data_date||"")} · ${lhb.count??0} 只。同一只多条原因已合并，净买额取绝对值较大的一条。表内最多 20 条。</p>`+miniTable(["代码","名称","净买额","上榜原因"],lhbRows))+
     `<div class="grid2">`+
     block("早盘抢筹",open.status,`<p class="mute">通达信竞价公开接口，按抢筹委托金额前 100 名。未上榜不等于数据缺失。</p>`+miniTable(["代码","名称","抢筹幅度","抢筹占比","委托金额"],chipRows(open.rows||[])))+
     block("尾盘抢筹",end.status,`<p class="mute">${esc(end.date||d.data_date||"")} · ${end.count??0} 名。</p>`+miniTable(["代码","名称","抢筹幅度","抢筹占比","委托金额"],chipRows(end.rows||[])))+
     `</div>`+
-    block("概念资金流向",flow.status,`<p class="mute">东财概念板块今日主力净流入，按净额排序的前 8 名。词典题材的匹配结果在上面的题材表，不参与「正式可做」。</p>`+miniTable(["概念","涨跌幅","主力净流入","净流入最大股"],top));
+    block("概念资金流向",flow.status,`<p class="mute">东财概念板块今日主力净流入，已抓取 ${esc(flow.ratio||((flow.count??0)+"/"+(flow.total??"?")))}。按净额排序的前 8 名。词典题材的匹配结果在上面的题材表，不参与「正式可做」。</p>`+miniTable(["概念","涨跌幅","主力净流入","净流入最大股"],top), flow.ratio||"");
+
 }
 function navSvg(nav){
   const w=680,h=220,padL=48,padR=12,padT=16,padB=28;
@@ -418,13 +428,15 @@ document.querySelector("#themes thead tr").innerHTML=`<th class="l">题材</th>`
 document.querySelector("#themes tbody").innerHTML=(d.themes.length?d.themes:[{name:"（无）",n:"—",height:"—",day:{state:"missing",text:"缺数据"},catalyst:{state:"missing",text:""},echelon:{state:"missing",text:""},capacity:{state:"missing",text:""},qualified:false}]).map(t=>`<tr>
 <td class="l">${esc(t.name)}${t.denied?'<span class="tag">字面</span>':""}</td>
 <td>${t.n}</td><td>${t.height??"缺数据"}</td>
-<td class="wrap">${tip(t.day)}</td><td class="wrap">${tip(t.catalyst)}</td><td class="wrap">${tip(t.echelon)}</td><td class="wrap">${tip(t.capacity)}</td>
+<td class="wrap">${tip(t.day)}</td><td class="wrap">${tip(t.catalyst)}</td><td class="wrap">${tip(t.echelon)}</td><td class="wrap">${tip(t.capacity)}${(t.missing_fields||[]).length?`<br><span class="no">缺数据：${esc((t.missing_fields||[]).join("、"))}</span>`:""}</td>
 <td class="wrap">${flowCell(t)}</td>
 <td>${t.qualified?'<span class="yes">可做</span>':'<span class="no">不可做</span>'}</td></tr>`).join("")||`<tr><td class="l" colspan="9">缺数据</td></tr>`;
 document.querySelector("#pool thead tr").innerHTML=["代码","名称","题材","角色","连板","流通市值(亿)","状态","涨停原因","策略标签","龙虎榜","抢筹","未核实 / 未过"].map((x,i)=>`<th class="${i<4||i>5?"l":""} ${i>=7?"wrap":""}">${x}</th>`).join("");
 POOL=d.pool||[];RULES=d.strategy_rules||[{name:"放量上涨"},{name:"停机坪"},{name:"回踩年线"},{name:"突破平台"},{name:"无大幅回撤"},{name:"均线多头"}];TAG="全部";
 drawPool();
 renderExtra(d);
+const ups=d.limit_up||[];
+document.getElementById("tags").innerHTML=`<h2>涨停标注</h2><p class="mute">正式词典命中 ${ups.filter(x=>x.tag_source==="dictionary").length} 只，兜底标注 ${d.fallback_tagged??ups.filter(x=>x.fallback).length} 只，仍未标注 ${d.untagged??0} 只。兜底不进入正式题材梯队，也不改变四王门槛。</p>`+(ups.length?`<div class="wrap"><table class="min"><thead><tr><th class="l">代码</th><th class="l">名称</th><th class="l">展示题材</th><th class="l">来源</th><th class="l wrap">涨停原因</th><th class="l wrap">缺数据</th></tr></thead><tbody>${ups.map(r=>`<tr><td class="l">${esc(r.code)}</td><td class="l">${esc(r.name)}</td><td class="l">${esc(r.display_theme||"未标注")}</td><td class="l">${esc(r.tag_source||"missing")}</td><td class="wrap">${esc(r.reason||"缺数据")}</td><td class="wrap">${esc((r.missing_fields||[]).join("、")||"—")}</td></tr>`).join("")}</tbody></table></div>`:`<p class="mute">本快照还没有逐只标注表，未标注名单见下方口径。</p>`);
 const ks=d.kings||[];
 document.getElementById("kings").innerHTML=`<h2>四王</h2>`+(ks.length?`<div class="wrap"><table><thead><tr><th class="l">代码</th><th class="l">名称</th><th class="l">题材</th><th class="l">角色</th><th class="l">观察买点</th><th class="l">止损位</th><th>建议仓位</th></tr></thead><tbody>${ks.map(k=>`<tr><td class="l">${k.code}</td><td class="l">${k.name}</td><td class="l">${k.theme}</td><td class="l">${k.role}</td><td class="wrap">${k.buy||"缺数据"}</td><td class="wrap">${k.stop||"缺数据"}</td><td>${k.weight}%</td></tr>`).join("")}</tbody></table></div>`:`<p>本日四王留空，不凑数。名单变动：${(d.official.changes||[]).join("；")||"无"}。有正式四王之后，这里记调入调出。</p>`);
 document.getElementById("rule").innerHTML=`<h2 style="color:var(--fg)">口径（研究，不下单）</h2>
@@ -432,7 +444,8 @@ document.getElementById("rule").innerHTML=`<h2 style="color:var(--fg)">口径（
 <p><b>模拟盘</b>：信号在信号日收盘后计算，下一交易日开盘价成交（T+1 open）。涨停买不进，跌停卖不出，不能成交就顺延。初始虚拟资金 100 万，只按正式四王的名单和权重调仓。佣金万 3 双边，滑点 0.1%，卖出印花税 0.05%。没有平仓时，胜率、盈亏比、最大单笔亏损保持数据缺失，不编造。模拟盘现已遵循 A 股 T+1：买入当日股份不可卖，自动调仓也一样，下一上交所交易日才可卖，不等满 24 小时。卖出款当日可再买。页面分开显示现金、可用购买力和 T+1 锁定股数。单笔止损的研究口径仍是买入价下方 ${C.stop_pct}%，模拟盘本身不代为触发止损；锁定期间错过的卖出，到可卖日按当时开盘价和涨跌停再决定。</p>
 <p><b>策略标签</b>：放量上涨、停机坪、回踩年线、突破平台、无大幅回撤、均线多头，只作为候选池的辅助标签和可选初筛。正式四王的规则和阈值没有改。</p>
 <p><b>可做题材要四条一起过</b>：有催化（脚本定不了就标待人工确认，写入 config.json 的 manual_catalyst 才算通过）；梯队为当日涨停至少 ${C.echelon_min} 只且有 ${C.lbc_min} 板以上；容量为板块成交额放大且有中军；处在启动或加速的第 2 到 4 天。第 5 天以上和一日游不做。天数要靠逐日题材档案积累，本轮还没有这份档案，天数一律缺数据。调仓记录在 data/history.json，不是题材天数。</p>
-<p><b>归类</b>：用同花顺涨停原因，按「+」分段，跳过三季报、重组、国资这类标签，取第一个词典题材。带引号或写明字辈的，归入字面博弈，不算催化。词典在 config.json。原因对不上的涨停不进题材梯队（本页未归类 ${d.untagged} 只${(d.untagged_names||[]).length?"："+(d.untagged_names||[]).join("、"):""}）。</p>
+<p><b>归类</b>：正式梯队仍用同花顺涨停原因，按「+」分段，跳过三季报、重组、国资这类标签，取第一个词典题材。带引号或写明字辈的，归入字面博弈，不算催化。词典在 config.json。词典未命中时另做兜底标注（别名、观察分组、原因首段或行业），只展示，不进正式四王。正式词典未归类 ${d.official_untagged??d.untagged} 只；兜底后仍未标注 ${d.untagged} 只${(d.untagged_names||[]).length?"："+(d.untagged_names||[]).join("、"):""}。</p>
+<p><b>缺数据</b>：题材天数 ${esc((d.data_gaps&&d.data_gaps.theme_day&&d.data_gaps.theme_day.status)||"缺数据")}，中军趋势 ${esc((d.data_gaps&&d.data_gaps.mid_army&&d.data_gaps.mid_army.status)||"缺数据")}，20 日成交额 ${esc((d.data_gaps&&d.data_gaps.amount_20d&&d.data_gaps.amount_20d.status)||"缺数据")}，公告排雷 ${esc((d.data_gaps&&d.data_gaps.announcement&&d.data_gaps.announcement.status)||"缺数据")}。这些空值不会写成 0 或正常。</p>
 <p><b>个股</b>：龙头、补涨、中军这个顺序。回避一字板、尾盘偷袭（首次封板 ≥14:30，东财与同花顺取更晚的一个）、纯字面蹭名、ST 和退市风险、流通市值 &lt; ${C.float_min_yi} 亿。正式池还要流通市值 ${C.float_min_yi}–${C.float_max_yi} 亿（中军放到 ${C.float_mid_max_yi} 亿）、近 20 日日均成交额 &gt; ${C.amount_avg_yi} 亿、没有减持/立案/业绩暴雷、不在交易所重点监控。后几项本轮大多是缺数据，所以表里是「未正式入池」。</p>
 <p><b>买点</b>：只有盘后数据。正式入选后给次日观察买点（涨停价或关键支撑），高开超过 ${C.no_chase_gap}% 不追。本页四王为空，不编造买点和止损价。</p>
 <p><b>情绪</b>：涨停、跌停、高度、炸板率、昨日涨停今日收益五项目齐才给进攻 / 观望 / 退潮。退潮看三件事：高度标断板、跌停数比前一交易日增加、昨日涨停今日平均收益为负，有一件即退潮。缺任何一项则暂停入选。进攻阈值（涨停≥${C.kings?60:60}、炸板率≤25%、昨日涨停收益≥1%）写在脚本里，待确认。</p>

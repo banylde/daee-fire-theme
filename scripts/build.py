@@ -10,6 +10,7 @@ import common
 import enrich
 import strategy_tags
 import paper
+import calendar_cn
 
 UT = "7eea3edcaed734bea9cbfc24409ed989"
 EM = "https://push2ex.eastmoney.com/%s?ut=%s&dpt=wz.ztzt&Pageindex=%d&pagesize=%d&sort=%s&date=%s"
@@ -92,7 +93,7 @@ def ths_pool(date):
         raise RuntimeError("同花顺涨停池 status=%s" % j.get("status_code"))
     info = (j.get("data") or {}).get("info") or []
     page = (j.get("data") or {}).get("page") or {}
-    return page.get("total"), {x["code"]: x for x in info}
+    return page.get("total"), {norm_code(x["code"]): x for x in info if x.get("code")}
 
 def monitor(asof):
     raw = common.get("https://mobappconfig.securities.eastmoney.com/emcfg/stock_monitor.json",
@@ -105,6 +106,121 @@ def monitor(asof):
             active.append({"code": m.get("STKCODE"), "name": m.get("STKNAME"),
                            "start": a, "end": b, "market": m.get("MARKET")})
     return active
+
+def norm_code(code):
+    s = str(code or "").strip()
+    return s.zfill(6) if s.isdigit() else s
+
+
+def ths_lookup(ths, code):
+    if not ths:
+        return {}
+    key = norm_code(code)
+    return ths.get(key) or ths.get(str(code or "")) or {}
+
+
+# 兜底标注只用于展示，不写入正式 theme_id，因此不改变四王梯队和入选门槛。
+FALLBACK_GROUPS = [
+    {"id": "fb-cyber", "name": "网络安全",
+     "keywords": ["网络安全", "数据安全", "AI安全", "信息安全", "智能体安全", "金融安全",
+                  "支付安全", "抗量子", "后量子", "商用密码", "量子加密", "安全服务", "银企直联"]},
+    {"id": "fb-metal", "name": "有色金属",
+     "keywords": ["铜价", "铜矿", "精炼铜", "沪铜", "铜精矿", "铜钴", "钼精矿", "伴生铜", "钼业"]},
+    {"id": "fb-aiapp", "name": "AI应用",
+     "keywords": ["AI应用", "AI存储", "企业AI", "工业AI", "金融AI", "AI运维"]},
+]
+OFFICIAL_ALIASES = [
+    ("robot", "机器人", ["减速器", "谐波减速", "精密传动", "行星滚柱"]),
+    ("compute", "算力", ["超节点", "智算中心", "智算", "数据中心电源", "昇腾"]),
+    ("film", "影视传媒", ["大电影", "电影"]),
+    ("auto", "汽车", ["无人驾驶", "汽车零部件", "汽车胶管"]),
+    ("semi", "半导体", ["PCB钻针", "PCB"]),
+]
+EVENT_SKIP = ["定增", "捐赠", "超跌", "拟收购", "股权", "债权", "借款", "增持",
+              "中标", "回购", "重组", "获批", "过会", "合作", "进展", "订单"]
+
+
+def _reason_segments(reason):
+    return [s.strip() for s in re.split(r"[+＋]", reason or "") if s.strip()]
+
+
+def _skipped_segment(seg, cfg):
+    if is_zibei(seg):
+        return True
+    if any(g in seg for g in (cfg.get("generic_skip") or [])):
+        return True
+    return any(g in seg for g in EVENT_SKIP)
+
+
+def fallback_tag(reason, industry, cfg):
+    """正式词典未命中时的展示标注。返回 dict 或 None。不参与正式四王。"""
+    segs = _reason_segments(reason)
+    blob = "+".join(segs)
+    for tid, name, kws in OFFICIAL_ALIASES:
+        for kw in kws:
+            if kw and kw in blob:
+                return {"id": "alias:" + tid, "name": name, "source": "alias", "official": False}
+    for group in FALLBACK_GROUPS:
+        for kw in group["keywords"]:
+            if kw and kw in blob:
+                return {"id": group["id"], "name": group["name"], "source": "fallback", "official": False}
+    for seg in segs:
+        if _skipped_segment(seg, cfg):
+            continue
+        if len(seg) >= 2:
+            return {"id": "reason:" + seg, "name": seg, "source": "reason", "official": False}
+    hy = (industry or "").strip()
+    if hy:
+        return {"id": "hy:" + hy, "name": hy, "source": "industry", "official": False}
+    return None
+
+
+def apply_display_tag(stock, cfg):
+    """正式归类保持原样；未命中时写兜底展示字段。"""
+    if stock.get("theme_id"):
+        stock["display_theme"] = stock.get("theme")
+        stock["tag_source"] = "dictionary"
+        stock["tag_missing"] = False
+        stock["fallback"] = False
+        return stock
+    fb = fallback_tag(stock.get("reason") or "", stock.get("hybk") or "", cfg)
+    if fb:
+        stock["display_theme"] = fb["name"]
+        stock["tag_source"] = fb["source"]
+        stock["tag_missing"] = False
+        stock["fallback"] = True
+        stock["fallback_id"] = fb["id"]
+    else:
+        stock["display_theme"] = "未标注"
+        stock["tag_source"] = "missing"
+        stock["tag_missing"] = True
+        stock["fallback"] = False
+    return stock
+
+
+def stock_missing_fields(stock):
+    missing = []
+    if stock.get("float_yi") is None:
+        missing.append("流通市值")
+    if not stock.get("lbc_known", True):
+        missing.append("连板数")
+    missing.extend(["20日均成交额", "公告排雷"])
+    return missing
+
+
+def theme_missing_fields(theme):
+    missing = []
+    day = theme.get("day") or {}
+    cap = theme.get("capacity") or {}
+    if day.get("state") == "missing":
+        missing.append("题材天数")
+    if cap.get("state") == "missing":
+        text = cap.get("text") or ""
+        if "成交额" in text or "未绑定" in text or "未取到" in text:
+            missing.append("板块成交额")
+        missing.append("中军趋势")
+    return missing
+
 
 def is_zibei(seg):
     s = seg.strip()
@@ -198,15 +314,19 @@ def build_themes(stocks, cfg, asof):
         day = check("missing", "缺数据：还没有逐日题材档案，不能推定第几天")
         states = [cat["state"], ech["state"], cap["state"], day["state"]]
         qualified = states == ["pass", "pass", "pass", "pass"]
-        rows.append({
+        theme_row = {
             "id": g["id"], "name": g["name"], "n": n, "height": height, "has_lbc2": has2,
             "denied": g["denied"], "qualified": qualified,
             "catalyst": cat, "echelon": ech, "capacity": cap, "day": day,
-            "members": [{"code": x["code"], "name": x["name"], "lbc": x["lbc"],
+            "members": [{"code": x["code"], "name": x["name"],
+                         "lbc": x["lbc"] if x.get("lbc_known", True) else None,
+                         "lbc_known": x.get("lbc_known", True),
                          "reason": x["reason"], "limit_type": x["limit_type"],
                          "hs": x["hs"], "float_yi": x["float_yi"], "tail": x["tail"],
                          "fbt": x["fbt_text"], "hy": x["hybk"], "close": x["close"]} for x in mem],
-        })
+        }
+        theme_row["missing_fields"] = theme_missing_fields(theme_row)
+        rows.append(theme_row)
     rows.sort(key=lambda r: (-r["n"], -(r["height"] if isinstance(r["height"], int) else -1), r["name"]))
     return rows
 
@@ -255,20 +375,25 @@ def stock_rows(themes, monitor_codes):
         for m in t["members"]:
             if m["limit_type"] == "一字板":
                 continue
-            if best is None or m["lbc"] > best["lbc"]:
+            mlbc = m["lbc"] if m.get("lbc") is not None else -1
+            blbc = best["lbc"] if best and best.get("lbc") is not None else -1
+            if best is None or mlbc > blbc:
                 best = m
         for m0 in t["members"]:
             # 角色只按当日连板结构标注，流动性与公告未核
             role = "回避"
+            lbc = m0.get("lbc")
             if m0["limit_type"] == "一字板":
                 role = "回避·一字"
             elif m0.get("tail"):
                 role = "回避·尾盘"
             elif "ST" in m0["name"].upper() or "退" in m0["name"]:
                 role = "回避·ST"
-            elif best and m0["code"] == best["code"] and m0["lbc"] >= 2:
+            elif lbc is None:
+                role = "连板数缺数据"
+            elif best and m0["code"] == best["code"] and lbc >= 2:
                 role = "龙头"
-            elif m0["lbc"] <= 2:
+            elif lbc <= 2:
                 role = "补涨"
             else:
                 role = "连板"
@@ -280,26 +405,34 @@ def stock_rows(themes, monitor_codes):
                 blocks.append("流通市值缺数据")
             elif fy < 15 or fy > 150:
                 blocks.append("流通市值%.1f亿，不在15–150亿" % fy)
+            missing_fields = []
+            if fy is None:
+                missing_fields.append("流通市值")
+            if m0.get("lbc") is None or m0.get("lbc_known") is False:
+                missing_fields.append("连板数")
+            missing_fields.extend(["20日均成交额", "公告排雷"])
             blocks.append("20日均成交额：缺数据")
             blocks.append("公告排雷：缺数据")
             if m0["code"] in monitor_codes:
                 blocks.append("重点监控在册")
             elif monitor_codes is None:
                 blocks.append("重点监控：缺数据")
+                missing_fields.append("重点监控")
             rows.append({
                 "code": m0["code"], "name": m0["name"], "theme": t["name"], "role": role,
                 "lbc": m0["lbc"], "hs": m0.get("hs"), "float_yi": fy,
                 "limit_type": m0.get("limit_type") or "", "reason": m0.get("reason") or "",
                 "status": "未正式入池", "blocks": blocks,
+                "missing_fields": missing_fields,
+                "amount_20d": None, "amount_20d_status": "缺数据",
+                "announcement_screen": None, "announcement_status": "缺数据",
             })
-    rows.sort(key=lambda r: (r["theme"], -r["lbc"], r["code"]))
+    rows.sort(key=lambda r: (r["theme"], -(r["lbc"] if r["lbc"] is not None else -1), r["code"]))
     return rows
 
 def next_weekday(iso):
-    d = dt.date.fromisoformat(iso) + dt.timedelta(days=1)
-    while d.weekday() >= 5:
-        d += dt.timedelta(days=1)
-    return d.isoformat()
+    """下一观察 / 换仓日。跳过周末和上交所节假日休市，落入休市则顺延。"""
+    return calendar_cn.next_session(iso)
 
 HISTORY_NOTE = "只收录 official.json 里已经写下的调仓。调入、调出和权重为空表示四王留空，没有补造买卖。"
 THS_BACKUP_FIELDS = "199112,10,9001,330323,330324,330325,9002,330329,133971,133970,1968584,3475914,9003,9004"
@@ -391,7 +524,7 @@ def ths_backup_pool(date):
         rows.extend(info)
         if not info or (total is not None and len(rows) >= int(total)):
             break
-    return total, {x["code"]: x for x in rows if x.get("code")}
+    return total, {norm_code(x["code"]): x for x in rows if x.get("code")}
 
 def ths_pool_total(path, date):
     url = "https://data.10jqka.com.cn/dataapi/limit_up/%s?page=1&limit=1&date=%s" % (path, date)
@@ -589,7 +722,8 @@ def finish_outputs(out, stocks, cfg, asof, dates, failed, sources, official, old
         out.setdefault("limitup_reason", {"status": "数据缺失", "date": asof, "count": 0, "detail_missing": 0})
         for key in ("lhb", "chip_open", "chip_end"):
             out.setdefault(key, {"status": "数据缺失", "date": asof, "rows": [], "count": 0, "error": str(e)})
-        out.setdefault("concept_flow", {"status": "数据缺失", "date": asof, "matched": [], "top": [], "count": 0, "error": str(e)})
+        out.setdefault("concept_flow", {"status": "数据缺失", "date": asof, "matched": [], "top": [], "count": 0,
+                                        "fetched": 0, "total": None, "ratio": "0/?", "complete": False, "error": str(e)})
     try:
         strategy_tags.apply(out.get("pool") or [], asof, failed, sources)
     except Exception as e:
@@ -696,8 +830,8 @@ def run():
             failed.append("前一交易日涨跌停：" + str(e))
     stocks = []
     for x in zt:
-        code, name = x["c"], x["n"]
-        info = ths.get(code) or {}
+        code, name = norm_code(x["c"]), x["n"]
+        info = ths_lookup(ths, code)
         reason = info.get("reason_type") or ""
         limit_type = info.get("limit_up_type") or ""
         if not limit_type and le_925(x.get("fbt")) and not x.get("zbc"):
@@ -723,6 +857,14 @@ def run():
             "theme_id": tid, "theme": tname, "theme_denied": denied,
             "limit_pct": limit_pct(code, name),
         })
+        apply_display_tag(stocks[-1], cfg)
+        stocks[-1]["missing_fields"] = stock_missing_fields(stocks[-1])
+        stocks[-1]["amount_20d"] = None
+        stocks[-1]["amount_20d_status"] = "缺数据"
+        stocks[-1]["announcement_screen"] = None
+        stocks[-1]["announcement_status"] = "缺数据"
+        if not reason:
+            stocks[-1]["reason_status"] = "缺数据"
     if stocks and all(s["lbc_known"] for s in stocks):
         prev["today_height"] = max(s["lbc"] for s in stocks)
     else:
@@ -766,7 +908,23 @@ def run():
         "items": [],
         "computed_at": common.now_bj().strftime("%Y-%m-%d %H:%M"),
     }
-    untagged = sum(1 for s in stocks if not s["theme_id"])
+    official_untagged = sum(1 for s in stocks if not s["theme_id"])
+    untagged = sum(1 for s in stocks if s.get("tag_missing"))
+    fallback_n = sum(1 for s in stocks if s.get("fallback"))
+    limit_up = [{
+        "code": s["code"], "name": s["name"], "reason": s.get("reason") or "",
+        "reason_status": s.get("reason_status") or ("ok" if s.get("reason") else "缺数据"),
+        "theme_id": s.get("theme_id"), "theme": s.get("theme"),
+        "display_theme": s.get("display_theme") or "未标注",
+        "tag_source": s.get("tag_source") or "missing",
+        "tag_missing": bool(s.get("tag_missing")),
+        "fallback": bool(s.get("fallback")),
+        "hybk": s.get("hybk") or "",
+        "lbc": s["lbc"] if s.get("lbc_known", True) else None,
+        "missing_fields": s.get("missing_fields") or stock_missing_fields(s),
+        "amount_20d": None, "amount_20d_status": "缺数据",
+        "announcement_screen": None, "announcement_status": "缺数据",
+    } for s in stocks]
     out = {
         "updated_at": common.now_bj().strftime("%Y-%m-%d %H:%M"),
         "data_date": asof,
@@ -780,7 +938,17 @@ def run():
         "ths_total": ths_total,
         "zt_count": zt_tc,
         "untagged": untagged,
-        "untagged_names": ["%s %s" % (s["name"], s["code"]) for s in stocks if not s["theme_id"]],
+        "untagged_names": ["%s %s" % (s["name"], s["code"]) for s in stocks if s.get("tag_missing")],
+        "official_untagged": official_untagged,
+        "official_untagged_names": ["%s %s" % (s["name"], s["code"]) for s in stocks if not s["theme_id"]],
+        "fallback_tagged": fallback_n,
+        "limit_up": limit_up,
+        "data_gaps": {
+            "theme_day": {"status": "缺数据", "text": "还没有逐日题材档案，不能推定第几天"},
+            "mid_army": {"status": "缺数据", "text": "中军趋势本轮未核市值与均线"},
+            "amount_20d": {"status": "缺数据", "text": "近20日日均成交额未核"},
+            "announcement": {"status": "缺数据", "text": "公告排雷未核"},
+        },
         "sentiment": sent,
         "themes": shown,
         "pool": stock_rows(shown, mon_codes),
@@ -796,13 +964,13 @@ def run():
             "float_min_yi": cfg["float_min_yi"], "float_max_yi": cfg["float_max_yi"],
             "float_mid_max_yi": cfg["float_mid_max_yi"], "amount_avg_yi": cfg["amount_avg_yi"],
         },
-        "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。题材第几天、中军趋势、20日成交额、公告排雷未核的，仍是缺数据。",
+        "scope_note": "正式四王仍只看催化、梯队、容量、天数和情绪，这些门槛没有改。策略标签、龙虎榜、抢筹、概念资金和模拟盘都是附加信息，不参与入选。兜底标注只用于展示，不写入正式题材梯队。题材第几天、中军趋势、20日成交额、公告排雷未核的，一律标缺数据，不把空值当成正常。",
     }
     # 观察买点只写在未入选说明里，正式四王为空就不编造价位。附加数据失败也不能改这四只的产生逻辑。
     finish_outputs(out, stocks, cfg, asof, dates, failed, sources, official, old, True)
     print("情绪", sent["status"], sent["why"])
     print("题材", [(t["name"], t["n"], t["qualified"], t["day"]["state"], t["capacity"]["text"][:40]) for t in shown[:8]])
-    print("四王", kings or "空", "未归类", untagged, "失败", failed)
+    print("四王", kings or "空", "未标注", untagged, "正式词典未归类", official_untagged, "失败", failed)
 
 def main():
     try:
@@ -823,6 +991,21 @@ def _self_test():
     assert classify("“东方”+光伏+重组", cfg)[2] is True
     assert classify("三季报增长+光伏玻璃", cfg)[:2] == ("pv", "光伏")
     assert classify("储能并网+风光储一体化", cfg)[0] == "storage"
+    tagged = apply_display_tag({"reason": "网络安全+边缘AI", "hybk": "软件开发", "theme_id": None, "theme": None}, cfg)
+    assert tagged["theme_id"] is None and tagged["display_theme"] == "网络安全" and tagged["fallback"] is True
+    alias = apply_display_tag({"reason": "减速器+精密传动", "hybk": "", "theme_id": None, "theme": None}, cfg)
+    assert alias["theme_id"] is None and alias["display_theme"] == "机器人" and alias["tag_source"] == "alias"
+    official = apply_display_tag({"reason": "光伏玻璃", "hybk": "", "theme_id": "pv", "theme": "光伏"}, cfg)
+    assert official["theme_id"] == "pv" and official["fallback"] is False
+    miss = apply_display_tag({"reason": "", "hybk": "", "theme_id": None, "theme": None}, cfg)
+    assert miss["tag_missing"] is True and miss["display_theme"] == "未标注"
+    assert "20日均成交额" in stock_missing_fields({"float_yi": 20, "lbc_known": True})
+    assert "公告排雷" in stock_missing_fields({"float_yi": None, "lbc_known": False})
+    assert next_weekday("2026-12-31") == "2027-01-04"
+    assert next_weekday("2026-11-06") == "2026-11-09"
+    assert next_weekday("2026-09-30") == "2026-10-08"
+    assert calendar_cn.is_trading_day("2027-01-01") is False
+    assert calendar_cn.is_trading_day("2027-01-04") is True
     before = dt.datetime(2026, 11, 9, 15, 9, tzinfo=common.BJ)
     after = dt.datetime(2026, 11, 9, 15, 10, tzinfo=common.BJ)
     dates = ["2026-11-06", "2026-11-09"]
@@ -872,6 +1055,8 @@ def _self_test():
     assert "可用购买力" in page and "T+1锁定" in page
     assert "InStock" in readme and "Apache-2.0" in readme
     assert "模拟盘" in page and "策略标签" in page
+    assert "不完整" in page and "涨停标注" in page and "缺数据" in page
+    assert "2027-01-04" in readme
     workflow = open(os.path.join(common.ROOT, ".github", "workflows", "update.yml"), encoding="utf-8").read()
     assert "data/paper.json" in workflow
     import strategy_tags, enrich, paper
